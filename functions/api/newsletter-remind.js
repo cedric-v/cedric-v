@@ -23,15 +23,21 @@ function json(payload, status = 200) {
   });
 }
 
-function authorized(request, env) {
+async function sha256(value) {
+  return new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value)));
+}
+
+// En-tête uniquement (une clé en ?key= finit dans les journaux), comparée en
+// temps constant (empreintes SHA-256 de même longueur, octet par octet).
+async function authorized(request, env) {
   const key = String(env.NEWSLETTER_REMIND_KEY || '').trim();
   if (!key) return false;
-  if (request.headers.get('Authorization') === `Bearer ${key}`) return true;
-  try {
-    return new URL(request.url).searchParams.get('key') === key;
-  } catch {
-    return false;
-  }
+  const header = request.headers.get('Authorization') || '';
+  if (!header.startsWith('Bearer ')) return false;
+  const [a, b] = await Promise.all([sha256(header.slice(7).trim()), sha256(key)]);
+  let diff = 0;
+  for (let i = 0; i < a.length; i += 1) diff |= a[i] ^ b[i];
+  return diff === 0;
 }
 
 async function listPendingKeys(env) {
@@ -46,7 +52,7 @@ async function listPendingKeys(env) {
 }
 
 async function run(request, env) {
-  if (!authorized(request, env)) return json({ success: false, error: 'unauthorized' }, 403);
+  if (!(await authorized(request, env))) return json({ success: false, error: 'unauthorized' }, 403);
   if (!env.NEWSLETTER_KV) return json({ success: false, error: 'kv_missing' }, 503);
   if (!String(env.NEWSLETTER_REMIND_KEY || '').trim()) return json({ success: false, error: 'configuration_missing' }, 503);
 
