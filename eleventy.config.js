@@ -169,6 +169,26 @@ module.exports = async function (eleventyConfig) {
     return str.substring(0, length).trim() + '...';
   });
 
+  // 2b-bis-2. Meta description propre (audit SEO 2026-12).
+  // Les descriptions importées de WordPress sont les 160 premiers caractères de
+  // l'article : coupées en plein mot (« choisis une activit »), avec emojis et
+  // doubles espaces. On retire les emojis, on normalise les espaces et, si le
+  // texte dépasse 155 caractères ou semble coupé, on s'arrête au dernier mot
+  // entier avant d'ajouter « … ». Une description courte et finie est inchangée.
+  eleventyConfig.addFilter("metaDescription", function (str) {
+    if (!str) return str;
+    let s = String(str)
+      .replace(/[\p{Extended_Pictographic}\u{FE0F}\u{200D}]/gu, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+    const looksCut = s.length >= 150 && !/[.!?…»)"]$/.test(s);
+    if (s.length <= 155 && !looksCut) return s;
+    s = s.slice(0, 155);
+    const lastSpace = s.lastIndexOf(' ');
+    if (lastSpace > 80) s = s.slice(0, lastSpace);
+    return s.replace(/[\s,;:–-]+$/, '') + '…';
+  });
+
   // 2b-ter. Filtre pour limiter un tableau (utilisé pour les flux RSS)
   eleventyConfig.addFilter("limit", function (array, limit) {
     if (!array || !Array.isArray(array)) return array;
@@ -701,6 +721,53 @@ module.exports = async function (eleventyConfig) {
         }
       };
       schemas.push(diagnosticService);
+    }
+
+    // Schéma BlogPosting pour les articles de blog (audit SEO 2026-12).
+    // Un article = fichier Markdown daté à la racine de src/fr/ ou src/en/,
+    // indexable. Les données de la page viennent du contexte du shortcode.
+    const ctx = this.ctx || {};
+    const isArticle = page.inputPath
+      && /[\\/]src[\\/](fr|en)[\\/][^\\/]+\.md$/.test(page.inputPath)
+      && ctx.date
+      && !(ctx.noindex || page.noindex);
+    if (isArticle) {
+      const isoDate = (d) => {
+        const date = d instanceof Date ? d : new Date(d);
+        return Number.isNaN(date.getTime()) ? undefined : date.toISOString().slice(0, 10);
+      };
+      const blogPosting = {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": ctx.title,
+        "url": baseUrl + page.url,
+        "mainEntityOfPage": { "@type": "WebPage", "@id": baseUrl + page.url },
+        "inLanguage": locale === 'fr' ? 'fr-FR' : 'en-US',
+        "datePublished": isoDate(ctx.date),
+        "dateModified": isoDate(ctx.updated || ctx.date),
+        "author": {
+          "@type": "Person",
+          "@id": `${baseUrl}/#person`,
+          "name": "Cédric Vonlanthen",
+          "url": baseUrl
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Fluance Pro",
+          "url": baseUrl,
+          "logo": { "@type": "ImageObject", "url": `${baseUrl}/assets/img/fondateur.png` }
+        }
+      };
+      if (ctx.description) {
+        blogPosting.description = String(ctx.description)
+          .replace(/[\p{Extended_Pictographic}\u{FE0F}\u{200D}]/gu, '')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+      if (ctx.ogImage) {
+        blogPosting.image = ctx.ogImage.startsWith('http') ? ctx.ogImage : `${baseUrl}/${ctx.ogImage.replace(/^\//, '')}`;
+      }
+      schemas.push(blogPosting);
     }
 
     // Générer le JSON-LD pour chaque schéma
