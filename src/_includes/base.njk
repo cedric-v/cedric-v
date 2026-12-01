@@ -18,7 +18,7 @@
     <title>Home | Fluance Pro</title>
     {% endif %}
     {% endif %}
-    <meta name="description" content="{{ description or 'Fluance Pro : accompagnement pour entrepreneurs et indépendants. Retrouvez fluidité, clarté stratégique et sérénité dans votre activité professionnelle.' }}">
+    <meta name="description" content="{{ (description | metaDescription) or 'Fluance Pro : accompagnement pour entrepreneurs et indépendants. Retrouvez fluidité, clarté stratégique et sérénité dans votre activité professionnelle.' }}">
     {% if page.noindex or noindex %}
     <meta name="robots" content="noindex,follow,max-image-preview:large">
     {% else %}
@@ -126,9 +126,9 @@
       {% set pageTitle = title or 'Home' %}
     {% endif %}
     {% if locale == 'fr' %}
-      {% set pageDescription = description or 'Fluance Pro : accompagnement pour entrepreneurs et indépendants. Retrouvez fluidité, clarté stratégique et sérénité dans votre activité professionnelle.' %}
+      {% set pageDescription = (description | metaDescription) or 'Fluance Pro : accompagnement pour entrepreneurs et indépendants. Retrouvez fluidité, clarté stratégique et sérénité dans votre activité professionnelle.' %}
     {% else %}
-      {% set pageDescription = description or 'Fluance Pro: professional coaching for entrepreneurs and independents. Find clarity, strategic fluidity and serenity in your professional activity.' %}
+      {% set pageDescription = (description | metaDescription) or 'Fluance Pro: professional coaching for entrepreneurs and independents. Find clarity, strategic fluidity and serenity in your professional activity.' %}
     {% endif %}
     {% set pageUrl = 'https://cedricv.com' + canonicalUrl %}
     

@@ -75,6 +75,10 @@
 # go.cedricv.com short links (Page Rule redirects to cedricv.com/<path>,
 # these rules map the paths to their live equivalents)
 /inspi-simplifie /fr/rdv/clarte/ 301
+/inspi-simplifie/ /fr/rdv/clarte/ 301
 /services /accompagnement/formules/ 301
+/services/ /accompagnement/formules/ 301
 /workshop/clarte/bdc /fr/rdv/clarte/ 301
+/workshop/clarte/bdc/ /fr/rdv/clarte/ 301
 /accompagnement-individuel /accompagnement/individuel/ 301
+/accompagnement-individuel/ /accompagnement/individuel/ 301
