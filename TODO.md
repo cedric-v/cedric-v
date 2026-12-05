@@ -23,3 +23,8 @@
 - [ ] **Exploiter la segmentation** (`segmentation_profil` : `independant` | `tpe_pme`) : campagnes ciblées par segment dans Mailjet, et mesurer le taux de clic sur les CTA du welcome mail (propriété remplie = clic).
 - [ ] **Préférence « promotions » séparée** : le consentement est aujourd’hui unique (éditorial + offres ponctuelles) ; prévoir un centre de préférences si le volume d’offres augmente ou à la demande RGPD.
 - [ ] **Relancer via un lien régénéré plutôt que réutilisé** : la relance réutilise le token initial (valable 7 j) ; si un destinataire confirme après expiration, l’erreur page invite déjà à se réinscrire — évaluer si une régénération est nécessaire.
+
+## SEO — meta robots et Aperçus IA (2026-12-05)
+
+- [x] **Balise meta robots alignée** sur `index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1` (`src/_includes/base.njk`), contrôlée par `seo-guard` v1.1.0 (`robotsRestrictive` bloquant, `robotsMissing`/`robotsImagePreview` en avertissement) et par le smoke test.
+- [ ] **Trancher `Content-Signal` dans `src/robots.txt`** : le fichier déclare `ai-input=no` alors que l'objectif est la visibilité dans les Aperçus IA / le Mode IA, et que `fluance-io` déclare `ai-input=yes`. Le signal Cloudflare est volontaire (non standard, Google n'annonce pas l'exploiter) : soit passer à `ai-input=yes` pour la cohérence, soit documenter explicitement le choix de refuser l'entrée IA et l'assumer (le `max-snippet:-1` devient alors surtout utile aux extraits classiques, Discover et Images).
