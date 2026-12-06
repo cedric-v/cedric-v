@@ -4,6 +4,11 @@ Disallow: /*?*
 Disallow: /wp-admin/
 Disallow: /wp-content/
 Disallow: /wp-includes/
-Content-Signal: ai-train=no, search=yes, ai-input=no
+# Cloudflare Content Signals : autorise la recherche et l'utilisation du
+# contenu comme entrée IA (Aperçus IA, Mode IA, réponses citées), refuse
+# seulement l'entraînement. Signal volontaire, non standard, respecté par
+# certains crawlers ; il doit rester cohérent avec la balise meta robots
+# (max-snippet:-1) et avec fluance-io (ai-input=yes).
+Content-Signal: ai-train=no, search=yes, ai-input=yes
 
 Sitemap: https://cedricv.com/sitemap.xml

@@ -22,7 +22,9 @@
     {% if page.noindex or noindex %}
     <meta name="robots" content="noindex,follow,max-image-preview:large">
     {% else %}
-    <meta name="robots" content="index, follow, max-image-preview:large">
+    {#- Gabarit imposé (Architecture SEO des sites web §7bis) : `-1` = aucune
+        limite ; un max-snippet chiffré écarte le site des Aperçus IA. -#}
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
     {% endif %}
     
     {# Découverte automatique des flux RSS - placé tôt dans le head pour une meilleure détection #}
