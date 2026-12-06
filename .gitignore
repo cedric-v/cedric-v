@@ -32,3 +32,6 @@ wikipedia-user-page.md
 # Python
 __pycache__/
 *.py[cod]
+
+# Sorties locales de l'audit /seo (claude-seo)
+*-audit/
