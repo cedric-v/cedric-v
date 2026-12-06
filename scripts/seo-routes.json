@@ -880,22 +880,6 @@
       ]
     },
     {
-      "path": "/en/newsletter/confirmed/",
-      "canonical": "https://cedricv.com/en/newsletter/confirmed/",
-      "languages": [
-        "en",
-        "fr"
-      ]
-    },
-    {
-      "path": "/en/newsletter/thanks/",
-      "canonical": "https://cedricv.com/en/newsletter/thanks/",
-      "languages": [
-        "en",
-        "fr"
-      ]
-    },
-    {
       "path": "/en/nicher-ton-positionnement-ou-pas/",
       "canonical": "https://cedricv.com/en/nicher-ton-positionnement-ou-pas/",
       "languages": [
@@ -1391,22 +1375,6 @@
     {
       "path": "/newsletter/",
       "canonical": "https://cedricv.com/newsletter/",
-      "languages": [
-        "en",
-        "fr"
-      ]
-    },
-    {
-      "path": "/newsletter/confirmation/",
-      "canonical": "https://cedricv.com/newsletter/confirmation/",
-      "languages": [
-        "en",
-        "fr"
-      ]
-    },
-    {
-      "path": "/newsletter/merci/",
-      "canonical": "https://cedricv.com/newsletter/merci/",
       "languages": [
         "en",
         "fr"
