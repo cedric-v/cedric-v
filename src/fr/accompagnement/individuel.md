@@ -58,12 +58,12 @@ templateEngineOverride: njk
         <p class="text-[#0f172a]/80">ans d'entrepreneuriat quotidien</p>
       </div>
       <div class="section-card p-6">
-        <div class="text-4xl font-bold text-[#0A6BCE] mb-2">+ 50</div>
-        <p class="text-[#0f172a]/80">entrepreneur(e)s accompagnés</p>
+        <div class="text-4xl font-bold text-[#0A6BCE] mb-2">+ 70</div>
+        <p class="text-[#0f172a]/80">clients B2C accompagnés</p>
       </div>
       <div class="section-card p-6">
         <div class="text-4xl font-bold text-[#0A6BCE] mb-2">+ 40 000</div>
-        <p class="text-[#0f172a]/80">clients B2C avec Instant Académie et Fluance</p>
+        <p class="text-[#0f172a]/80">formations en ligne vendues</p>
       </div>
     </div>
   </section>

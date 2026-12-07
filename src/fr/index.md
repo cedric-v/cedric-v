@@ -1,7 +1,7 @@
 ---
 layout: base.njk
-title: Retrouvez fluidité et clarté dans votre activité
-description: "Fluance Pro : accompagnement individuel pour indépendants, entrepreneurs et dirigeants de TPE/PME. Simplifie ton activité, retrouve du focus et construis une organisation plus fluide."
+title: Consultant marketing stratégique, Suisse romande
+description: "Fluance Pro : accompagnement individuel pour indépendants, entrepreneurs et dirigeants de TPE/PME. Simplifiez votre activité, retrouvez du focus et construisez une organisation plus fluide."
 locale: fr
 newsletterPopup: false
 permalink: /fr/
@@ -18,12 +18,11 @@ ogImage: assets/img/miniature-cedricv-accueil.jpg
   </div>
   <div class="relative z-10 max-w-2xl text-white space-y-8">
     <div class="space-y-4">
-      <h1 class="text-4xl md:text-6xl font-semibold leading-tight">
-        Plus de clarté. Plus de fluidité.<br>
-        Plus de résultats dans votre activité.
+      <h1 class="text-4xl md:text-5xl font-semibold leading-tight">
+        Consultant marketing stratégique pour indépendants et PME en Suisse romande
       </h1>
-      <p class="text-lg md:text-xl text-white">
-        Un accompagnement adapté à votre réalité, que vous soyez indépendant, entrepreneur ou dirigeant de PME.
+      <p class="text-xl md:text-2xl text-white">
+        Plus de clarté. Plus de fluidité. Plus de résultats dans votre activité.
       </p>
     </div>
     <div class="flex flex-col sm:flex-row gap-4">

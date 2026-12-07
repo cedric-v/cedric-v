@@ -252,7 +252,7 @@ permalink: /rdv/clarte/
           </li>
           <li class="flex items-start gap-2">
             <span class="text-[#0A6BCE] font-bold">✔</span>
-            <span><strong>Formation offerte</strong> : les bases d'une activité fluide, les leçons de 13 ans d'entrepreneuriat (valeur 500 CHF / €)</span>
+            <span><strong>Formation offerte</strong> : les bases d'une activité fluide, les leçons de {{ "2012-03-01" | yearsSince }} ans d'entrepreneuriat (valeur 500 CHF / €)</span>
           </li>
         </ul>
         <div class="text-center pt-4 border-t border-[#0A6BCE]/20">
