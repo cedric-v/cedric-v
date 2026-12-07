@@ -798,7 +798,7 @@ img {
 .cookie-banner-container {
   max-width: var(--cookie-banner-max-width);
   margin-inline: auto;
-  padding: var(--cookie-banner-padding);
+  padding: 0.75rem var(--cookie-banner-padding);
 }
 
 .cookie-banner-content {
@@ -806,7 +806,7 @@ img {
   flex-direction: column;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0.5rem;
 }
 
 .cookie-banner-text-section {
@@ -818,7 +818,7 @@ img {
 
 .cookie-banner-title {
   font-weight: 600;
-  font-size: 1.125rem;
+  font-size: 1rem;
 }
 
 .cookie-banner-description {
@@ -846,13 +846,17 @@ img {
 
 .cookie-banner-button-group {
   display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
+  flex-direction: row;
+  gap: 0.5rem;
   width: 100%;
 }
 
+.cookie-banner-button-group .cookie-banner-button {
+  flex: 1;
+}
+
 .cookie-banner-button {
-  padding: 0.625rem 1.5rem;
+  padding: 0.5rem 1rem;
   font-weight: 600;
   border-radius: 9999px;
   border: none;

@@ -97,6 +97,15 @@ module.exports = async function (eleventyConfig) {
         // On prend l'image la plus large du fallback pour l'attribut src par défaut
         fallbackSrc = stats.jpeg[stats.jpeg.length - 1].url;
       }
+      // Repli si aucun JPEG n'a été produit (évite un <img src="">).
+      if (!fallbackSrc) {
+        for (const format of ['png', 'webp', 'avif']) {
+          if (stats[format] && stats[format].length > 0) {
+            fallbackSrc = stats[format][stats[format].length - 1].url;
+            break;
+          }
+        }
+      }
 
       // Générer le HTML avec <picture>
       const pictureHtml = `<picture>
@@ -298,6 +307,7 @@ module.exports = async function (eleventyConfig) {
     const organization = {
       "@context": "https://schema.org",
       "@type": "Organization",
+      "@id": `${baseUrl}/#organization`,
       "name": "Fluance Pro",
       "url": baseUrl,
       "logo": `${baseUrl}/assets/img/fondateur.png`,
@@ -338,8 +348,7 @@ module.exports = async function (eleventyConfig) {
         ? "Consultant en marketing stratégique & fluidité opérationnelle"
         : "Strategic Marketing & Operational Fluidity Consultant",
       "worksFor": {
-        "@type": "Organization",
-        "name": "Fluance Pro"
+        "@id": `${baseUrl}/#organization`
       },
       "url": baseUrl,
       "image": `${baseUrl}/assets/img/fondateur.png`,
@@ -392,12 +401,12 @@ module.exports = async function (eleventyConfig) {
     schemas.push(person);
 
     // Schema WebSite (sur la page d'accueil)
-    if (page.url === '/' || page.url === '/en/') {
+    if (page.url === '/' || page.url === '/fr/' || page.url === '/en/') {
       const website = {
         "@context": "https://schema.org",
         "@type": "WebSite",
         "name": "Fluance Pro",
-        "url": baseUrl + (locale === 'en' ? '/en/' : '/'),
+        "url": baseUrl + (locale === 'en' ? '/en/' : '/fr/'),
         "description": locale === 'fr'
           ? "Accompagnement individuel pour entrepreneurs et indépendants. Retrouvez fluidité, clarté stratégique et sérénité dans votre activité professionnelle."
           : "Individual coaching for entrepreneurs and independents. Find clarity, strategic fluidity and serenity in your professional activity.",
@@ -768,6 +777,35 @@ module.exports = async function (eleventyConfig) {
         blogPosting.image = ctx.ogImage.startsWith('http') ? ctx.ogImage : `${baseUrl}/${ctx.ogImage.replace(/^\//, '')}`;
       }
       schemas.push(blogPosting);
+    }
+
+    // Fil d'Ariane : Accueil > [Blog >] page courante. Pas sur l'accueil, la 404
+    // ni les pages noindex. Le nom de la page vient du titre du front matter.
+    {
+      const bcCtx = this.ctx || {};
+      const isHome = ['/', '/fr/', '/en/'].includes(page.url);
+      const pageName = bcCtx.title
+        ? String(bcCtx.title).replace(/\s*\|\s*Fluance Pro\s*$/, '').trim()
+        : '';
+      if (page.url && !isHome && pageName && !(bcCtx.noindex || page.noindex) && page.url !== '/404.html') {
+        const en = locale === 'en';
+        const crumbs = [{ name: en ? 'Home' : 'Accueil', url: `${baseUrl}${en ? '/en/' : '/fr/'}` }];
+        const isPost = page.inputPath
+          && /[\\/]src[\\/](fr|en)[\\/][^\\/]+\.md$/.test(page.inputPath)
+          && bcCtx.date;
+        if (isPost) crumbs.push({ name: 'Blog', url: `${baseUrl}${en ? '/en/blog/' : '/blog/'}` });
+        crumbs.push({ name: pageName, url: baseUrl + page.url });
+        schemas.push({
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": crumbs.map((c, i) => ({
+            "@type": "ListItem",
+            "position": i + 1,
+            "name": c.name,
+            "item": c.url
+          }))
+        });
+      }
     }
 
     // Générer le JSON-LD pour chaque schéma
