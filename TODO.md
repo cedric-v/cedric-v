@@ -29,3 +29,7 @@
 - [x] **Balise meta robots alignée** sur `index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1` (`src/_includes/base.njk`), contrôlée par `seo-guard` v1.1.0 (`robotsRestrictive` bloquant, `robotsMissing`/`robotsImagePreview` en avertissement) et par le smoke test.
 - [x] **`Content-Signal` aligné** : `src/robots.txt` déclare désormais `ai-train=no, search=yes, ai-input=yes` (au lieu de `ai-input=no`), cohérent avec l'objectif de visibilité dans les Aperçus IA / le Mode IA et avec `fluance-io`. L'entraînement reste refusé : c'est le seul signal réellement protecteur, et il n'a pas d'effet sur la citation.
 - [ ] **Vérifier la propagation dans Search Console** : suivre les impressions « Aperçus IA » après recrawl (la balise et le signal `robots.txt` ne sont que des prérequis, aucun effet n'est garanti).
+
+## SEO — contenu (audit 2026-12-07)
+
+- [ ] **Études de cas** pour l'offre Digital Manager et l'offre site web : preuve et confiance, point faible relevé par l'audit (le site n'a ni cas client chiffré ni témoignage vérifiable pour ces offres). Contenu non disponible pour l'instant ; prévoir un entretien client (contexte, intervention, résultat chiffré, autorisation de publier). À relier ensuite depuis `/digital-manager/` et `/fr/site-web-rapide/`.
