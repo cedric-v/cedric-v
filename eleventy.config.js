@@ -354,6 +354,7 @@ module.exports = async function (eleventyConfig) {
         "https://www.facebook.com/cedric.vonlanthen",
         "https://www.instagram.com/cedric_vla/",
         "https://www.threads.com/@cedric_vla",
+        "https://github.com/cedric-v",
         "https://fluance.io/"
       ],
       "knowsAbout": locale === 'fr'
