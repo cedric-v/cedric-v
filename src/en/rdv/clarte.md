@@ -245,7 +245,7 @@ translation: /rdv/clarte/
           </li>
           <li class="flex items-start gap-2">
             <span class="text-[#0A6BCE] font-bold">✔</span>
-            <span><strong>Free training</strong>: the basics of a fluid activity, lessons from 13 years of entrepreneurship (value 500 CHF / €)</span>
+            <span><strong>Free training</strong>: the basics of a fluid activity, lessons from {{ "2012-03-01" | yearsSince }} years of entrepreneurship (value 500 CHF / €)</span>
           </li>
         </ul>
         <div class="text-center pt-4 border-t border-[#0A6BCE]/20">

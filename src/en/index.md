@@ -1,6 +1,6 @@
 ---
 layout: "base.njk"
-title: "Regain fluidity and clarity in your activity"
+title: "Strategic marketing consultant, French-speaking Switzerland"
 description: "Fluance Pro: individual coaching for independents, entrepreneurs and SME leaders. Simplify your activity, regain focus and build a more fluid organisation."
 locale: "en"
 newsletterPopup: false
@@ -20,12 +20,11 @@ ogImage: "assets/img/miniature-cedricv-accueil-en.jpg"
   </div>
   <div class="relative z-10 max-w-2xl text-white space-y-8">
     <div class="space-y-4">
-      <h1 class="text-4xl md:text-6xl font-semibold leading-tight">
-        More clarity. More fluidity.<br>
-        More results in your business.
+      <h1 class="text-4xl md:text-5xl font-semibold leading-tight">
+        Strategic marketing consultant for independents and SMEs in French-speaking Switzerland
       </h1>
-      <p class="text-lg md:text-xl text-white">
-        Support tailored to your reality, whether you're an independent, an entrepreneur or an SME leader.
+      <p class="text-xl md:text-2xl text-white">
+        More clarity. More fluidity. More results in your business.
       </p>
     </div>
     <div class="flex flex-col sm:flex-row gap-4">

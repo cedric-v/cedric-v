@@ -329,7 +329,8 @@ module.exports = async function (eleventyConfig) {
       "sameAs": [
         "https://fluance.io",
         "https://www.linkedin.com/in/cedricvonlanthen/",
-        "https://www.youtube.com/@cedricvonlanthen"
+        "https://www.youtube.com/channel/UCQyZ_fwgJACNmhtjmLiGSkw",
+        "https://www.google.com/search?kgmid=/g/11w25s4h7f"
       ],
       "founder": {
         "@type": "Person",
@@ -356,15 +357,14 @@ module.exports = async function (eleventyConfig) {
         ? "J'aide les entrepreneurs à aligner leur marketing stratégique avec une fluidité opérationnelle pour une croissance sereine et durable."
         : "I help entrepreneurs align their strategic marketing with operational fluidity for serene and sustainable growth.",
       "sameAs": [
-        "https://fluance.io",
-        "https://instant-academie.com",
-        "https://instant-academy.com",
-        "https://vie-explosive.fr",
-        "https://www.techniquesdemeditation.com",
-        "https://developpementpersonnel.org",
-        "https://lapleineconscience.com",
         "https://www.linkedin.com/in/cedricvonlanthen/",
-        "https://www.youtube.com/@cedricvonlanthen"
+        "https://www.malt.com/profile/cedricvonlanthen",
+        "https://www.youtube.com/channel/UCQyZ_fwgJACNmhtjmLiGSkw",
+        "https://www.facebook.com/cedric.vonlanthen",
+        "https://www.instagram.com/cedric_vla/",
+        "https://www.threads.com/@cedric_vla",
+        "https://github.com/cedric-v",
+        "https://fluance.io/"
       ],
       "knowsAbout": locale === 'fr'
         ? [
