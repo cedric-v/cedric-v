@@ -567,6 +567,36 @@ translation: /fr/site-web-rapide/
       </div>
     </div>
 
+    <div class="border-t border-[#0A6BCE]/10" style="padding-top: 2rem;">
+      <div class="space-y-6">
+        <div class="flex items-center gap-4">
+          {% image "assets/img/fabio-gomes-profil.webp", "Photo of Fábio Gomes", "w-16 h-16 rounded-full object-cover", "lazy", "", "1200", "1800" %}
+          <div>
+            <p class="font-bold text-[#0f172a] text-lg">Fábio Gomes</p>
+            <p class="text-sm text-[#0f172a]/60">Google review · 5 stars</p>
+          </div>
+        </div>
+        <div class="grid md:grid-cols-2 gap-6 items-start">
+          <blockquote class="bg-[#0A6BCE]/5 rounded-xl p-6">
+            <p class="text-lg text-[#0f172a]/80 italic">
+              “I would like to warmly thank Cédric for the work done on my website in a very short time, very clean and efficient, as well as for his support in developing my company. He is a very professional person, always attentive, and he carries out his work with a great deal of excellence. I highly recommend his services!”
+            </p>
+          </blockquote>
+          <div>
+            <a href="{{ '/assets/img/temoignage-fabio-gomes.jpg' | relativeUrl }}"
+               class="testimonial-image-trigger group block"
+               data-testimonial-lightbox-trigger
+               data-testimonial-lightbox-src="{{ '/assets/img/temoignage-fabio-gomes.jpg' | relativeUrl }}"
+               data-testimonial-lightbox-label="Fábio Gomes's testimonial"
+               aria-label="Enlarge Fábio Gomes's testimonial">
+              {% image "assets/img/temoignage-fabio-gomes.jpg", "Fábio Gomes's testimonial (in French): I would like to warmly thank Cédric for the work done on my website in a very short time, very clean and efficient, as well as for his support in developing my company. He is a very professional person, always attentive, and he carries out his work with a great deal of excellence. I highly recommend his services!", "w-full rounded-xl shadow-lg transition-transform duration-200 group-hover:scale-[1.01]", "lazy", "", "1376", "354" %}
+            </a>
+            <span class="testimonial-image-trigger-hint">Tap the screenshot to enlarge</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <div class="bg-[#c9e2f7] border-2 border-[#0A6BCE]/70 rounded-xl shadow-lg" style="padding: 1.5rem 1.75rem;">
       <p class="text-sm font-semibold uppercase tracking-[0.12em] text-[#095FAE] mb-2">Good to know</p>
       <p class="text-lg font-semibold text-[#0f172a] mb-0">
