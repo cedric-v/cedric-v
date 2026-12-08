@@ -49,10 +49,16 @@ permalink: /accompagnement/formules/
         </div>
       </div>
 
-      <div class="text-center pt-6 mt-auto">
-        <a href="https://cal.com/cedricv/session" target="_blank" rel="noopener noreferrer" class="btn-primary inline-flex items-center gap-2 w-full justify-center">
-          Réserver Focus SOS
-        </a>
+      <div class="pt-6 mt-auto space-y-3">
+        <p class="text-center text-sm font-semibold text-[#0f172a]/70">Régler en ligne par carte bancaire (via Stripe)</p>
+        <button onclick="window.CedricVPayment && window.CedricVPayment.redirectToStripe('focus-sos', 'fr', event, 'unique')" class="btn-primary inline-flex items-center gap-2 w-full justify-center">
+          Payer 300 CHF
+        </button>
+        <button onclick="window.CedricVPayment && window.CedricVPayment.redirectToStripe('focus-sos', 'fr', event, '3x')" class="inline-flex items-center gap-2 w-full justify-center border-2 border-[#0A6BCE] text-[#0A6BCE] rounded-full px-5 py-3 font-semibold hover:bg-[#0A6BCE]/5">
+          Payer en 3 × 100 CHF
+        </button>
+        <a href="{{ '/contact/?facture=focus-sos' | relativeUrl }}" class="block text-center text-sm text-[#0A6BCE] underline">Je préfère recevoir une facture</a>
+        <a href="https://cal.com/cedricv/session" target="_blank" rel="noopener noreferrer" class="block text-center text-sm text-[#0A6BCE] underline">Ou m'appeler pour clarifier mon besoin (gratuit)</a>
       </div>
     </div>
 
@@ -101,10 +107,16 @@ permalink: /accompagnement/formules/
         </div>
       </div>
 
-      <div class="text-center pt-6 mt-auto">
-        <a href="https://cal.com/cedricv/session" target="_blank" rel="noopener noreferrer" class="btn-primary inline-flex items-center gap-2 w-full justify-center">
-          Réserver Croissance
-        </a>
+      <div class="pt-6 mt-auto space-y-3">
+        <p class="text-center text-sm font-semibold text-[#0f172a]/70">Régler en ligne par carte bancaire (via Stripe)</p>
+        <button onclick="window.CedricVPayment && window.CedricVPayment.redirectToStripe('croissance', 'fr', event, 'unique')" class="btn-primary inline-flex items-center gap-2 w-full justify-center">
+          Payer 875 CHF
+        </button>
+        <button onclick="window.CedricVPayment && window.CedricVPayment.redirectToStripe('croissance', 'fr', event, '3x')" class="inline-flex items-center gap-2 w-full justify-center border-2 border-[#0A6BCE] text-[#0A6BCE] rounded-full px-5 py-3 font-semibold hover:bg-[#0A6BCE]/5">
+          Payer en 3 × 299 CHF
+        </button>
+        <a href="{{ '/contact/?facture=croissance' | relativeUrl }}" class="block text-center text-sm text-[#0A6BCE] underline">Je préfère recevoir une facture</a>
+        <a href="https://cal.com/cedricv/session" target="_blank" rel="noopener noreferrer" class="block text-center text-sm text-[#0A6BCE] underline">Ou m'appeler pour clarifier mon besoin (gratuit)</a>
       </div>
     </div>
 
@@ -152,11 +164,17 @@ permalink: /accompagnement/formules/
         </div>
       </div>
 
-      <div class="text-center pt-6 mt-auto">
-        <p class="text-sm text-[#0A6BCE] font-semibold mb-4">🛡️ Après la première session (l'audit), si elle ne t'a rien apporté, tu arrêtes là et je te rembourse les sessions restantes.</p>
-        <a href="https://cal.com/cedricv/session" target="_blank" rel="noopener noreferrer" class="btn-primary inline-flex items-center gap-2 w-full justify-center">
-          Réserver Immersion
-        </a>
+      <div class="pt-6 mt-auto space-y-3">
+        <p class="text-sm text-[#0A6BCE] font-semibold text-center mb-0">🛡️ Après la première session (l'audit), si elle ne t'a rien apporté, tu arrêtes là et je te rembourse les sessions restantes.</p>
+        <p class="text-center text-sm font-semibold text-[#0f172a]/70">Régler en ligne par carte bancaire (via Stripe)</p>
+        <button onclick="window.CedricVPayment && window.CedricVPayment.redirectToStripe('immersion', 'fr', event, 'unique')" class="btn-primary inline-flex items-center gap-2 w-full justify-center">
+          Payer 2500 CHF
+        </button>
+        <button onclick="window.CedricVPayment && window.CedricVPayment.redirectToStripe('immersion', 'fr', event, '3x')" class="inline-flex items-center gap-2 w-full justify-center border-2 border-[#0A6BCE] text-[#0A6BCE] rounded-full px-5 py-3 font-semibold hover:bg-[#0A6BCE]/5">
+          Payer en 3 × 850 CHF
+        </button>
+        <a href="{{ '/contact/?facture=immersion' | relativeUrl }}" class="block text-center text-sm text-[#0A6BCE] underline">Je préfère recevoir une facture</a>
+        <a href="https://cal.com/cedricv/session" target="_blank" rel="noopener noreferrer" class="block text-center text-sm text-[#0A6BCE] underline">Ou m'appeler pour clarifier mon besoin (gratuit)</a>
       </div>
     </div>
   </div>

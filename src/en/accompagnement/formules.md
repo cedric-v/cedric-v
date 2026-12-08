@@ -49,10 +49,16 @@ permalink: /en/accompagnement/formules/
         </div>
       </div>
 
-      <div class="text-center pt-6 mt-auto">
-        <a href="https://cal.com/cedricv/session" target="_blank" rel="noopener noreferrer" class="btn-primary inline-flex items-center gap-2 w-full justify-center">
-          Book Focus SOS
-        </a>
+      <div class="pt-6 mt-auto space-y-3">
+        <p class="text-center text-sm font-semibold text-[#0f172a]/70">Pay online by credit card (via Stripe)</p>
+        <button onclick="window.CedricVPayment && window.CedricVPayment.redirectToStripe('focus-sos', 'en', event, 'unique')" class="btn-primary inline-flex items-center gap-2 w-full justify-center">
+          Pay 300 CHF
+        </button>
+        <button onclick="window.CedricVPayment && window.CedricVPayment.redirectToStripe('focus-sos', 'en', event, '3x')" class="inline-flex items-center gap-2 w-full justify-center border-2 border-[#0A6BCE] text-[#0A6BCE] rounded-full px-5 py-3 font-semibold hover:bg-[#0A6BCE]/5">
+          Pay in 3 × 100 CHF
+        </button>
+        <a href="{{ '/en/contact/?facture=focus-sos' | relativeUrl }}" class="block text-center text-sm text-[#0A6BCE] underline">I'd rather receive an invoice</a>
+        <a href="https://cal.com/cedricv/session" target="_blank" rel="noopener noreferrer" class="block text-center text-sm text-[#0A6BCE] underline">Or call me to clarify my needs (free)</a>
       </div>
     </div>
 
@@ -101,10 +107,16 @@ permalink: /en/accompagnement/formules/
         </div>
       </div>
 
-      <div class="text-center pt-6 mt-auto">
-        <a href="https://cal.com/cedricv/session" target="_blank" rel="noopener noreferrer" class="btn-primary inline-flex items-center gap-2 w-full justify-center">
-          Book Growth
-        </a>
+      <div class="pt-6 mt-auto space-y-3">
+        <p class="text-center text-sm font-semibold text-[#0f172a]/70">Pay online by credit card (via Stripe)</p>
+        <button onclick="window.CedricVPayment && window.CedricVPayment.redirectToStripe('croissance', 'en', event, 'unique')" class="btn-primary inline-flex items-center gap-2 w-full justify-center">
+          Pay 875 CHF
+        </button>
+        <button onclick="window.CedricVPayment && window.CedricVPayment.redirectToStripe('croissance', 'en', event, '3x')" class="inline-flex items-center gap-2 w-full justify-center border-2 border-[#0A6BCE] text-[#0A6BCE] rounded-full px-5 py-3 font-semibold hover:bg-[#0A6BCE]/5">
+          Pay in 3 × 299 CHF
+        </button>
+        <a href="{{ '/en/contact/?facture=croissance' | relativeUrl }}" class="block text-center text-sm text-[#0A6BCE] underline">I'd rather receive an invoice</a>
+        <a href="https://cal.com/cedricv/session" target="_blank" rel="noopener noreferrer" class="block text-center text-sm text-[#0A6BCE] underline">Or call me to clarify my needs (free)</a>
       </div>
     </div>
 
@@ -152,11 +164,17 @@ permalink: /en/accompagnement/formules/
         </div>
       </div>
 
-      <div class="text-center pt-6 mt-auto">
-        <p class="text-sm text-[#0A6BCE] font-semibold mb-4">🛡️ After the first session (the audit), if it brought you nothing, you stop there and I refund the remaining sessions.</p>
-        <a href="https://cal.com/cedricv/session" target="_blank" rel="noopener noreferrer" class="btn-primary inline-flex items-center gap-2 w-full justify-center">
-          Book Immersion
-        </a>
+      <div class="pt-6 mt-auto space-y-3">
+        <p class="text-sm text-[#0A6BCE] font-semibold text-center mb-0">🛡️ After the first session (the audit), if it brought you nothing, you stop there and I refund the remaining sessions.</p>
+        <p class="text-center text-sm font-semibold text-[#0f172a]/70">Pay online by credit card (via Stripe)</p>
+        <button onclick="window.CedricVPayment && window.CedricVPayment.redirectToStripe('immersion', 'en', event, 'unique')" class="btn-primary inline-flex items-center gap-2 w-full justify-center">
+          Pay 2500 CHF
+        </button>
+        <button onclick="window.CedricVPayment && window.CedricVPayment.redirectToStripe('immersion', 'en', event, '3x')" class="inline-flex items-center gap-2 w-full justify-center border-2 border-[#0A6BCE] text-[#0A6BCE] rounded-full px-5 py-3 font-semibold hover:bg-[#0A6BCE]/5">
+          Pay in 3 × 850 CHF
+        </button>
+        <a href="{{ '/en/contact/?facture=immersion' | relativeUrl }}" class="block text-center text-sm text-[#0A6BCE] underline">I'd rather receive an invoice</a>
+        <a href="https://cal.com/cedricv/session" target="_blank" rel="noopener noreferrer" class="block text-center text-sm text-[#0A6BCE] underline">Or call me to clarify my needs (free)</a>
       </div>
     </div>
   </div>
