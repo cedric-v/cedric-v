@@ -4,11 +4,12 @@ on:
   push:
     branches:
       - main
-  # Redéploiement quotidien : retire automatiquement la date et le schema Event du
+  # Redéploiement hebdomadaire : retire automatiquement la date et le schema Event du
   # RDV Clarté une fois la date passée (voir src/_data/rdvClarte.js).
-  # 15:00 UTC = 16h/17h en Suisse, soit juste après la fin du RDV de 14h.
+  # Le RDV a lieu le jeudi : exécution le vendredi à 06:00 UTC (7h/8h en Suisse).
+  # (Côté navigateur, la date est de toute façon masquée dès qu'elle est passée.)
   schedule:
-    - cron: '0 15 * * *'
+    - cron: '0 6 * * 5'
   workflow_dispatch:
     inputs:
       run_validations:
