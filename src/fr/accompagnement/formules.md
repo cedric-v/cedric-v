@@ -102,6 +102,7 @@ permalink: /accompagnement/formules/
       </div>
 
       <div class="text-center pt-6 mt-auto">
+        <p class="text-sm text-[#0A6BCE] font-semibold mb-4">🛡️ Si après la première session tu estimes qu'elle ne t'a rien apporté, je ne facture pas la suite.</p>
         <a href="https://cal.com/cedricv/session" target="_blank" rel="noopener noreferrer" class="btn-primary inline-flex items-center gap-2 w-full justify-center">
           Réserver Croissance
         </a>
@@ -153,6 +154,7 @@ permalink: /accompagnement/formules/
       </div>
 
       <div class="text-center pt-6 mt-auto">
+        <p class="text-sm text-[#0A6BCE] font-semibold mb-4">🛡️ Si après la première session tu estimes qu'elle ne t'a rien apporté, je ne facture pas la suite.</p>
         <a href="https://cal.com/cedricv/session" target="_blank" rel="noopener noreferrer" class="btn-primary inline-flex items-center gap-2 w-full justify-center">
           Réserver Immersion
         </a>

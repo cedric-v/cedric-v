@@ -265,7 +265,8 @@ translation: /rdv/clarte/
         <div class="text-center pt-4 border-t border-[#0A6BCE]/20">
           <div class="text-2xl font-bold text-[#0A6BCE] mb-2">69 CHF incl. tax</div>
           <p class="text-sm text-[#0f172a]/60 mb-1">(equivalent in €)</p>
-          <p class="text-sm text-[#0f172a]/80 mb-4"><strong>per month, easily cancellable at any time.</strong></p>
+          <p class="text-sm text-[#0f172a]/80 mb-2"><strong>per month, easily cancellable at any time.</strong></p>
+          <p class="text-sm text-[#0A6BCE] font-semibold mb-4">Risk-free first month: cancel before the meeting and you only pay if you attend.</p>
           <p class="text-xs text-[#0f172a]/60 mb-4">
             (via client area or email to support@fluance.io)
           </p>
