@@ -1,6 +1,6 @@
 ---
 layout: base.njk
-title: RDV Mensuel - Clarté - Fluance Pro
+title: RDV mensuel Clarté en ligne, 1h en petit groupe
 description: "RDV mensuel en ligne pour retrouver la clarté dans ton activité professionnelle et ton équilibre pro/perso."
 locale: fr
 newsletterPopup: false
@@ -175,11 +175,25 @@ permalink: /rdv/clarte/
     <h2 class="text-2xl font-semibold text-[#0A6BCE] text-center">Prochaine date</h2>
     
     <div class="max-w-2xl mx-auto space-y-4">
-      <div class="border-l-4 border-[#0A6BCE] pl-4 py-2">
-        <h3 class="font-semibold text-[#0A6BCE] mb-1">RDV Clarté : jeudi 17 décembre 2026</h3>
-        <p class="text-[#0f172a]/80 text-sm"><strong>À 14h</strong> (heure de France/Suisse/Belgique)</p>
+      {% if rdvClarte.upcoming %}
+      <div id="rdv-upcoming" data-start="{{ rdvClarte.iso }}" class="border-l-4 border-[#0A6BCE] pl-4 py-2">
+        <h3 class="font-semibold text-[#0A6BCE] mb-1">RDV Clarté : {{ rdvClarte.fr.date }}</h3>
+        <p class="text-[#0f172a]/80 text-sm"><strong>À {{ rdvClarte.fr.time }}</strong> (heure de France/Suisse/Belgique)</p>
         <p class="text-[#0f172a]/80 text-sm">En ligne via KMeet (un navigateur suffit)</p>
       </div>
+      {% endif %}
+      <div id="rdv-none" class="border-l-4 border-[#0A6BCE] pl-4 py-2"{% if rdvClarte.upcoming %} hidden{% endif %}>
+        <h3 class="font-semibold text-[#0A6BCE] mb-1">Prochaine date : sur demande</h3>
+        <p class="text-[#0f172a]/80 text-sm">Le RDV a lieu une fois par mois, en ligne. La prochaine date est communiquée sur demande : <a href="{{ '/contact/' | relativeUrl }}" class="text-[#0A6BCE] hover:underline">écris-moi</a> pour être prévenu·e dès qu'elle est fixée.</p>
+      </div>
+    <script>
+      (function () {
+        var up = document.getElementById('rdv-upcoming'), none = document.getElementById('rdv-none');
+        if (up && none && Date.now() > new Date(up.getAttribute('data-start')).getTime()) {
+          up.hidden = true; none.hidden = false;
+        }
+      })();
+    </script>
       
     </div>
   </section>

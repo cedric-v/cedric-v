@@ -1,6 +1,6 @@
 ---
 layout: base.njk
-title: Monthly Meeting - Clarity - Fluance Pro
+title: Monthly Clarity meeting online, 1h small group
 description: "Monthly online meeting to regain clarity in your professional activity and your work-life balance."
 locale: en
 newsletterPopup: false
@@ -168,11 +168,25 @@ translation: /rdv/clarte/
     <h2 class="text-2xl font-semibold text-[#0A6BCE] text-center">Upcoming date</h2>
     
     <div class="max-w-2xl mx-auto space-y-4">
-      <div class="border-l-4 border-[#0A6BCE] pl-4 py-2">
-        <h3 class="font-semibold text-[#0A6BCE] mb-1">Clarity Meeting - Thursday, December 17, 2026</h3>
-        <p class="text-[#0f172a]/80 text-sm">At 2:00 PM (France/Switzerland/Belgium time)</p>
+      {% if rdvClarte.upcoming %}
+      <div id="rdv-upcoming" data-start="{{ rdvClarte.iso }}" class="border-l-4 border-[#0A6BCE] pl-4 py-2">
+        <h3 class="font-semibold text-[#0A6BCE] mb-1">Clarity Meeting - {{ rdvClarte.en.date }}</h3>
+        <p class="text-[#0f172a]/80 text-sm">At {{ rdvClarte.en.time }} (France/Switzerland/Belgium time)</p>
         <p class="text-[#0f172a]/80 text-sm">Online via KMeet (a browser is enough)</p>
       </div>
+      {% endif %}
+      <div id="rdv-none" class="border-l-4 border-[#0A6BCE] pl-4 py-2"{% if rdvClarte.upcoming %} hidden{% endif %}>
+        <h3 class="font-semibold text-[#0A6BCE] mb-1">Next date: on request</h3>
+        <p class="text-[#0f172a]/80 text-sm">The meeting takes place once a month, online. The next date is shared on request: <a href="{{ '/en/contact/' | relativeUrl }}" class="text-[#0A6BCE] hover:underline">get in touch</a> to be notified as soon as it is set.</p>
+      </div>
+    <script>
+      (function () {
+        var up = document.getElementById('rdv-upcoming'), none = document.getElementById('rdv-none');
+        if (up && none && Date.now() > new Date(up.getAttribute('data-start')).getTime()) {
+          up.hidden = true; none.hidden = false;
+        }
+      })();
+    </script>
       
     </div>
   </section>

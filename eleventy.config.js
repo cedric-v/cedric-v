@@ -549,10 +549,10 @@ module.exports = async function (eleventyConfig) {
     }
 
     // Schema Event pour le RDV Clarté
-    if (page.url && page.url.includes('/rdv/clarte')) {
-      // Date du prochain RDV : jeudi 17 décembre 2026 à 14h (heure de France/Suisse/Belgique)
-      // Début décembre = CET (UTC+1) ; le passage à CEST (+02:00) a lieu fin mars.
-      const eventDate = new Date('2026-12-17T14:00:00+01:00');
+    // La date vient de src/_data/rdvClarte.js ; le schema est omis une fois la date passée.
+    const rdvClarte = require('./src/_data/rdvClarte.js')();
+    if (page.url && page.url.includes('/rdv/clarte') && rdvClarte.upcoming) {
+      const eventDate = new Date(rdvClarte.iso);
       const event = {
         "@context": "https://schema.org",
         "@type": "Event",
