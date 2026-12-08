@@ -34,7 +34,7 @@
   },
   "overrides": {
     "ws": "^8.23.1",
-    "cross-spawn": "^7.1.2"
+    "cross-spawn": "^8.0.0"
   },
   "engines": {
     "node": ">=26"
