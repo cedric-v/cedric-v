@@ -39,32 +39,9 @@ templateEngineOverride: njk
         Choisis l'accompagnement individuel adapté à tes besoins :<br>
         Focus SOS / Croissance / Immersion
       </h3>
-      <div class="grid gap-6 md:grid-cols-3 pt-4">
-        <div class="relative rounded-xl border border-[#0A6BCE]/20 p-5 text-center bg-white">
-          <h4 class="text-xl font-semibold text-[#0A6BCE]">Focus SOS</h4>
-          <p class="text-sm text-[#0f172a]/70 mb-3">Un problème précis et urgent, résolu en une séance</p>
-          <div class="text-2xl font-bold text-[#0A6BCE]">300 CHF</div>
-          <p class="text-xs text-[#0f172a]/60 mb-3">ou équivalent €</p>
-          <ul class="space-y-1 text-sm text-[#0f172a]/80 text-left"><li>• 1 session de 60 min centrée sur ton blocage</li><li>• Des conseils ciblés, applicables tout de suite</li><li>• Rediffusion pour tout réécouter</li></ul>
-        </div>
-        <div class="relative rounded-xl border-2 border-[#0A6BCE] p-5 text-center bg-white"><div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#0A6BCE] text-white px-3 py-0.5 rounded-full text-xs font-semibold">Populaire</div>
-          <h4 class="text-xl font-semibold text-[#0A6BCE]">Croissance</h4>
-          <p class="text-sm text-[#0f172a]/70 mb-3">Développer ton activité sereinement</p>
-          <div class="text-2xl font-bold text-[#0A6BCE]">875 CHF</div>
-          <p class="text-xs text-[#0f172a]/60 mb-3">ou 3 × 299 CHF · équivalent € HT</p>
-          <ul class="space-y-1 text-sm text-[#0f172a]/80 text-left"><li>• 3 sessions (1h30 d'audit, puis 60 min)</li><li>• Plan d'action et suivi sur 2-3 mois</li><li>• Support WhatsApp</li></ul>
-        </div>
-        <div class="relative rounded-xl border border-[#0A6BCE]/20 p-5 text-center bg-white">
-          <h4 class="text-xl font-semibold text-[#0A6BCE]">Immersion</h4>
-          <p class="text-sm text-[#0f172a]/70 mb-3">Accompagnement intensif</p>
-          <div class="text-2xl font-bold text-[#0A6BCE]">2500 CHF</div>
-          <p class="text-xs text-[#0f172a]/60 mb-3">ou 3 × 850 CHF · équivalent € HT</p>
-          <ul class="space-y-1 text-sm text-[#0f172a]/80 text-left"><li>• 7 sessions sur 4-6 mois</li><li>• Support prioritaire WhatsApp</li><li>• Révision de ta stratégie globale</li><li>🛡️ Après l'audit, si ça ne t'apporte rien, remboursement des sessions restantes</li></ul>
-        </div>
-      </div>
       <div class="text-center py-8">
-        <a href="{{ '/accompagnement/formules/' | relativeUrl }}" class="btn-primary inline-flex items-center gap-2">
-          Voir les formules <span>→</span>
+        <a href="#formules" class="btn-primary inline-flex items-center gap-2">
+          Voir les formules <span>↓</span>
         </a>
       </div>
       <div class="text-center py-8">
@@ -898,6 +875,41 @@ templateEngineOverride: njk
       });
     })();
   </script>
+
+  <section id="formules" class="section-card p-8 bg-white space-y-6" style="scroll-margin-top: 8rem;">
+    <div class="text-center space-y-2">
+      <h2 class="text-3xl font-semibold text-[#0A6BCE]">Les formules d'accompagnement</h2>
+      <p class="text-lg text-[#0f172a]/80">Choisis celle qui correspond à ton besoin du moment.</p>
+    </div>
+      <div class="grid gap-6 md:grid-cols-3 pt-4">
+        <div class="relative rounded-xl border border-[#0A6BCE]/20 p-5 text-center bg-white">
+          <h4 class="text-xl font-semibold text-[#0A6BCE]">Focus SOS</h4>
+          <p class="text-sm text-[#0f172a]/70 mb-3">Un problème précis et urgent, résolu en une séance</p>
+          <div class="text-2xl font-bold text-[#0A6BCE]">300 CHF</div>
+          <p class="text-xs text-[#0f172a]/60 mb-3">ou équivalent €</p>
+          <ul class="space-y-1 text-sm text-[#0f172a]/80 text-left"><li>• 1 session de 60 min centrée sur ton blocage</li><li>• Des conseils ciblés, applicables tout de suite</li><li>• Rediffusion pour tout réécouter</li></ul>
+        </div>
+        <div class="relative rounded-xl border-2 border-[#0A6BCE] p-5 text-center bg-white"><div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#0A6BCE] text-white px-6 py-1 rounded-full text-xs font-semibold">Populaire</div>
+          <h4 class="text-xl font-semibold text-[#0A6BCE]">Croissance</h4>
+          <p class="text-sm text-[#0f172a]/70 mb-3">Développer ton activité sereinement</p>
+          <div class="text-2xl font-bold text-[#0A6BCE]">875 CHF</div>
+          <p class="text-xs text-[#0f172a]/60 mb-3">ou 3 × 299 CHF · équivalent € HT</p>
+          <ul class="space-y-1 text-sm text-[#0f172a]/80 text-left"><li>• 3 sessions (1h30 d'audit, puis 60 min)</li><li>• Plan d'action et suivi sur 2-3 mois</li><li>• Support WhatsApp</li></ul>
+        </div>
+        <div class="relative rounded-xl border border-[#0A6BCE]/20 p-5 text-center bg-white">
+          <h4 class="text-xl font-semibold text-[#0A6BCE]">Immersion</h4>
+          <p class="text-sm text-[#0f172a]/70 mb-3">Accompagnement intensif</p>
+          <div class="text-2xl font-bold text-[#0A6BCE]">2500 CHF</div>
+          <p class="text-xs text-[#0f172a]/60 mb-3">ou 3 × 850 CHF · équivalent € HT</p>
+          <ul class="space-y-1 text-sm text-[#0f172a]/80 text-left"><li>• 7 sessions sur 4-6 mois</li><li>• Support prioritaire WhatsApp</li><li>• Révision de ta stratégie globale</li><li>🛡️ Après l'audit, si ça ne t'apporte rien, remboursement des sessions restantes</li></ul>
+        </div>
+      </div>
+    <div class="text-center">
+      <a href="{{ '/accompagnement/formules/' | relativeUrl }}" class="inline-flex items-center gap-2 border-2 border-[#0A6BCE] text-[#0A6BCE] rounded-full px-7 py-3.5 font-semibold">
+        Voir le détail des formules <span>→</span>
+      </a>
+    </div>
+  </section>
 
   <section class="text-center space-y-6">
     <h2 class="text-3xl font-semibold text-[#0A6BCE]">Prêt·e à être accompagné·e pour développer ton activité avec clarté ?</h2>
