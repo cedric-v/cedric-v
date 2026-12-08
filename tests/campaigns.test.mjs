@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { runCampaigns, CAMPAIGNS } from '../functions/utils/campaigns.js';
+import { runCampaigns, campaignReport, CAMPAIGNS } from '../functions/utils/campaigns.js';
 
 function kv() {
   const m = new Map();
@@ -93,4 +93,13 @@ test('aucun envoi après la clôture', async () => {
 
 test('trois campagnes aux dates prévues', () => {
   assert.deepEqual(CAMPAIGNS.map((c) => c.date), ['2026-12-15', '2027-01-12', '2027-01-18']);
+});
+
+test('compte rendu : rien les jours sans envoi, alerte en cas d’échec ou d’erreur', () => {
+  assert.equal(campaignReport({ today: '2026-12-10', campaigns: [] }), null);
+  const ok = campaignReport({ today: '2026-12-15', campaigns: [{ id: 'a', audience: 275, pending: 275, sentNow: 150, failed: 0 }] });
+  assert.match(ok.subject, /✅/);
+  assert.match(ok.text, /150 envoyé\(s\), 0 échec\(s\), 125 restant/);
+  assert.match(campaignReport({ today: '2026-12-15', campaigns: [{ id: 'a', audience: 5, pending: 5, sentNow: 3, failed: 2 }] }).subject, /🚨/);
+  assert.match(campaignReport({ today: '2026-12-15', error: 'MAILJET_CONFIGURATION_MISSING', campaigns: [] }).subject, /🚨/);
 });

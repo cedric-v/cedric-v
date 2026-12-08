@@ -80,4 +80,4 @@ Code : `functions/utils/campaigns.js`, tests : `tests/campaigns.test.mjs`.
   ou supprimer l'entrée `janvier2027_relance` de `CAMPAIGNS`.
 - **Vérifier :** `curl -H "Authorization: Bearer $NEWSLETTER_REMIND_KEY" "https://cedricv.com/api/newsletter-remind?dry=1"`
   renvoie `audienceSize` (abonnés actifs de la liste Mailjet du site, à comparer aux ~275 attendus) et, les jours de campagne, le nombre de destinataires, sans rien envoyer. Utilisable dès le déploiement.
-- **Après :** la réponse du cron indique `sentNow`, `pending`, `failed` par campagne.
+- **Après :** chaque jour d'envoi, un compte rendu part par e-mail à `CONTACT_TO_EMAIL` (✅ envoyés / 🚨 échecs ou erreur de configuration). Rien les autres jours. Les logs du Worker sont désactivés (observabilité coupée) : ne pas compter dessus.

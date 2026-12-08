@@ -1,6 +1,6 @@
 import { sendEmail } from '../utils/mailjet.js';
 import { reminderEmail } from '../utils/newsletter-emails.js';
-import { runCampaigns } from '../utils/campaigns.js';
+import { runCampaigns, campaignReport } from '../utils/campaigns.js';
 
 // Relance des doubles opt-in non confirmés. Pages Functions ne supporte pas
 // les cron triggers : un workflow GitHub Actions (newsletter-remind.yml)
@@ -107,6 +107,13 @@ async function run(request, env) {
   } catch (error) {
     console.error('[newsletter-remind] campagnes', error.message);
     summary.campaigns = { error: error.message };
+  }
+  // Compte rendu par e-mail (aucun message les jours sans envoi). Un échec d'envoi ne casse rien.
+  try {
+    const report = campaignReport(summary.campaigns.today ? summary.campaigns : (summary.campaigns.error ? { ...summary.campaigns, today: 'erreur' } : null));
+    if (report && env.CONTACT_TO_EMAIL) await sendEmail(env, { to: env.CONTACT_TO_EMAIL, ...report });
+  } catch (error) {
+    console.error('[newsletter-remind] compte rendu', error.message);
   }
   return json({ success: true, ...summary });
 }

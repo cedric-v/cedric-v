@@ -192,3 +192,26 @@ export async function runCampaigns(env, { now = new Date(), dryRun = false, site
   if (!dryRun) await env.NEWSLETTER_KV.put(dayKey(summary.today), JSON.stringify(daily), { expirationTtl: 3 * 86400 });
   return summary;
 }
+
+// Compte rendu envoyé à l'administrateur : l'observabilité du Worker est désactivée et un résultat
+// en erreur reste un HTTP 200, donc sans ce message un incident passerait inaperçu.
+// Retourne null s'il n'y a rien à signaler (jour sans envoi).
+export function campaignReport(result) {
+  if (!result) return null;
+  const lines = [];
+  let problem = false;
+  if (result.error) { problem = true; lines.push(`Erreur : ${result.error}`); }
+  for (const c of result.campaigns || []) {
+    if (c.sentNow || c.failed) {
+      if (c.failed) problem = true;
+      lines.push(`${c.id} : ${c.sentNow} envoyé(s), ${c.failed} échec(s), ${c.pending - c.sentNow} restant(s) sur ${c.audience} destinataires`);
+    }
+  }
+  if (!lines.length) return null;
+  const text = `Campagne janvier 2027 (${result.today})\n\n${lines.join('\n')}\n\nNotification automatique, cedricv.com`;
+  return {
+    subject: `${problem ? '🚨' : '✅'} Campagne janvier 2027, compte rendu du ${result.today}`,
+    text,
+    html: `<pre style="font-family:Arial,sans-serif;font-size:14px;line-height:1.6">${text.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c])}</pre>`,
+  };
+}
