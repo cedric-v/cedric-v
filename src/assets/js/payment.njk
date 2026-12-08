@@ -95,12 +95,12 @@ async function redirectToStripeCheckout(product, locale = 'fr', event = null, va
     let lastName = storedLastName;
 
     // Pour les abonnements, RDV Clarté, 21 Jours et Focus SOS, l'email/prénom/nom sont obligatoires
-    const isRequiredForProduct = (product === 'complet' || product === 'rdv-clarte' || product === '21jours' || product === 'focus-sos' || product === 'site-vitrine' || product === 'diagnostic-digital');
+    const isRequiredForProduct = (product === 'complet' || product === 'rdv-clarte' || product === '21jours' || product === 'focus-sos' || product === 'croissance' || product === 'immersion' || product === 'site-vitrine' || product === 'diagnostic-digital');
     const isMissingInfo = !email || !firstName || !lastName;
 
     if (isRequiredForProduct && isMissingInfo) {
       let customDesc = null;
-      if (product === 'focus-sos') {
+      if (product === 'focus-sos' || product === 'croissance' || product === 'immersion') {
         customDesc = locale === 'en' ? 'Please enter your details to finalize your order.' : 'Veuillez entrer vos informations pour finaliser votre commande.';
       }
       

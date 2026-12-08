@@ -67,3 +67,14 @@
     <a href="{{ '/mentions-legales/' | relativeUrl }}" target="_blank" rel="noopener">{{ "contact.privacyLink" | t }}</a>.
   </p>
 </form>
+<script>
+  // Pré-remplissage (liste blanche) : /contact/?facture=croissance → demande de facture
+  (function () {
+    var form = document.getElementById({{ formId | dump | safe }});
+    var ta = form && form.querySelector('textarea[name="message"]');
+    var key = new URLSearchParams(location.search).get('facture');
+    var names = { 'focus-sos': 'Focus SOS (300 CHF)', 'croissance': 'Croissance (875 CHF)', 'immersion': 'Immersion (2500 CHF)' };
+    if (!ta || ta.value || !names[key]) return;
+    ta.value = {% if locale == 'fr' %}'Bonjour, je souhaite régler la formule ' + names[key] + ' par facture. Merci de me communiquer la marche à suivre.'{% else %}'Hello, I would like to pay for the ' + names[key] + ' formula by invoice. Please let me know how to proceed.'{% endif %};
+  })();
+</script>
