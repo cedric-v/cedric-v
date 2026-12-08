@@ -11,6 +11,21 @@ translation: /en/site-web-rapide/
 
 <section class="max-w-4xl mx-auto px-6 py-16 space-y-12">
 
+  <!-- Offre janvier 2027 : se masque automatiquement après la date de fin. Retirer ce bloc ensuite. -->
+  <aside id="offre-janvier" data-offer-end="2027-02-01" class="bg-[#c9e2f7] border-2 border-[#0A6BCE]/70 rounded-xl shadow-lg text-center" style="padding: 1.5rem 1.75rem; scroll-margin-top: 6rem;">
+    <p class="text-sm font-semibold uppercase tracking-[0.12em] text-[#095FAE] mb-2">Offre de janvier 2027</p>
+    <p class="text-2xl font-bold text-[#0f172a] mb-2">3 sites livrés en 1 semaine, avec un RDV Clarté offert</p>
+    <p class="text-lg text-[#0f172a]/80 mb-4">Je prends 3 projets en janvier 2027. Les places sont attribuées dans l’ordre des demandes. L’offre se termine le 31 janvier 2027.</p>
+    <a href="https://cal.com/cedricv/session" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 p-4 bg-[#0A6BCE] text-white rounded-xl font-bold text-lg hover:shadow-lg transition-all">Réserver mon échange gratuit de 25 min <span>→</span></a>
+  </aside>
+  <script>
+    (function () {
+      var el = document.getElementById('offre-janvier');
+      if (el && Date.now() >= Date.parse(el.getAttribute('data-offer-end') + 'T00:00:00+01:00')) el.remove();
+    })();
+  </script>
+
+
   <header class="space-y-8 text-center">
     <h1 class="text-4xl md:text-6xl font-semibold text-[#0f172a] leading-tight">
       Votre site web <span class="text-[#0A6BCE]">en 1 semaine</span>.
