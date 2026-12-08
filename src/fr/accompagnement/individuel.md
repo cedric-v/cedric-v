@@ -52,14 +52,14 @@ templateEngineOverride: njk
           <p class="text-sm text-[#0f172a]/70 mb-3">Développer ton activité sereinement</p>
           <div class="text-2xl font-bold text-[#0A6BCE]">875 CHF</div>
           <p class="text-xs text-[#0f172a]/60 mb-3">ou 3 × 299 CHF · équivalent € HT</p>
-          <ul class="space-y-1 text-sm text-[#0f172a]/80 text-left"><li>• 3 sessions (1h30 d'audit, puis 60 min)</li><li>• Plan d'action et suivi sur 2-3 mois</li><li>• Support WhatsApp</li><li>🛡️ Si la 1re session ne t'apporte rien, je ne facture pas la suite</li></ul>
+          <ul class="space-y-1 text-sm text-[#0f172a]/80 text-left"><li>• 3 sessions (1h30 d'audit, puis 60 min)</li><li>• Plan d'action et suivi sur 2-3 mois</li><li>• Support WhatsApp</li></ul>
         </div>
         <div class="relative rounded-xl border border-[#0A6BCE]/20 p-5 text-center bg-white">
           <h4 class="text-xl font-semibold text-[#0A6BCE]">Immersion</h4>
           <p class="text-sm text-[#0f172a]/70 mb-3">Accompagnement intensif</p>
           <div class="text-2xl font-bold text-[#0A6BCE]">2500 CHF</div>
           <p class="text-xs text-[#0f172a]/60 mb-3">ou 3 × 850 CHF · équivalent € HT</p>
-          <ul class="space-y-1 text-sm text-[#0f172a]/80 text-left"><li>• 7 sessions sur 4-6 mois</li><li>• Support prioritaire WhatsApp</li><li>• Révision de ta stratégie globale</li><li>🛡️ Si la 1re session ne t'apporte rien, je ne facture pas la suite</li></ul>
+          <ul class="space-y-1 text-sm text-[#0f172a]/80 text-left"><li>• 7 sessions sur 4-6 mois</li><li>• Support prioritaire WhatsApp</li><li>• Révision de ta stratégie globale</li><li>🛡️ Après l'audit, si ça ne t'apporte rien, remboursement des sessions restantes</li></ul>
         </div>
       </div>
       <div class="text-center py-8">

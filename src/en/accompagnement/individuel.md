@@ -52,14 +52,14 @@ templateEngineOverride: njk
           <p class="text-sm text-[#0f172a]/70 mb-3">Grow your business with ease</p>
           <div class="text-2xl font-bold text-[#0A6BCE]">875 CHF</div>
           <p class="text-xs text-[#0f172a]/60 mb-3">or 3 × 299 CHF · equivalent € excl. VAT</p>
-          <ul class="space-y-1 text-sm text-[#0f172a]/80 text-left"><li>• 3 sessions (1h30 audit, then 60 min)</li><li>• Action plan and 2-3 months follow-up</li><li>• WhatsApp support</li><li>🛡️ If session 1 brings nothing, I don't charge for the rest</li></ul>
+          <ul class="space-y-1 text-sm text-[#0f172a]/80 text-left"><li>• 3 sessions (1h30 audit, then 60 min)</li><li>• Action plan and 2-3 months follow-up</li><li>• WhatsApp support</li></ul>
         </div>
         <div class="relative rounded-xl border border-[#0A6BCE]/20 p-5 text-center bg-white">
           <h4 class="text-xl font-semibold text-[#0A6BCE]">Immersion</h4>
           <p class="text-sm text-[#0f172a]/70 mb-3">Intensive, complete support</p>
           <div class="text-2xl font-bold text-[#0A6BCE]">2500 CHF</div>
           <p class="text-xs text-[#0f172a]/60 mb-3">or 3 × 850 CHF · equivalent € excl. VAT</p>
-          <ul class="space-y-1 text-sm text-[#0f172a]/80 text-left"><li>• 7 sessions over 4-6 months</li><li>• Priority WhatsApp support</li><li>• Review of your overall strategy</li><li>🛡️ If session 1 brings nothing, I don't charge for the rest</li></ul>
+          <ul class="space-y-1 text-sm text-[#0f172a]/80 text-left"><li>• 7 sessions over 4-6 months</li><li>• Priority WhatsApp support</li><li>• Review of your overall strategy</li><li>🛡️ After the audit, if it brings nothing, remaining sessions refunded</li></ul>
         </div>
       </div>
       <div class="text-center py-8">

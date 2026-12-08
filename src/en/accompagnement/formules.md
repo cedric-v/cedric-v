@@ -102,7 +102,6 @@ permalink: /en/accompagnement/formules/
       </div>
 
       <div class="text-center pt-6 mt-auto">
-        <p class="text-sm text-[#0A6BCE] font-semibold mb-4">🛡️ If after the first session you feel it brought you nothing, I won't charge for the rest.</p>
         <a href="https://cal.com/cedricv/session" target="_blank" rel="noopener noreferrer" class="btn-primary inline-flex items-center gap-2 w-full justify-center">
           Book Growth
         </a>
@@ -154,7 +153,7 @@ permalink: /en/accompagnement/formules/
       </div>
 
       <div class="text-center pt-6 mt-auto">
-        <p class="text-sm text-[#0A6BCE] font-semibold mb-4">🛡️ If after the first session you feel it brought you nothing, I won't charge for the rest.</p>
+        <p class="text-sm text-[#0A6BCE] font-semibold mb-4">🛡️ After the first session (the audit), if it brought you nothing, you stop there and I refund the remaining sessions.</p>
         <a href="https://cal.com/cedricv/session" target="_blank" rel="noopener noreferrer" class="btn-primary inline-flex items-center gap-2 w-full justify-center">
           Book Immersion
         </a>
