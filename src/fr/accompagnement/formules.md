@@ -153,6 +153,7 @@ permalink: /accompagnement/formules/
       </div>
 
       <div class="text-center pt-6 mt-auto">
+        <p class="text-sm text-[#0A6BCE] font-semibold mb-4">🛡️ Après la première session (l'audit), si elle ne t'a rien apporté, tu arrêtes là et je te rembourse les sessions restantes.</p>
         <a href="https://cal.com/cedricv/session" target="_blank" rel="noopener noreferrer" class="btn-primary inline-flex items-center gap-2 w-full justify-center">
           Réserver Immersion
         </a>

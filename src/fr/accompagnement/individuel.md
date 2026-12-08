@@ -59,7 +59,7 @@ templateEngineOverride: njk
           <p class="text-sm text-[#0f172a]/70 mb-3">Accompagnement intensif</p>
           <div class="text-2xl font-bold text-[#0A6BCE]">2500 CHF</div>
           <p class="text-xs text-[#0f172a]/60 mb-3">ou 3 × 850 CHF · équivalent € HT</p>
-          <ul class="space-y-1 text-sm text-[#0f172a]/80 text-left"><li>• 7 sessions sur 4-6 mois</li><li>• Support prioritaire WhatsApp</li><li>• Révision de ta stratégie globale</li></ul>
+          <ul class="space-y-1 text-sm text-[#0f172a]/80 text-left"><li>• 7 sessions sur 4-6 mois</li><li>• Support prioritaire WhatsApp</li><li>• Révision de ta stratégie globale</li><li>🛡️ Après l'audit, si ça ne t'apporte rien, remboursement des sessions restantes</li></ul>
         </div>
       </div>
       <div class="text-center py-8">

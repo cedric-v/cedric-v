@@ -272,7 +272,8 @@ permalink: /rdv/clarte/
         <div class="text-center pt-4 border-t border-[#0A6BCE]/20">
           <div class="text-2xl font-bold text-[#0A6BCE] mb-2">69 CHF TTC</div>
           <p class="text-sm text-[#0f172a]/60 mb-1">(équivalent en €)</p>
-          <p class="text-sm text-[#0f172a]/80 mb-4"><strong>par mois, résiliable facilement à tout moment.</strong></p>
+          <p class="text-sm text-[#0f172a]/80 mb-2"><strong>par mois, résiliable facilement à tout moment.</strong></p>
+          <p class="text-sm text-[#0A6BCE] font-semibold mb-4">Premier mois sans risque : tu peux résilier avant le RDV, tu ne paies que si tu participes.</p>
           <p class="text-xs text-[#0f172a]/60 mb-4">
             (via l'espace client ou un e-mail à support@fluance.io)
           </p>
