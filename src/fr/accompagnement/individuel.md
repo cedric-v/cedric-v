@@ -42,10 +42,10 @@ templateEngineOverride: njk
       <div class="grid gap-6 md:grid-cols-3 pt-4">
         <div class="relative rounded-xl border border-[#0A6BCE]/20 p-5 text-center bg-white">
           <h4 class="text-xl font-semibold text-[#0A6BCE]">Focus SOS</h4>
-          <p class="text-sm text-[#0f172a]/70 mb-3">Un besoin urgent et précis</p>
+          <p class="text-sm text-[#0f172a]/70 mb-3">Un problème précis et urgent, résolu en une séance</p>
           <div class="text-2xl font-bold text-[#0A6BCE]">300 CHF</div>
           <p class="text-xs text-[#0f172a]/60 mb-3">ou équivalent €</p>
-          <ul class="space-y-1 text-sm text-[#0f172a]/80 text-left"><li>• 1 session de 60 min</li><li>• Accès à la rediffusion</li></ul>
+          <ul class="space-y-1 text-sm text-[#0f172a]/80 text-left"><li>• 1 session de 60 min centrée sur ton blocage</li><li>• Des conseils ciblés, applicables tout de suite</li><li>• Rediffusion pour tout réécouter</li></ul>
         </div>
         <div class="relative rounded-xl border-2 border-[#0A6BCE] p-5 text-center bg-white"><div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#0A6BCE] text-white px-3 py-0.5 rounded-full text-xs font-semibold">Populaire</div>
           <h4 class="text-xl font-semibold text-[#0A6BCE]">Croissance</h4>
