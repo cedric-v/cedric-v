@@ -1,6 +1,6 @@
 ---
 layout: base.njk
-title: Individual Coaching - Fluance Pro
+title: Individual coaching for entrepreneurs
 description: "Entrepreneur: a condensed guide to clarify your vision and materialize it with simplicity without scattering or exhausting yourself."
 locale: en
 newsletterPopup: false
@@ -39,6 +39,29 @@ templateEngineOverride: njk
         Choose the individual coaching adapted to your needs:<br>
         Focus SOS / Growth / Immersion
       </h3>
+      <div class="grid gap-6 md:grid-cols-3 pt-4">
+        <div class="relative rounded-xl border border-[#0A6BCE]/20 p-5 text-center bg-white">
+          <h4 class="text-xl font-semibold text-[#0A6BCE]">Focus SOS</h4>
+          <p class="text-sm text-[#0f172a]/70 mb-3">An urgent, specific need</p>
+          <div class="text-2xl font-bold text-[#0A6BCE]">300 CHF</div>
+          <p class="text-xs text-[#0f172a]/60 mb-3">or equivalent in €</p>
+          <ul class="space-y-1 text-sm text-[#0f172a]/80 text-left"><li>• 1 session of 60 min</li><li>• Access to the replay</li></ul>
+        </div>
+        <div class="relative rounded-xl border-2 border-[#0A6BCE] p-5 text-center bg-white"><div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#0A6BCE] text-white px-3 py-0.5 rounded-full text-xs font-semibold">Popular</div>
+          <h4 class="text-xl font-semibold text-[#0A6BCE]">Growth</h4>
+          <p class="text-sm text-[#0f172a]/70 mb-3">Grow your business with ease</p>
+          <div class="text-2xl font-bold text-[#0A6BCE]">875 CHF</div>
+          <p class="text-xs text-[#0f172a]/60 mb-3">or 3 × 299 CHF · equivalent € excl. VAT</p>
+          <ul class="space-y-1 text-sm text-[#0f172a]/80 text-left"><li>• 3 sessions (1h30 audit, then 60 min)</li><li>• Action plan and 2-3 months follow-up</li><li>• WhatsApp support</li></ul>
+        </div>
+        <div class="relative rounded-xl border border-[#0A6BCE]/20 p-5 text-center bg-white">
+          <h4 class="text-xl font-semibold text-[#0A6BCE]">Immersion</h4>
+          <p class="text-sm text-[#0f172a]/70 mb-3">Intensive, complete support</p>
+          <div class="text-2xl font-bold text-[#0A6BCE]">2500 CHF</div>
+          <p class="text-xs text-[#0f172a]/60 mb-3">or 3 × 850 CHF · equivalent € excl. VAT</p>
+          <ul class="space-y-1 text-sm text-[#0f172a]/80 text-left"><li>• 7 sessions over 4-6 months</li><li>• Priority WhatsApp support</li><li>• Review of your overall strategy</li></ul>
+        </div>
+      </div>
       <div class="text-center py-8">
         <a href="{{ '/en/accompagnement/formules/' | relativeUrl }}" class="btn-primary inline-flex items-center gap-2">
           See formulas <span>→</span>
@@ -125,7 +148,7 @@ templateEngineOverride: njk
         <ul class="space-y-2 text-[#0f172a]/80 text-left">
           <li>⮕ <strong>Perspective</strong></li>
           <li>⮕ <strong>Support</strong></li>
-          <li><strong>Save time</strong> by being <strong>guided</strong> by an <strong>experienced entrepreneur</strong></li>
+          <li>⮕ <strong>Save time</strong> by being <strong>guided</strong> by an <strong>experienced entrepreneur</strong></li>
         </ul>
       </div>
     </div>

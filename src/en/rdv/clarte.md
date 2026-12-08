@@ -1,6 +1,6 @@
 ---
 layout: base.njk
-title: Monthly Meeting - Clarity - Fluance Pro
+title: Monthly Clarity meeting online, 1h small group
 description: "Monthly online meeting to regain clarity in your professional activity and your work-life balance."
 locale: en
 newsletterPopup: false

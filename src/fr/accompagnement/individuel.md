@@ -1,6 +1,6 @@
 ---
 layout: base.njk
-title: Accompagnement Individuel - Fluance Pro
+title: Accompagnement individuel pour entrepreneurs
 description: "Entrepreneur(e) : un condensé de conseils pour clarifier ta vision et la matérialiser avec simplicité sans t'éparpiller ni t'épuiser."
 locale: fr
 newsletterPopup: false
@@ -26,7 +26,7 @@ templateEngineOverride: njk
   <section class="space-y-8">
     <div class="text-center space-y-4">
       <h2 class="text-3xl font-semibold text-[#0A6BCE]">
-        En tant que mirroir stratégique, je t'accompagne pour identifier puis actionner<br>
+        En tant que miroir stratégique, je t'accompagne pour identifier puis actionner<br>
         <strong>les plus petits changements générant la plus grande transformation</strong>.
       </h2>
       <p class="text-xl text-[#0f172a]/80 mt-4 max-w-4xl mx-auto">
@@ -39,6 +39,29 @@ templateEngineOverride: njk
         Choisis l'accompagnement individuel adapté à tes besoins :<br>
         Focus SOS / Croissance / Immersion
       </h3>
+      <div class="grid gap-6 md:grid-cols-3 pt-4">
+        <div class="relative rounded-xl border border-[#0A6BCE]/20 p-5 text-center bg-white">
+          <h4 class="text-xl font-semibold text-[#0A6BCE]">Focus SOS</h4>
+          <p class="text-sm text-[#0f172a]/70 mb-3">Un besoin urgent et précis</p>
+          <div class="text-2xl font-bold text-[#0A6BCE]">300 CHF</div>
+          <p class="text-xs text-[#0f172a]/60 mb-3">ou équivalent €</p>
+          <ul class="space-y-1 text-sm text-[#0f172a]/80 text-left"><li>• 1 session de 60 min</li><li>• Accès à la rediffusion</li></ul>
+        </div>
+        <div class="relative rounded-xl border-2 border-[#0A6BCE] p-5 text-center bg-white"><div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#0A6BCE] text-white px-3 py-0.5 rounded-full text-xs font-semibold">Populaire</div>
+          <h4 class="text-xl font-semibold text-[#0A6BCE]">Croissance</h4>
+          <p class="text-sm text-[#0f172a]/70 mb-3">Développer ton activité sereinement</p>
+          <div class="text-2xl font-bold text-[#0A6BCE]">875 CHF</div>
+          <p class="text-xs text-[#0f172a]/60 mb-3">ou 3 × 299 CHF · équivalent € HT</p>
+          <ul class="space-y-1 text-sm text-[#0f172a]/80 text-left"><li>• 3 sessions (1h30 d'audit, puis 60 min)</li><li>• Plan d'action et suivi sur 2-3 mois</li><li>• Support WhatsApp</li></ul>
+        </div>
+        <div class="relative rounded-xl border border-[#0A6BCE]/20 p-5 text-center bg-white">
+          <h4 class="text-xl font-semibold text-[#0A6BCE]">Immersion</h4>
+          <p class="text-sm text-[#0f172a]/70 mb-3">Accompagnement intensif</p>
+          <div class="text-2xl font-bold text-[#0A6BCE]">2500 CHF</div>
+          <p class="text-xs text-[#0f172a]/60 mb-3">ou 3 × 850 CHF · équivalent € HT</p>
+          <ul class="space-y-1 text-sm text-[#0f172a]/80 text-left"><li>• 7 sessions sur 4-6 mois</li><li>• Support prioritaire WhatsApp</li><li>• Révision de ta stratégie globale</li></ul>
+        </div>
+      </div>
       <div class="text-center py-8">
         <a href="{{ '/accompagnement/formules/' | relativeUrl }}" class="btn-primary inline-flex items-center gap-2">
           Voir les formules <span>→</span>
@@ -125,7 +148,7 @@ templateEngineOverride: njk
         <ul class="space-y-2 text-[#0f172a]/80 text-left">
           <li>⮕ Du <strong>recul</strong></li>
           <li>⮕ Du <strong>soutien</strong></li>
-          <li><strong>Gagner du temps</strong> en étant <strong>guidé</strong> par un <strong>entrepreneur expérimenté</strong></li>
+          <li>⮕ <strong>Gagner du temps</strong> en étant <strong>guidé</strong> par un <strong>entrepreneur expérimenté</strong></li>
         </ul>
       </div>
     </div>

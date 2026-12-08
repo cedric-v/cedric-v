@@ -1,6 +1,6 @@
 ---
 layout: base.njk
-title: RDV Mensuel - Clarté - Fluance Pro
+title: RDV mensuel Clarté en ligne, 1h en petit groupe
 description: "RDV mensuel en ligne pour retrouver la clarté dans ton activité professionnelle et ton équilibre pro/perso."
 locale: fr
 newsletterPopup: false
