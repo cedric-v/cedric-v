@@ -1,0 +1,193 @@
+import { mailjetRequest, sendBatch } from './mailjet.js';
+import { createConfirmationToken } from './newsletter-token.js';
+
+// Campagne ponctuelle « site web en 1 semaine, janvier 2027 » (texte : docs/campagne-janvier-2027.md).
+// Exécutée par le cron quotidien existant (/api/newsletter-remind, 6 h 45 UTC = 7 h 45 en Suisse) :
+// aucun brouillon ni clé à gérer dans Mailjet, aucune étape manuelle.
+//
+// - Un envoi par adresse et par campagne (clé KV `cedricv:campaign:<id>`) : relancer le job ne renvoie rien.
+// - Plafond quotidien (CAMPAIGN_DAILY_CAP, 150 par défaut) : le plan gratuit Mailjet limite à 200 e-mails/jour,
+//   transactionnels compris. Au-delà, l'envoi continue le lendemain (CATCH_UP_DAYS jours de rattrapage).
+// - Désinscrits et exclus (CAMPAIGN_EXCLUDE, adresses séparées par des virgules) jamais écrits.
+// - Relance : uniquement les destinataires de l'offre. Les personnes qui ont déjà réservé ou répondu
+//   se retirent en ajoutant leur adresse à CAMPAIGN_EXCLUDE (variable Pages) avant le 18 janvier.
+
+const SITE_URL = 'https://cedricv.com';
+export const OFFER_URL = `${SITE_URL}/fr/site-web-rapide/?utm_source=mailjet&utm_campaign=janvier-2027#offre-janvier`;
+const CATCH_UP_DAYS = 3;
+const DEFAULT_DAILY_CAP = 150;
+const BATCH_SIZE = 50;
+const END_DATE = '2027-01-31'; // clôture de l'offre : aucun envoi après cette date
+
+const p = (t) => `<p style="margin:0 0 16px">${t}</p>`;
+const li = (t) => `<li style="margin:0 0 8px">${t}</li>`;
+const btn = (label) =>
+  `<p style="margin:24px 0"><a href="${OFFER_URL}" style="background:#0A6BCE;color:#fff;padding:14px 22px;border-radius:10px;text-decoration:none;font-weight:bold;display:inline-block">${label}</a></p>`;
+const esc = (v) => String(v || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+
+function wrap(body, unsubUrl) {
+  return `<!doctype html><html lang="fr"><body style="margin:0"><div style="font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.55;color:#0f172a;max-width:600px;margin:0 auto;padding:24px">${body}<p style="margin:32px 0 0;font-size:12px;color:#64748b">Tu reçois cet e-mail car tu es inscrit·e à ma newsletter. <a href="${unsubUrl}" style="color:#64748b">Me désinscrire</a></p></div></body></html>`;
+}
+
+export const CAMPAIGNS = [
+  {
+    id: 'janvier2027_teasing',
+    date: '2026-12-15',
+    audience: 'list',
+    subject: 'Une idée pour ton site en 2027',
+    html: (n, u) => wrap(
+      p(`Bonjour${n ? ` ${esc(n)}` : ''},`) +
+      p('Une courte note avant la pause de fin d’année.') +
+      p('En janvier, j’ouvre <strong>3 places</strong> pour créer ou refaire un site web, livré en <strong>1 semaine</strong> : simple, rapide, sans abonnement imposé ni plugins à surveiller.') +
+      p('Les 3 personnes retenues recevront aussi <strong>un RDV Clarté offert</strong> pour poser leurs priorités 2027.') +
+      p('Si l’idée t’intéresse, réponds simplement « oui » à ce mail : je te préviens en premier le 12 janvier.') +
+      p('Belle fin d’année,<br>Cédric'), u),
+    text: (n, u) => `Bonjour${n ? ` ${n}` : ''},\n\nUne courte note avant la pause de fin d’année.\n\nEn janvier, j’ouvre 3 places pour créer ou refaire un site web, livré en 1 semaine : simple, rapide, sans abonnement imposé ni plugins à surveiller.\n\nLes 3 personnes retenues recevront aussi un RDV Clarté offert pour poser leurs priorités 2027.\n\nSi l’idée t’intéresse, réponds simplement « oui » à ce mail : je te préviens en premier le 12 janvier.\n\nBelle fin d’année,\nCédric\n\nMe désinscrire : ${u}\n`,
+  },
+  {
+    id: 'janvier2027_offre',
+    date: '2027-01-12',
+    audience: 'list',
+    subject: '3 sites livrés en 1 semaine, ouverture aujourd’hui',
+    html: (n, u) => wrap(
+      p(`Bonjour${n ? ` ${esc(n)}` : ''},`) +
+      p('Comme annoncé, les 3 places de janvier sont ouvertes.') +
+      p('<strong>Ce que tu obtiens</strong>') +
+      `<ul style="margin:0 0 16px;padding-left:20px">` +
+      li('Un site professionnel, propre et rapide, <strong>livré en 1 semaine</strong> (dès 1 000 CHF HT)') +
+      li('Un site que tu modifies toi-même, même depuis ton téléphone') +
+      li('Un référencement pensé pour Google <strong>et</strong> pour les IA comme ChatGPT') +
+      li('<strong>Un RDV Clarté offert</strong> (1 h en ligne, en petit groupe) pour clarifier tes priorités 2027, au choix le jeudi 21 janvier ou le jeudi 4 février, à 14 h') +
+      `</ul>` +
+      p('<strong>Ce qu’en disent ceux qui l’ont vécu</strong>') +
+      p('« Je peux enfin faire évoluer mon site au rythme de mes idées et de mes projets ! » <em>(Nathalie, kinésithérapeute)</em><br>« Un site super propre et efficace, réalisé en très peu de temps. » <em>(Fábio)</em>') +
+      btn('Voir l’offre et réserver un échange gratuit de 25 min') +
+      p('Les places sont attribuées dans l’ordre des demandes.') +
+      p('Cédric'), u),
+    text: (n, u) => `Bonjour${n ? ` ${n}` : ''},\n\nComme annoncé, les 3 places de janvier sont ouvertes.\n\nCe que tu obtiens :\n- Un site professionnel, propre et rapide, livré en 1 semaine (dès 1 000 CHF HT)\n- Un site que tu modifies toi-même, même depuis ton téléphone\n- Un référencement pensé pour Google et pour les IA comme ChatGPT\n- Un RDV Clarté offert (1 h en ligne, en petit groupe), au choix le jeudi 21 janvier ou le jeudi 4 février, à 14 h\n\n« Je peux enfin faire évoluer mon site au rythme de mes idées et de mes projets ! » (Nathalie, kinésithérapeute)\n« Un site super propre et efficace, réalisé en très peu de temps. » (Fábio)\n\nVoir l’offre : ${OFFER_URL}\n\nLes places sont attribuées dans l’ordre des demandes.\n\nCédric\n\nMe désinscrire : ${u}\n`,
+  },
+  {
+    id: 'janvier2027_relance',
+    date: '2027-01-18',
+    audience: 'sent:janvier2027_offre', // destinataires de l'offre, moins les exclus
+    subject: 'Les places de janvier partent vite',
+    html: (n, u) => wrap(
+      p(`Bonjour${n ? ` ${esc(n)}` : ''},`) +
+      p('Petit rappel : mon offre de janvier (<strong>3 places</strong>, un site livré en 1 semaine, avec le RDV Clarté offert) se termine le 31 janvier.') +
+      p('Si ton site actuel te freine (trop lent, impossible à modifier, absent des recherches IA), c’est le bon moment pour le faire avant que l’année ne s’emballe.') +
+      btn('Réserver un échange gratuit de 25 min') +
+      p('Une question avant de te décider ? Réponds directement à ce mail.') +
+      p('Cédric'), u),
+    text: (n, u) => `Bonjour${n ? ` ${n}` : ''},\n\nPetit rappel : mon offre de janvier (3 places, un site livré en 1 semaine, avec le RDV Clarté offert) se termine le 31 janvier.\n\nSi ton site actuel te freine (trop lent, impossible à modifier, absent des recherches IA), c’est le bon moment pour le faire avant que l’année ne s’emballe.\n\nRéserver un échange gratuit de 25 min : ${OFFER_URL}\n\nUne question avant de te décider ? Réponds directement à ce mail.\n\nCédric\n\nMe désinscrire : ${u}\n`,
+  },
+];
+
+const kvKey = (id) => `cedricv:campaign:${id}`;
+const dayKey = (d) => `cedricv:campaign:daily:${d}`;
+
+export function zurichDate(now) {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Zurich' }).format(now); // YYYY-MM-DD
+}
+
+function daysBetween(from, to) {
+  return Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 86400000);
+}
+
+async function readJson(env, key, fallback) {
+  const raw = await env.NEWSLETTER_KV.get(key);
+  if (!raw) return fallback;
+  try { return JSON.parse(raw); } catch { return fallback; }
+}
+
+// Abonnés actifs de la liste (hors désinscrits et exclus des campagnes) avec leur prénom.
+async function fetchAudience(env) {
+  const listId = Number(env.MAILJET_LIST_ID);
+  if (!Number.isInteger(listId) || listId <= 0) throw new Error('MAILJET_CONFIGURATION_MISSING');
+  const emails = [];
+  for (let offset = 0; offset < 10000; offset += 1000) {
+    const page = await mailjetRequest(env, `/listrecipient?ListID=${listId}&IsUnsubscribed=false&IsExcludedFromCampaigns=false&Limit=1000&Offset=${offset}`, { method: 'GET' });
+    const rows = page.Data || [];
+    emails.push(...rows.map((r) => String(r.ContactAlt || '').trim().toLowerCase()).filter(Boolean));
+    if (rows.length < 1000) break;
+  }
+  const names = {};
+  try {
+    for (let offset = 0; offset < 10000; offset += 1000) {
+      const page = await mailjetRequest(env, `/contact?ContactsList=${listId}&Limit=1000&Offset=${offset}`, { method: 'GET' });
+      const rows = page.Data || [];
+      for (const r of rows) if (r.Email && r.Name && r.Name !== r.Email) names[String(r.Email).toLowerCase()] = String(r.Name).split(/\s+/)[0];
+      if (rows.length < 1000) break;
+    }
+  } catch (error) {
+    console.error('[campaigns] prénoms indisponibles', error.message); // l'envoi continue avec « Bonjour, »
+  }
+  return { emails: [...new Set(emails)], names };
+}
+
+// dryRun : compte les destinataires sans rien envoyer ni écrire.
+export async function runCampaigns(env, { now = new Date(), dryRun = false, siteUrl = SITE_URL } = {}) {
+  const summary = { today: zurichDate(now), campaigns: [] };
+  if (!env.NEWSLETTER_KV) return { ...summary, error: 'kv_missing' };
+  if (!env.NEWSLETTER_CONFIRM_SECRET) return { ...summary, error: 'configuration_missing' };
+  if (summary.today > END_DATE) return { ...summary, skipped: 'offer_ended' };
+
+  const due = CAMPAIGNS.filter((c) => {
+    const age = daysBetween(c.date, summary.today);
+    return age >= 0 && age <= CATCH_UP_DAYS;
+  });
+  if (!due.length) return summary;
+
+  const cap = Math.max(1, Number(env.CAMPAIGN_DAILY_CAP) || DEFAULT_DAILY_CAP);
+  const daily = await readJson(env, dayKey(summary.today), { count: 0 });
+  let remaining = Math.max(0, cap - daily.count);
+  const exclude = new Set(String(env.CAMPAIGN_EXCLUDE || '').split(/[,;\s]+/).map((e) => e.trim().toLowerCase()).filter(Boolean));
+  const audience = await fetchAudience(env);
+  const active = new Set(audience.emails);
+
+  for (const campaign of due) {
+    const state = await readJson(env, kvKey(campaign.id), { sent: [] });
+    const sent = new Set(state.sent);
+    let base = audience.emails;
+    if (campaign.audience.startsWith('sent:')) {
+      const source = await readJson(env, kvKey(campaign.audience.slice(5)), { sent: [] });
+      base = source.sent.filter((e) => active.has(e)); // toujours abonnés
+    }
+    const pending = base.filter((e) => !sent.has(e) && !exclude.has(e));
+    const entry = { id: campaign.id, audience: base.length, alreadySent: sent.size, pending: pending.length, sentNow: 0, failed: 0 };
+    summary.campaigns.push(entry);
+    if (dryRun) continue;
+
+    const batchTodo = pending.slice(0, remaining);
+    for (let i = 0; i < batchTodo.length; i += BATCH_SIZE) {
+      const chunk = batchTodo.slice(i, i + BATCH_SIZE);
+      const messages = await Promise.all(chunk.map(async (email) => {
+        const token = await createConfirmationToken({ action: 'unsubscribe', email, locale: 'fr', created_at: Date.now() }, env.NEWSLETTER_CONFIRM_SECRET);
+        const unsub = `${siteUrl}/api/newsletter-unsubscribe?token=${encodeURIComponent(token)}&locale=fr`;
+        const name = audience.names[email] || '';
+        return {
+          to: email,
+          subject: campaign.subject,
+          html: campaign.html(name, unsub),
+          text: campaign.text(name, unsub),
+          replyTo: env.MAILJET_REPLY_TO_EMAIL || env.CONTACT_TO_EMAIL,
+          headers: { 'List-Unsubscribe': `<${unsub}>` },
+        };
+      }));
+      try {
+        const ok = await sendBatch(env, messages);
+        ok.forEach((e) => sent.add(e));
+        entry.sentNow += ok.length;
+        entry.failed += chunk.length - ok.length;
+      } catch (error) {
+        console.error('[campaigns]', campaign.id, error.message);
+        entry.failed += chunk.length;
+      }
+      // Persisté après chaque lot : un incident en cours de route ne provoque jamais de doublon.
+      await env.NEWSLETTER_KV.put(kvKey(campaign.id), JSON.stringify({ sent: [...sent] }));
+    }
+    remaining -= entry.sentNow;
+    daily.count += entry.sentNow;
+  }
+  if (!dryRun) await env.NEWSLETTER_KV.put(dayKey(summary.today), JSON.stringify(daily), { expirationTtl: 3 * 86400 });
+  return summary;
+}
