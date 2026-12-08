@@ -1,6 +1,8 @@
 # Cloudflare Pages configuration for cedricv.com.
 # Sensitive values are configured as encrypted variables in the Pages dashboard.
 name = "cedric-v"
+# Cloudflare account this project deploys to (pinned so wrangler never targets another logged-in account).
+account_id = "0bf811c45bce0791347e92465f3e06f8"
 pages_build_output_dir = "_site"
 # Dernière date de compatibilité publiée par Cloudflare (voir
 # workerd/src/workerd/io/compatibility-date.capnp). Ne pas la laisser vieillir :
