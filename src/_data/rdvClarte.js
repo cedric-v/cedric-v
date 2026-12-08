@@ -3,13 +3,16 @@
 //
 // - Si le premier jeudi du mois courant est déjà passé, on prend celui du mois suivant.
 // - Le changement d'heure (CET/CEST) est géré automatiquement.
-// - Exception ponctuelle : renseigner OVERRIDE_DATE (ISO 8601 avec décalage horaire) pour
-//   imposer une autre date. Tant qu'elle est dans le futur, elle prime sur la règle ;
-//   une fois passée, la règle reprend la main. Laisser à null pour ne rien forcer.
+// - Dates exceptionnelles : lister dans EXTRA_DATES des RDV supplémentaires (ISO 8601 avec
+//   décalage horaire). Le prochain RDV est le plus proche entre ces dates (encore futures)
+//   et la règle ci-dessus. Laisser vide pour ne rien ajouter.
 //
 // Le site est reconstruit chaque vendredi (voir .github/workflows/deploy.yml) : la date
 // affichée et le schema Event passent donc au RDV suivant le lendemain du RDV.
-const OVERRIDE_DATE = "2026-12-17T14:00:00+01:00"; // RDV exceptionnel de décembre 2026
+const EXTRA_DATES = [
+  "2026-12-17T14:00:00+01:00", // RDV exceptionnel de décembre 2026
+  "2027-01-21T14:00:00+01:00", // RDV supplémentaire de janvier 2027 (offre site web)
+];
 const TIMEZONE = "Europe/Zurich";
 const START_HOUR = 14;
 
@@ -38,18 +41,16 @@ function firstThursday(y, m) {
 }
 
 function nextDate(now) {
-  if (OVERRIDE_DATE) {
-    const o = new Date(OVERRIDE_DATE);
-    if (o.getTime() > now.getTime()) return o;
-  }
+  const candidates = EXTRA_DATES.map((d) => new Date(d)).filter((d) => d.getTime() > now.getTime());
   let y = now.getUTCFullYear();
   let m = now.getUTCMonth();
   for (let i = 0; i < 3; i++) {
     const d = zurichToDate(y, m, firstThursday(y, m), START_HOUR);
-    if (d.getTime() > now.getTime()) return d;
+    if (d.getTime() > now.getTime()) { candidates.push(d); break; }
     m += 1;
     if (m > 11) { m = 0; y += 1; }
   }
+  return candidates.sort((a, b) => a - b)[0];
 }
 
 function fmt(start, locale, opts) {
