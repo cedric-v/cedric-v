@@ -79,5 +79,5 @@ Code : `functions/utils/campaigns.js`, tests : `tests/campaigns.test.mjs`.
   `CAMPAIGN_EXCLUDE` **avant le lundi 18.01**. Si les 3 places sont prises, mettre `CAMPAIGN_DAILY_CAP=0`
   ou supprimer l'entrée `janvier2027_relance` de `CAMPAIGNS`.
 - **Vérifier :** `curl -H "Authorization: Bearer $NEWSLETTER_REMIND_KEY" "https://cedricv.com/api/newsletter-remind?dry=1"`
-  renvoie, pour la campagne du jour, le nombre de destinataires sans rien envoyer.
+  renvoie `audienceSize` (abonnés actifs de la liste Mailjet du site, à comparer aux ~275 attendus) et, les jours de campagne, le nombre de destinataires, sans rien envoyer. Utilisable dès le déploiement.
 - **Après :** la réponse du cron indique `sentNow`, `pending`, `failed` par campagne.

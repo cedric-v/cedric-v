@@ -135,7 +135,7 @@ export async function runCampaigns(env, { now = new Date(), dryRun = false, site
     const age = daysBetween(c.date, summary.today);
     return age >= 0 && age <= CATCH_UP_DAYS;
   });
-  if (!due.length) return summary;
+  if (!due.length && !dryRun) return summary;
 
   const cap = Math.max(1, Number(env.CAMPAIGN_DAILY_CAP) || DEFAULT_DAILY_CAP);
   const daily = await readJson(env, dayKey(summary.today), { count: 0 });
@@ -143,6 +143,7 @@ export async function runCampaigns(env, { now = new Date(), dryRun = false, site
   const exclude = new Set(String(env.CAMPAIGN_EXCLUDE || '').split(/[,;\s]+/).map((e) => e.trim().toLowerCase()).filter(Boolean));
   const audience = await fetchAudience(env);
   const active = new Set(audience.emails);
+  summary.audienceSize = audience.emails.length; // abonnés actifs de la liste (contrôle du compte Mailjet)
 
   for (const campaign of due) {
     const state = await readJson(env, kvKey(campaign.id), { sent: [] });

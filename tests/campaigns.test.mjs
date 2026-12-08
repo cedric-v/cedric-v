@@ -78,6 +78,12 @@ test('dry run : compte sans envoyer ni écrire', async () => {
   assert.equal(e.NEWSLETTER_KV.m.size, 0);
 });
 
+test('dry run hors date : renvoie quand même la taille de la liste', async () => {
+  mockMailjet(7);
+  const r = await runCampaigns(env(), { now: at('2026-12-10'), dryRun: true });
+  assert.equal(r.audienceSize, 7);
+});
+
 test('aucun envoi après la clôture', async () => {
   const sends = mockMailjet(5);
   const r = await runCampaigns(env(), { now: at('2027-02-02') });
