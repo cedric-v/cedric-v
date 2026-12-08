@@ -2,17 +2,20 @@
 // Crée et programme dans Mailjet les 3 envois de la campagne janvier 2027
 // (texte source : docs/campagne-janvier-2027.md).
 //
-//   node scripts/schedule-campagne-janvier-2027.js           # simulation, rien n'est envoyé à Mailjet
-//   node scripts/schedule-campagne-janvier-2027.js --apply   # crée les brouillons et programme les envois
+//   node --env-file=.env scripts/schedule-campagne-janvier-2027.js                    # simulation
+//   node --env-file=.env scripts/schedule-campagne-janvier-2027.js --apply            # programme les mails 1 et 2
+//   MAILJET_SEGMENT_ID_RELANCE=<id> node --env-file=.env scripts/schedule-campagne-janvier-2027.js --relance
+//                                                                                     # programme le mail 3 (après création du segment)
 //
 // Variables d'environnement : MAILJET_API_KEY, MAILJET_API_SECRET, MAILJET_LIST_ID,
-// MAILJET_SENDER_EMAIL, MAILJET_SENDER_NAME. Facultatif : MAILJET_SEGMENT_ID_RELANCE
-// (segment « a ouvert/cliqué le mail 2 » créé dans Mailjet) pour cibler le mail 3.
+// MAILJET_SENDER_EMAIL, MAILJET_SENDER_NAME. Pour --relance : MAILJET_SEGMENT_ID_RELANCE
+// (segment « a ouvert/cliqué le mail 2 » créé à la main dans Mailjet, voir docs/campagne-janvier-2027.md).
 // Le script ne crée jamais un brouillon dont le titre existe déjà (pas de doublon).
 
 const API = 'https://api.mailjet.com/v3/REST';
 const URL_OFFRE = 'https://cedricv.com/fr/site-web-rapide/?utm_source=mailjet&utm_campaign=janvier-2027#offre-janvier';
-const APPLY = process.argv.includes('--apply');
+const RELANCE = process.argv.includes('--relance');
+const APPLY = process.argv.includes('--apply') || RELANCE;
 
 const p = (t) => `<p style="margin:0 0 16px">${t}</p>`;
 const li = (t) => `<li style="margin:0 0 8px">${t}</li>`;
@@ -23,7 +26,7 @@ const wrap = (body) =>
   `<p style="margin:32px 0 0;font-size:12px;color:#64748b">Tu reçois cet e-mail car tu es inscrit·e à ma newsletter. <a href="[[UNSUB_LINK_FR]]" style="color:#64748b">Me désinscrire</a></p></div>`;
 const hello = p('Bonjour [[data:firstname:""]],');
 
-const MAILS = [
+const ALL_MAILS = [
   {
     title: 'Janvier 2027 · 1 Teasing',
     subject: 'Une idée pour ton site en 2027',
@@ -83,6 +86,8 @@ const MAILS = [
   },
 ];
 
+const MAILS = ALL_MAILS.filter((m) => (RELANCE ? m.segment !== undefined || m.title.endsWith('3 Relance') : !m.title.endsWith('3 Relance')));
+
 // Mailjet attend la date de programmation en UTC, sans décalage.
 const utc = (iso) => new Date(iso).toISOString().replace(/\.\d+Z$/, '');
 
@@ -103,6 +108,7 @@ async function mj(method, path, body) {
   for (const m of MAILS) {
     console.log(`• ${m.title} | ${m.send} (Zurich) → UTC ${utc(m.send)} | « ${m.subject} »${m.segment ? ` | segment ${m.segment}` : ' | toute la liste'}`);
   }
+  if (RELANCE && !process.env.MAILJET_SEGMENT_ID_RELANCE) throw new Error('--relance exige MAILJET_SEGMENT_ID_RELANCE (segment créé dans Mailjet).');
   if (!APPLY) return;
 
   for (const k of ['MAILJET_API_KEY', 'MAILJET_API_SECRET', 'MAILJET_LIST_ID', 'MAILJET_SENDER_EMAIL', 'MAILJET_SENDER_NAME']) {
@@ -126,6 +132,6 @@ async function mj(method, path, body) {
     await mj('POST', `/campaigndraft/${draft.ID}/detailcontent`, { 'Html-part': m.html, 'Text-part': m.text });
     await mj('POST', `/campaigndraft/${draft.ID}/schedule`, { Date: utc(m.send) });
     const [back] = await mj('GET', `/campaigndraft/${draft.ID}/schedule`).catch(() => [{}]);
-    console.log(`✓ « ${m.title} » programmé (brouillon ${draft.ID}) — Mailjet indique : ${back.Date || 'à vérifier dans l’interface'}`);
+    console.log(`✓ « ${m.title} » programmé (brouillon ${draft.ID}). Attendu : ${utc(m.send)} UTC (${m.send}). Mailjet indique : ${back.Date || 'à vérifier dans l’interface'}`);
   }
 })().catch((e) => { console.error(e.message); process.exit(1); });
