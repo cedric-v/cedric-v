@@ -41,6 +41,8 @@ test('teasing : un envoi par adresse, relancer le job ne renvoie rien, prénom e
   assert.equal(sends.length, 4);
   assert.match(sends[0].HTMLPart, /Bonjour Alice,/);
   assert.match(sends[0].HTMLPart, /newsletter-unsubscribe\?token=/);
+  assert.match(sends[0].HTMLPart, /utm_campaign=janvier-2027-teasing/);
+  assert.match(sends[0].TextPart, /utm_campaign=janvier-2027-teasing/);
   assert.ok(sends[0].Headers['List-Unsubscribe']);
   await runCampaigns(e, { now: at('2026-12-15') });
   assert.equal(sends.length, 4);

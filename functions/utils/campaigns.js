@@ -14,6 +14,7 @@ import { createConfirmationToken } from './newsletter-token.js';
 
 const SITE_URL = 'https://cedricv.com';
 export const OFFER_URL = `${SITE_URL}/fr/site-web-rapide/?utm_source=mailjet&utm_campaign=janvier-2027#offre-janvier`;
+export const TEASING_URL = `${SITE_URL}/fr/site-web-rapide/?utm_source=mailjet&utm_campaign=janvier-2027-teasing#offre-janvier`;
 const CATCH_UP_DAYS = 3;
 const DEFAULT_DAILY_CAP = 150;
 const BATCH_SIZE = 50;
@@ -40,9 +41,10 @@ export const CAMPAIGNS = [
       p('Une courte note avant la pause de fin d’année.') +
       p('En janvier, j’ouvre <strong>3 places</strong> pour créer ou refaire un site web, livré en <strong>1 semaine</strong> : simple, rapide, sans abonnement imposé ni plugins à surveiller.') +
       p('Les 3 personnes retenues recevront aussi <strong>un RDV Clarté offert</strong> pour poser leurs priorités 2027.') +
+      p(`Pour voir de quoi il s’agit : <a href="${TEASING_URL}" style="color:#0A6BCE">la page du site web en 1 semaine</a>.`) +
       p('Si l’idée t’intéresse, réponds simplement « oui » à ce mail : je te préviens en premier le 12 janvier.') +
       p('Belle fin d’année,<br>Cédric'), u),
-    text: (n, u) => `Bonjour${n ? ` ${n}` : ''},\n\nUne courte note avant la pause de fin d’année.\n\nEn janvier, j’ouvre 3 places pour créer ou refaire un site web, livré en 1 semaine : simple, rapide, sans abonnement imposé ni plugins à surveiller.\n\nLes 3 personnes retenues recevront aussi un RDV Clarté offert pour poser leurs priorités 2027.\n\nSi l’idée t’intéresse, réponds simplement « oui » à ce mail : je te préviens en premier le 12 janvier.\n\nBelle fin d’année,\nCédric\n\nMe désinscrire : ${u}\n`,
+    text: (n, u) => `Bonjour${n ? ` ${n}` : ''},\n\nUne courte note avant la pause de fin d’année.\n\nEn janvier, j’ouvre 3 places pour créer ou refaire un site web, livré en 1 semaine : simple, rapide, sans abonnement imposé ni plugins à surveiller.\n\nLes 3 personnes retenues recevront aussi un RDV Clarté offert pour poser leurs priorités 2027.\n\nPour voir de quoi il s’agit : ${TEASING_URL}\n\nSi l’idée t’intéresse, réponds simplement « oui » à ce mail : je te préviens en premier le 12 janvier.\n\nBelle fin d’année,\nCédric\n\nMe désinscrire : ${u}\n`,
   },
   {
     id: 'janvier2027_offre',
