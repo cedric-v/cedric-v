@@ -171,6 +171,39 @@ export async function sendEmail(env, { to, subject, html, text, replyTo }) {
   return data;
 }
 
+// Envoi groupé (jusqu'à 50 messages par appel : un seul sous-requête Cloudflare).
+// Retourne la liste des adresses acceptées par Mailjet ; les autres seront retentées.
+export async function sendBatch(env, messages) {
+  if (!env.MAILJET_SENDER_EMAIL || !env.MAILJET_SENDER_NAME) {
+    throw new Error('MAILJET_CONFIGURATION_MISSING');
+  }
+  const payload = messages.map(({ to, subject, html, text, replyTo, headers }) => ({
+    From: { Email: env.MAILJET_SENDER_EMAIL, Name: env.MAILJET_SENDER_NAME },
+    To: [{ Email: to }],
+    Subject: subject,
+    HTMLPart: html,
+    TextPart: text,
+    ...(replyTo || headers ? { Headers: { ...(replyTo ? { 'Reply-To': replyTo } : {}), ...(headers || {}) } } : {}),
+  }));
+  const response = await fetch('https://api.mailjet.com/v3.1/send', {
+    method: 'POST',
+    headers: { Authorization: authHeader(env), 'Content-Type': 'application/json' },
+    body: JSON.stringify({ Messages: payload }),
+  });
+  const raw = await response.text();
+  let data = {};
+  try { data = raw ? JSON.parse(raw) : {}; } catch { data = { message: raw }; }
+  const results = Array.isArray(data.Messages) ? data.Messages : null;
+  if (!results) {
+    const error = new Error(data.ErrorMessage || data.message || `Mailjet HTTP ${response.status}`);
+    error.status = response.status;
+    throw error;
+  }
+  return results
+    .map((r, i) => (r.Status === 'success' ? messages[i].to : null))
+    .filter(Boolean);
+}
+
 export function escapeHtml(value) {
   return String(value || '').replace(/[&<>'"]/g, (character) => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;',

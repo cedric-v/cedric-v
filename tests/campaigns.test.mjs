@@ -1,0 +1,96 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { runCampaigns, CAMPAIGNS } from '../functions/utils/campaigns.js';
+
+function kv() {
+  const m = new Map();
+  return { get: async (k) => m.get(k) ?? null, put: async (k, v) => { m.set(k, v); }, m };
+}
+
+// Faux Mailjet : liste de `n` abonnés + contacts nommés ; enregistre les envois.
+function mockMailjet(n, { unsubscribed = [] } = {}) {
+  const emails = Array.from({ length: n }, (_, i) => `u${i}@ex.ch`);
+  const sends = [];
+  globalThis.fetch = async (url, init) => {
+    const u = String(url);
+    const ok = (body) => ({ ok: true, status: 200, text: async () => JSON.stringify(body) });
+    if (u.includes('/listrecipient')) return ok({ Data: emails.filter((e) => !unsubscribed.includes(e)).map((e) => ({ ContactAlt: e })) });
+    if (u.includes('/REST/contact')) return ok({ Data: emails.map((e) => ({ Email: e, Name: 'Alice Martin' })) });
+    if (u.includes('/v3.1/send')) {
+      const { Messages } = JSON.parse(init.body);
+      sends.push(...Messages);
+      return ok({ Messages: Messages.map(() => ({ Status: 'success' })) });
+    }
+    throw new Error(`unexpected ${u}`);
+  };
+  return sends;
+}
+const env = (extra = {}) => ({ NEWSLETTER_KV: kv(), NEWSLETTER_CONFIRM_SECRET: 's', MAILJET_API_KEY: 'k', MAILJET_API_SECRET: 'x', MAILJET_LIST_ID: '1', MAILJET_SENDER_EMAIL: 'a@e.ch', MAILJET_SENDER_NAME: 'C', ...extra });
+const at = (iso) => new Date(`${iso}T07:00:00Z`);
+
+test('aucun envoi les jours sans campagne', async () => {
+  const sends = mockMailjet(5);
+  await runCampaigns(env(), { now: at('2026-12-10') });
+  assert.equal(sends.length, 0);
+});
+
+test('teasing : un envoi par adresse, relancer le job ne renvoie rien, prénom et désinscription présents', async () => {
+  const sends = mockMailjet(5, { unsubscribed: ['u4@ex.ch'] });
+  const e = env();
+  await runCampaigns(e, { now: at('2026-12-15') });
+  assert.equal(sends.length, 4);
+  assert.match(sends[0].HTMLPart, /Bonjour Alice,/);
+  assert.match(sends[0].HTMLPart, /newsletter-unsubscribe\?token=/);
+  assert.ok(sends[0].Headers['List-Unsubscribe']);
+  await runCampaigns(e, { now: at('2026-12-15') });
+  assert.equal(sends.length, 4);
+});
+
+test('plafond quotidien : reste envoyé le lendemain', async () => {
+  const sends = mockMailjet(5);
+  const e = env({ CAMPAIGN_DAILY_CAP: '3' });
+  await runCampaigns(e, { now: at('2026-12-15') });
+  assert.equal(sends.length, 3);
+  await runCampaigns(e, { now: at('2026-12-16') });
+  assert.equal(sends.length, 5);
+});
+
+test('relance : seulement les destinataires de l’offre, moins exclus et désinscrits', async () => {
+  const sends = mockMailjet(4);
+  const e = env({ CAMPAIGN_EXCLUDE: 'U1@ex.ch' });
+  await runCampaigns(e, { now: at('2027-01-12') });
+  assert.equal(sends.length, 3); // u1 exclu
+  sends.length = 0;
+  mockMailjet(4, { unsubscribed: ['u2@ex.ch'] }); // u2 se désinscrit entre-temps
+  const sends2 = [];
+  const base = globalThis.fetch;
+  globalThis.fetch = async (u, i) => { if (String(u).includes('/v3.1/send')) sends2.push(...JSON.parse(i.body).Messages); return base(u, i); };
+  await runCampaigns(e, { now: at('2027-01-18') });
+  assert.deepEqual(sends2.map((m) => m.To[0].Email).sort(), ['u0@ex.ch', 'u3@ex.ch']);
+});
+
+test('dry run : compte sans envoyer ni écrire', async () => {
+  const sends = mockMailjet(5);
+  const e = env();
+  const r = await runCampaigns(e, { now: at('2026-12-15'), dryRun: true });
+  assert.equal(sends.length, 0);
+  assert.equal(r.campaigns[0].pending, 5);
+  assert.equal(e.NEWSLETTER_KV.m.size, 0);
+});
+
+test('dry run hors date : renvoie quand même la taille de la liste', async () => {
+  mockMailjet(7);
+  const r = await runCampaigns(env(), { now: at('2026-12-10'), dryRun: true });
+  assert.equal(r.audienceSize, 7);
+});
+
+test('aucun envoi après la clôture', async () => {
+  const sends = mockMailjet(5);
+  const r = await runCampaigns(env(), { now: at('2027-02-02') });
+  assert.equal(sends.length, 0);
+  assert.equal(r.skipped, 'offer_ended');
+});
+
+test('trois campagnes aux dates prévues', () => {
+  assert.deepEqual(CAMPAIGNS.map((c) => c.date), ['2026-12-15', '2027-01-12', '2027-01-18']);
+});

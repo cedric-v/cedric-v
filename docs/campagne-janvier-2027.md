@@ -10,7 +10,7 @@ Lien des mails : `https://cedricv.com/fr/site-web-rapide/?utm_source=mailjet&utm
 |---|---|
 | Mar 15.12.2026 | 1. Teasing |
 | Mar 12.01.2027 | 2. Offre (RDV Clarté offerts : jeu 21.01 et jeu 04.02, 14 h) |
-| Lun 18.01.2027 | 3. Relance (ouvreurs/cliqueurs sans réponse) |
+| Lun 18.01.2027 | 3. Relance (destinataires de l'offre, moins `CAMPAIGN_EXCLUDE`) |
 
 ## 1. Teasing
 **Objet :** Une idée pour ton site en 2027 · **Aperçu :** 3 places en janvier, livraison en 1 semaine
@@ -65,3 +65,19 @@ Si ton site actuel te freine (trop lent, impossible à modifier, absent des rech
 Une question avant de te décider ? Réponds directement à ce mail.
 
 Cédric
+
+## Programmation (automatique)
+Aucune clé locale, aucune campagne à créer dans Mailjet : les envois sont faits par le cron quotidien existant
+(`cedric-v-newsletter-remind`, 6 h 45 UTC, soit 7 h 45 en Suisse) via `/api/newsletter-remind`.
+Code : `functions/utils/campaigns.js`, tests : `tests/campaigns.test.mjs`.
+
+- **Règles :** un envoi par adresse et par campagne (clé KV `cedricv:campaign:<id>`) ; désinscrits jamais écrits ;
+  plafond de 150 e-mails/jour (`CAMPAIGN_DAILY_CAP`, le plan gratuit Mailjet limite à 200/jour transactionnels compris),
+  donc ~275 contacts = 2 jours (15 et 16 déc., 12 et 13 janv.) ; rattrapage 3 jours ; plus aucun envoi après le 31.01.2027.
+- **Relance (18.01) :** uniquement les destinataires de l'offre encore abonnés. Pas de segment à créer. Pour retirer
+  ceux qui ont déjà réservé ou répondu : ajouter leurs adresses (séparées par des virgules) à la variable Pages
+  `CAMPAIGN_EXCLUDE` **avant le lundi 18.01**. Si les 3 places sont prises, mettre `CAMPAIGN_DAILY_CAP=0`
+  ou supprimer l'entrée `janvier2027_relance` de `CAMPAIGNS`.
+- **Vérifier :** `curl -H "Authorization: Bearer $NEWSLETTER_REMIND_KEY" "https://cedricv.com/api/newsletter-remind?dry=1"`
+  renvoie `audienceSize` (abonnés actifs de la liste Mailjet du site, à comparer aux ~275 attendus) et, les jours de campagne, le nombre de destinataires, sans rien envoyer. Utilisable dès le déploiement.
+- **Après :** la réponse du cron indique `sentNow`, `pending`, `failed` par campagne.

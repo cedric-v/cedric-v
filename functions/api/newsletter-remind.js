@@ -1,5 +1,6 @@
 import { sendEmail } from '../utils/mailjet.js';
 import { reminderEmail } from '../utils/newsletter-emails.js';
+import { runCampaigns } from '../utils/campaigns.js';
 
 // Relance des doubles opt-in non confirmés. Pages Functions ne supporte pas
 // les cron triggers : un workflow GitHub Actions (newsletter-remind.yml)
@@ -56,6 +57,11 @@ async function run(request, env) {
   if (!env.NEWSLETTER_KV) return json({ success: false, error: 'kv_missing' }, 503);
   if (!String(env.NEWSLETTER_REMIND_KEY || '').trim()) return json({ success: false, error: 'configuration_missing' }, 503);
 
+  // ?dry=1 : compte les destinataires de la campagne du jour sans rien envoyer.
+  if (new URL(request.url).searchParams.get('dry') === '1') {
+    return json({ success: true, dry: true, campaigns: await runCampaigns(env, { dryRun: true }).catch((e) => ({ error: e.message })) });
+  }
+
   const now = Date.now();
   const summary = { reminded: [], skipped: 0, expired: 0, failed: [] };
   for (const name of await listPendingKeys(env)) {
@@ -94,6 +100,13 @@ async function run(request, env) {
       console.error('[newsletter-remind]', entry.email, error.message);
       summary.failed.push({ email: entry.email, error: error.message });
     }
+  }
+  // Campagne ponctuelle janvier 2027 : un échec ne doit jamais bloquer les relances d'opt-in.
+  try {
+    summary.campaigns = await runCampaigns(env, { siteUrl: env.SITE_URL || new URL(request.url).origin });
+  } catch (error) {
+    console.error('[newsletter-remind] campagnes', error.message);
+    summary.campaigns = { error: error.message };
   }
   return json({ success: true, ...summary });
 }
