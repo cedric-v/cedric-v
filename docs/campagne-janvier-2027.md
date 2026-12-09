@@ -3,7 +3,7 @@
 Cible : contacts Mailjet (~275). Segmentation possible via `segmentation_profil` (`independant` | `tpe_pme`).
 Offre : 3 places, site livré en 1 semaine (dès 1 000 CHF HT), 1 RDV Clarté offert. Fin : 31.01.2027.
 RDV Clarté offert : jeu 21.01.2027 (RDV supplémentaire) et jeu 04.02.2027, 14 h. Le RDV régulier de janvier est le 07.01 (`src/_data/rdvClarte.js`) ; le 21.01 est à ajouter à la main si tu veux l'afficher.
-Encart : `#offre-janvier` en haut de `/fr/site-web-rapide/` et `/en/site-web-rapide/` (généré uniquement avant la clôture, via `src/_data/offerJanvier2027.js`, et retiré côté navigateur dès le 01.02.2027 ; supprimer le bloc ensuite).
+Encart : `#offre-janvier` en haut de `/fr/site-web-rapide/` et `/en/site-web-rapide/` (généré uniquement avant la clôture, via `src/_data/offerJanvier2027.js`, et retiré côté navigateur dès le 01.02.2027 ; supprimer le bloc ensuite). Il met en avant les 3 forces de l'offre — mise à jour à la voix depuis le téléphone, référencement Google + IA, RDV Clarté offert — avec la citation de Nathalie (« en moins de cinq minutes ») et la rareté (3 places, 31.01.2027).
 Lien des mails : `https://cedricv.com/fr/site-web-rapide/?utm_source=mailjet&utm_campaign=janvier-2027#offre-janvier`
 
 | Date | Mail |
@@ -18,6 +18,8 @@ Lien des mails : `https://cedricv.com/fr/site-web-rapide/?utm_source=mailjet&utm
 Bonjour [[data:firstname:""]],
 
 Une courte note avant la pause de fin d'année.
+
+Le point faible d'un site, ce n'est pas sa création : c'est son évolution. Chez les personnes que j'accompagne, on **dicte** simplement « ajoute une page Tarifs » ou « crée une offre pour mon nouveau service »… et la modification est prête, **depuis le téléphone**, en quelques minutes.
 
 En janvier, j'ouvre **3 places** pour créer ou refaire un site web, livré en **1 semaine** : simple, rapide, sans abonnement imposé ni plugins à surveiller.
 
@@ -39,12 +41,12 @@ Comme annoncé, les 3 places de janvier sont ouvertes.
 
 **Ce que tu obtiens**
 - Un site professionnel, propre et rapide, **livré en 1 semaine** (dès 1 000 CHF HT)
-- Un site que tu modifies toi-même, même depuis ton téléphone
+- Un site que tu mets à jour **toi-même, à la voix** : tu dictes « ajoute une page Tarifs » depuis ton téléphone, tu vérifies l'aperçu, tu valides. Pas de webmaster, pas d'heures facturées à chaque changement
 - Un référencement pensé pour Google **et** pour les IA comme ChatGPT
 - **Un RDV Clarté offert** (1 h en ligne, en petit groupe) pour clarifier tes priorités 2027, au choix le jeudi 21 janvier ou le jeudi 4 février, à 14 h
 
 **Ce qu'en disent ceux qui l'ont vécu**
-« Je peux enfin faire évoluer mon site au rythme de mes idées et de mes projets ! » (Nathalie, kinésithérapeute)
+« Je modifie mon site à tout moment, directement depuis mon téléphone, sans webmaster. Imaginer une offre et la mettre en ligne **en moins de cinq minutes**, c'est une liberté incroyable quand on est indépendant. » (Nathalie, kinésithérapeute) — « Et grâce au référencement, j'ai déjà reçu plusieurs demandes de clients. »
 « Un site super propre et efficace, réalisé en très peu de temps. » (Fábio)
 
 👉 [Voir l'offre et réserver un échange gratuit de 25 min]
@@ -60,7 +62,9 @@ Bonjour [[data:firstname:""]],
 
 Petit rappel : mon offre de janvier (**3 places**, un site livré en 1 semaine, avec le RDV Clarté offert) se termine le 31 janvier.
 
-Si ton site actuel te freine (trop lent, impossible à modifier, absent des recherches IA), c'est le bon moment pour le faire avant que l'année ne s'emballe.
+**Ce que ça change :** tu dictes une modification depuis ton téléphone, elle est en ligne en quelques minutes, sans dépendre de personne.
+
+Si ton site actuel te freine (trop lent, impossible à modifier, absent des recherches IA), c'est le moment de le faire avant que l'année ne s'emballe.
 
 👉 [Réserver un échange gratuit de 25 min]
 

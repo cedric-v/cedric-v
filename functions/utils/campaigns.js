@@ -39,12 +39,13 @@ export const CAMPAIGNS = [
     html: (n, u) => wrap(
       p(`Bonjour${n ? ` ${esc(n)}` : ''},`) +
       p('Une courte note avant la pause de fin d’année.') +
+      p('Le point faible d’un site, ce n’est pas sa création : c’est son évolution. Chez les personnes que j’accompagne, on <strong>dicte</strong> simplement « ajoute une page Tarifs » ou « crée une offre pour mon nouveau service »… et la modification est prête, <strong>depuis le téléphone</strong>, en quelques minutes.') +
       p('En janvier, j’ouvre <strong>3 places</strong> pour créer ou refaire un site web, livré en <strong>1 semaine</strong> : simple, rapide, sans abonnement imposé ni plugins à surveiller.') +
       p('Les 3 personnes retenues recevront aussi <strong>un RDV Clarté offert</strong> pour poser leurs priorités 2027.') +
       p(`Pour voir de quoi il s’agit : <a href="${TEASING_URL}" style="color:#0A6BCE">la page du site web en 1 semaine</a>.`) +
       p('Si l’idée t’intéresse, réponds simplement « oui » à ce mail : je te préviens en premier le 12 janvier.') +
       p('Belle fin d’année,<br>Cédric'), u),
-    text: (n, u) => `Bonjour${n ? ` ${n}` : ''},\n\nUne courte note avant la pause de fin d’année.\n\nEn janvier, j’ouvre 3 places pour créer ou refaire un site web, livré en 1 semaine : simple, rapide, sans abonnement imposé ni plugins à surveiller.\n\nLes 3 personnes retenues recevront aussi un RDV Clarté offert pour poser leurs priorités 2027.\n\nPour voir de quoi il s’agit : ${TEASING_URL}\n\nSi l’idée t’intéresse, réponds simplement « oui » à ce mail : je te préviens en premier le 12 janvier.\n\nBelle fin d’année,\nCédric\n\nMe désinscrire : ${u}\n`,
+    text: (n, u) => `Bonjour${n ? ` ${n}` : ''},\n\nUne courte note avant la pause de fin d’année.\n\nLe point faible d’un site, ce n’est pas sa création : c’est son évolution. Chez les personnes que j’accompagne, on dicte simplement « ajoute une page Tarifs » ou « crée une offre pour mon nouveau service »… et la modification est prête, depuis le téléphone, en quelques minutes.\n\nEn janvier, j’ouvre 3 places pour créer ou refaire un site web, livré en 1 semaine : simple, rapide, sans abonnement imposé ni plugins à surveiller.\n\nLes 3 personnes retenues recevront aussi un RDV Clarté offert pour poser leurs priorités 2027.\n\nPour voir de quoi il s’agit : ${TEASING_URL}\n\nSi l’idée t’intéresse, réponds simplement « oui » à ce mail : je te préviens en premier le 12 janvier.\n\nBelle fin d’année,\nCédric\n\nMe désinscrire : ${u}\n`,
   },
   {
     id: 'janvier2027_offre',
@@ -57,16 +58,16 @@ export const CAMPAIGNS = [
       p('<strong>Ce que tu obtiens</strong>') +
       `<ul style="margin:0 0 16px;padding-left:20px">` +
       li('Un site professionnel, propre et rapide, <strong>livré en 1 semaine</strong> (dès 1 000 CHF HT)') +
-      li('Un site que tu modifies toi-même, même depuis ton téléphone') +
+      li('Un site que tu mets à jour <strong>toi-même, à la voix</strong> : tu dictes « ajoute une page Tarifs » depuis ton téléphone, tu vérifies l’aperçu, tu valides. Pas de webmaster, pas d’heures facturées à chaque changement') +
       li('Un référencement pensé pour Google <strong>et</strong> pour les IA comme ChatGPT') +
       li('<strong>Un RDV Clarté offert</strong> (1 h en ligne, en petit groupe) pour clarifier tes priorités 2027, au choix le jeudi 21 janvier ou le jeudi 4 février, à 14 h') +
       `</ul>` +
       p('<strong>Ce qu’en disent ceux qui l’ont vécu</strong>') +
-      p('« Je peux enfin faire évoluer mon site au rythme de mes idées et de mes projets ! » <em>(Nathalie, kinésithérapeute)</em><br>« Un site super propre et efficace, réalisé en très peu de temps. » <em>(Fábio)</em>') +
+      p('« Je modifie mon site à tout moment, directement depuis mon téléphone, sans webmaster. Imaginer une offre et la mettre en ligne <strong>en moins de cinq minutes</strong>, c’est une liberté incroyable quand on est indépendant. » <em>(Nathalie, kinésithérapeute)</em> — « Et grâce au référencement, <strong>j’ai déjà reçu plusieurs demandes de clients</strong>. »<br>« Un site super propre et efficace, réalisé en très peu de temps. » <em>(Fábio)</em>') +
       btn('Voir l’offre et réserver un échange gratuit de 25 min') +
       p('Les places sont attribuées dans l’ordre des demandes.') +
       p('Cédric'), u),
-    text: (n, u) => `Bonjour${n ? ` ${n}` : ''},\n\nComme annoncé, les 3 places de janvier sont ouvertes.\n\nCe que tu obtiens :\n- Un site professionnel, propre et rapide, livré en 1 semaine (dès 1 000 CHF HT)\n- Un site que tu modifies toi-même, même depuis ton téléphone\n- Un référencement pensé pour Google et pour les IA comme ChatGPT\n- Un RDV Clarté offert (1 h en ligne, en petit groupe), au choix le jeudi 21 janvier ou le jeudi 4 février, à 14 h\n\n« Je peux enfin faire évoluer mon site au rythme de mes idées et de mes projets ! » (Nathalie, kinésithérapeute)\n« Un site super propre et efficace, réalisé en très peu de temps. » (Fábio)\n\nVoir l’offre : ${OFFER_URL}\n\nLes places sont attribuées dans l’ordre des demandes.\n\nCédric\n\nMe désinscrire : ${u}\n`,
+    text: (n, u) => `Bonjour${n ? ` ${n}` : ''},\n\nComme annoncé, les 3 places de janvier sont ouvertes.\n\nCe que tu obtiens :\n- Un site professionnel, propre et rapide, livré en 1 semaine (dès 1 000 CHF HT)\n- Un site que tu mets à jour toi-même, à la voix : tu dictes « ajoute une page Tarifs » depuis ton téléphone, tu vérifies l’aperçu, tu valides. Pas de webmaster, pas d’heures facturées à chaque changement\n- Un référencement pensé pour Google et pour les IA comme ChatGPT\n- Un RDV Clarté offert (1 h en ligne, en petit groupe), au choix le jeudi 21 janvier ou le jeudi 4 février, à 14 h\n\n« Je modifie mon site à tout moment, directement depuis mon téléphone, sans webmaster. Imaginer une offre et la mettre en ligne en moins de cinq minutes, c’est une liberté incroyable quand on est indépendant. » (Nathalie, kinésithérapeute) — « Et grâce au référencement, j’ai déjà reçu plusieurs demandes de clients. »\n« Un site super propre et efficace, réalisé en très peu de temps. » (Fábio)\n\nVoir l’offre : ${OFFER_URL}\n\nLes places sont attribuées dans l’ordre des demandes.\n\nCédric\n\nMe désinscrire : ${u}\n`,
   },
   {
     id: 'janvier2027_relance',
@@ -76,11 +77,12 @@ export const CAMPAIGNS = [
     html: (n, u) => wrap(
       p(`Bonjour${n ? ` ${esc(n)}` : ''},`) +
       p('Petit rappel : mon offre de janvier (<strong>3 places</strong>, un site livré en 1 semaine, avec le RDV Clarté offert) se termine le 31 janvier.') +
-      p('Si ton site actuel te freine (trop lent, impossible à modifier, absent des recherches IA), c’est le bon moment pour le faire avant que l’année ne s’emballe.') +
+      p('<strong>Ce que ça change :</strong> tu dictes une modification depuis ton téléphone, elle est en ligne en quelques minutes, sans dépendre de personne.') +
+      p('Si ton site actuel te freine (trop lent, impossible à modifier, absent des recherches IA), c’est le moment de le faire avant que l’année ne s’emballe.') +
       btn('Réserver un échange gratuit de 25 min') +
       p('Une question avant de te décider ? Réponds directement à ce mail.') +
       p('Cédric'), u),
-    text: (n, u) => `Bonjour${n ? ` ${n}` : ''},\n\nPetit rappel : mon offre de janvier (3 places, un site livré en 1 semaine, avec le RDV Clarté offert) se termine le 31 janvier.\n\nSi ton site actuel te freine (trop lent, impossible à modifier, absent des recherches IA), c’est le bon moment pour le faire avant que l’année ne s’emballe.\n\nRéserver un échange gratuit de 25 min : ${OFFER_URL}\n\nUne question avant de te décider ? Réponds directement à ce mail.\n\nCédric\n\nMe désinscrire : ${u}\n`,
+    text: (n, u) => `Bonjour${n ? ` ${n}` : ''},\n\nPetit rappel : mon offre de janvier (3 places, un site livré en 1 semaine, avec le RDV Clarté offert) se termine le 31 janvier.\n\nCe que ça change : tu dictes une modification depuis ton téléphone, elle est en ligne en quelques minutes, sans dépendre de personne.\n\nSi ton site actuel te freine (trop lent, impossible à modifier, absent des recherches IA), c’est le moment de le faire avant que l’année ne s’emballe.\n\nRéserver un échange gratuit de 25 min : ${OFFER_URL}\n\nUne question avant de te décider ? Réponds directement à ce mail.\n\nCédric\n\nMe désinscrire : ${u}\n`,
   },
 ];
 
