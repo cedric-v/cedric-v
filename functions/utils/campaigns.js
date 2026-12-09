@@ -26,8 +26,20 @@ const btn = (label) =>
   `<p style="margin:24px 0"><a href="${OFFER_URL}" style="background:#0A6BCE;color:#fff;padding:14px 22px;border-radius:10px;text-decoration:none;font-weight:bold;display:inline-block">${label}</a></p>`;
 const esc = (v) => String(v || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
-function wrap(body, unsubUrl) {
-  return `<!doctype html><html lang="fr"><body style="margin:0"><div style="font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.55;color:#0f172a;max-width:600px;margin:0 auto;padding:24px">${body}<p style="margin:32px 0 0;font-size:12px;color:#64748b">Tu reçois cet e-mail car tu es inscrit·e à ma newsletter. <a href="${unsubUrl}" style="color:#64748b">Me désinscrire</a></p></div></body></html>`;
+// Aperçus (preheaders) : texte lu en boîte de réception, complémentaire de l'objet (pas de doublon).
+const PRE_HEADERS = {
+  teasing: '3 places en janvier, livraison en 1 semaine. Réponds « oui » pour être prévenu en premier.',
+  offre: '3 places, site livré en 1 semaine dès 1 000 CHF HT, avec un RDV Clarté offert.',
+  relance: 'Dernier rappel : clôture le 31 janvier, places attribuées dans l’ordre des demandes.',
+};
+// Remplissage invisible (mot-jointeur + espace fine) : évite que le début du corps ne remonte dans l'aperçu.
+const PREVIEW_FILLER = '&#847;&zwnj;&nbsp;'.repeat(20);
+
+function wrap(body, unsubUrl, preheader = '') {
+  const preview = preheader
+    ? `<div style="display:none;font-size:1px;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;mso-hide:all" aria-hidden="true">${esc(preheader)}${PREVIEW_FILLER}</div>`
+    : '';
+  return `<!doctype html><html lang="fr"><body style="margin:0">${preview}<div style="font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.55;color:#0f172a;max-width:600px;margin:0 auto;padding:24px">${body}<p style="margin:32px 0 0;font-size:12px;color:#64748b">Tu reçois cet e-mail car tu es inscrit·e à ma newsletter. <a href="${unsubUrl}" style="color:#64748b">Me désinscrire</a></p></div></body></html>`;
 }
 
 export const CAMPAIGNS = [
@@ -35,7 +47,8 @@ export const CAMPAIGNS = [
     id: 'janvier2027_teasing',
     date: '2026-12-15',
     audience: 'list',
-    subject: 'Une idée pour ton site en 2027',
+    subject: 'Et si tu dictais les mises à jour de ton site ?',
+    preheader: PRE_HEADERS.teasing,
     html: (n, u) => wrap(
       p(`Bonjour${n ? ` ${esc(n)}` : ''},`) +
       p('Une courte note avant la pause de fin d’année.') +
@@ -44,7 +57,7 @@ export const CAMPAIGNS = [
       p('Les 3 personnes retenues recevront aussi <strong>un RDV Clarté offert</strong> pour poser leurs priorités 2027.') +
       p(`Pour voir de quoi il s’agit : <a href="${TEASING_URL}" style="color:#0A6BCE">la page du site web en 1 semaine</a>.`) +
       p('Si l’idée t’intéresse, réponds simplement « oui » à ce mail : je te préviens en premier le 12 janvier.') +
-      p('Belle fin d’année,<br>Cédric'), u),
+      p('Belle fin d’année,<br>Cédric'), u, PRE_HEADERS.teasing),
     text: (n, u) => `Bonjour${n ? ` ${n}` : ''},\n\nUne courte note avant la pause de fin d’année.\n\nLe point faible d’un site, ce n’est pas sa création : c’est son évolution. Chez les personnes que j’accompagne, on dicte simplement « ajoute une page Tarifs » ou « crée une offre pour mon nouveau service »… et la modification est prête, depuis le téléphone, en quelques minutes.\n\nEn janvier, j’ouvre 3 places pour créer ou refaire un site web, livré en 1 semaine : simple, rapide, sans abonnement imposé ni plugins à surveiller.\n\nLes 3 personnes retenues recevront aussi un RDV Clarté offert pour poser leurs priorités 2027.\n\nPour voir de quoi il s’agit : ${TEASING_URL}\n\nSi l’idée t’intéresse, réponds simplement « oui » à ce mail : je te préviens en premier le 12 janvier.\n\nBelle fin d’année,\nCédric\n\nMe désinscrire : ${u}\n`,
   },
   {
@@ -52,6 +65,7 @@ export const CAMPAIGNS = [
     date: '2027-01-12',
     audience: 'list',
     subject: '3 sites livrés en 1 semaine, ouverture aujourd’hui',
+    preheader: PRE_HEADERS.offre,
     html: (n, u) => wrap(
       p(`Bonjour${n ? ` ${esc(n)}` : ''},`) +
       p('Comme annoncé, les 3 places de janvier sont ouvertes.') +
@@ -66,7 +80,7 @@ export const CAMPAIGNS = [
       p('« Je modifie mon site à tout moment, directement depuis mon téléphone, sans webmaster. Imaginer une offre et la mettre en ligne <strong>en moins de cinq minutes</strong>, c’est une liberté incroyable quand on est indépendant. » <em>(Nathalie, kinésithérapeute)</em> — « Et grâce au référencement, <strong>j’ai déjà reçu plusieurs demandes de clients</strong>. »<br>« Un site super propre et efficace, réalisé en très peu de temps. » <em>(Fábio)</em>') +
       btn('Voir l’offre et réserver un échange gratuit de 25 min') +
       p('Les places sont attribuées dans l’ordre des demandes.') +
-      p('Cédric'), u),
+      p('Cédric'), u, PRE_HEADERS.offre),
     text: (n, u) => `Bonjour${n ? ` ${n}` : ''},\n\nComme annoncé, les 3 places de janvier sont ouvertes.\n\nCe que tu obtiens :\n- Un site professionnel, propre et rapide, livré en 1 semaine (dès 1 000 CHF HT)\n- Un site que tu mets à jour toi-même, à la voix : tu dictes « ajoute une page Tarifs » depuis ton téléphone, tu vérifies l’aperçu, tu valides. Pas de webmaster, pas d’heures facturées à chaque changement\n- Un référencement pensé pour Google et pour les IA comme ChatGPT\n- Un RDV Clarté offert (1 h en ligne, en petit groupe), au choix le jeudi 21 janvier ou le jeudi 4 février, à 14 h\n\n« Je modifie mon site à tout moment, directement depuis mon téléphone, sans webmaster. Imaginer une offre et la mettre en ligne en moins de cinq minutes, c’est une liberté incroyable quand on est indépendant. » (Nathalie, kinésithérapeute) — « Et grâce au référencement, j’ai déjà reçu plusieurs demandes de clients. »\n« Un site super propre et efficace, réalisé en très peu de temps. » (Fábio)\n\nVoir l’offre : ${OFFER_URL}\n\nLes places sont attribuées dans l’ordre des demandes.\n\nCédric\n\nMe désinscrire : ${u}\n`,
   },
   {
@@ -74,6 +88,7 @@ export const CAMPAIGNS = [
     date: '2027-01-18',
     audience: 'sent:janvier2027_offre', // destinataires de l'offre, moins les exclus
     subject: 'Les places de janvier partent vite',
+    preheader: PRE_HEADERS.relance,
     html: (n, u) => wrap(
       p(`Bonjour${n ? ` ${esc(n)}` : ''},`) +
       p('Petit rappel : mon offre de janvier (<strong>3 places</strong>, un site livré en 1 semaine, avec le RDV Clarté offert) se termine le 31 janvier.') +
@@ -81,7 +96,7 @@ export const CAMPAIGNS = [
       p('Si ton site actuel te freine (trop lent, impossible à modifier, absent des recherches IA), c’est le moment de le faire avant que l’année ne s’emballe.') +
       btn('Réserver un échange gratuit de 25 min') +
       p('Une question avant de te décider ? Réponds directement à ce mail.') +
-      p('Cédric'), u),
+      p('Cédric'), u, PRE_HEADERS.relance),
     text: (n, u) => `Bonjour${n ? ` ${n}` : ''},\n\nPetit rappel : mon offre de janvier (3 places, un site livré en 1 semaine, avec le RDV Clarté offert) se termine le 31 janvier.\n\nCe que ça change : tu dictes une modification depuis ton téléphone, elle est en ligne en quelques minutes, sans dépendre de personne.\n\nSi ton site actuel te freine (trop lent, impossible à modifier, absent des recherches IA), c’est le moment de le faire avant que l’année ne s’emballe.\n\nRéserver un échange gratuit de 25 min : ${OFFER_URL}\n\nUne question avant de te décider ? Réponds directement à ce mail.\n\nCédric\n\nMe désinscrire : ${u}\n`,
   },
 ];

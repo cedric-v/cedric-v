@@ -97,6 +97,20 @@ test('trois campagnes aux dates prévues', () => {
   assert.deepEqual(CAMPAIGNS.map((c) => c.date), ['2026-12-15', '2027-01-12', '2027-01-18']);
 });
 
+test('preheader : caché, en tête du HTML, complémentaire de l’objet', () => {
+  for (const c of CAMPAIGNS) {
+    const html = c.html('Alice', 'https://cedricv.com/u');
+    // Caché juste après <body>, avant tout contenu lisible.
+    assert.match(html, /^<!doctype html><html lang="fr"><body style="margin:0"><div style="display:none[^"]*" aria-hidden="true">/);
+    assert.ok(html.includes(c.preheader), `${c.id} : preheader absent du HTML`);
+    assert.ok(c.preheader.length <= 100, `${c.id} : preheader trop long (${c.preheader.length})`);
+    // Preheader et objet ne se répètent pas : l'aperçu sert à compléter, pas à redire l'objet.
+    assert.notEqual(c.preheader.trim(), c.subject.trim());
+    // Le preheader ne doit pas fuiter dans la version texte.
+    assert.ok(!c.text('Alice', 'https://cedricv.com/u').includes(c.preheader));
+  }
+});
+
 test('compte rendu : rien les jours sans envoi, alerte en cas d’échec ou d’erreur', () => {
   assert.equal(campaignReport({ today: '2026-12-10', campaigns: [] }), null);
   const ok = campaignReport({ today: '2026-12-15', campaigns: [{ id: 'a', audience: 275, pending: 275, sentNow: 150, failed: 0 }] });

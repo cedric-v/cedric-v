@@ -13,7 +13,7 @@ Lien des mails : `https://cedricv.com/fr/site-web-rapide/?utm_source=mailjet&utm
 | Lun 18.01.2027 | 3. Relance (destinataires de l'offre, moins `CAMPAIGN_EXCLUDE`) |
 
 ## 1. Teasing
-**Objet :** Une idée pour ton site en 2027 · **Aperçu :** 3 places en janvier, livraison en 1 semaine
+**Objet :** Et si tu dictais les mises à jour de ton site ? · **Aperçu :** 3 places en janvier, livraison en 1 semaine. Réponds « oui » pour être prévenu en premier.
 
 Bonjour [[data:firstname:""]],
 
@@ -33,7 +33,7 @@ Belle fin d'année,
 Cédric
 
 ## 2. Offre
-**Objet :** 3 sites livrés en 1 semaine, ouverture aujourd'hui · **Aperçu :** + un RDV Clarté offert
+**Objet :** 3 sites livrés en 1 semaine, ouverture aujourd'hui · **Aperçu :** 3 places, site livré en 1 semaine dès 1 000 CHF HT, avec un RDV Clarté offert.
 
 Bonjour [[data:firstname:""]],
 
@@ -56,7 +56,7 @@ Les places sont attribuées dans l'ordre des demandes.
 Cédric
 
 ## 3. Relance
-**Objet :** Les places de janvier partent vite · **Aperçu :** Dernier rappel avant clôture
+**Objet :** Les places de janvier partent vite · **Aperçu :** Dernier rappel : clôture le 31 janvier, places attribuées dans l'ordre des demandes.
 
 Bonjour [[data:firstname:""]],
 
@@ -73,6 +73,8 @@ Une question avant de te décider ? Réponds directement à ce mail.
 Cédric
 
 ## Programmation (automatique)
+Chaque mail a un **objet** et un **aperçu (preheader)** réellement envoyés : l'aperçu est une ligne `display:none` en tête du HTML (constante `PRE_HEADERS` dans `functions/utils/campaigns.js`), complétée d'un remplissage invisible pour que le corps ne remonte pas dans la boîte de réception. Il complète l'objet, sans le répéter (test `preheader` dans `tests/campaigns.test.mjs`).
+
 Aucune clé locale, aucune campagne à créer dans Mailjet : les envois sont faits par le cron quotidien existant
 (`cedric-v-newsletter-remind`, 6 h 45 UTC, soit 7 h 45 en Suisse) via `/api/newsletter-remind`.
 Code : `functions/utils/campaigns.js`, tests : `tests/campaigns.test.mjs`.
