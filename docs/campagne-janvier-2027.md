@@ -21,7 +21,7 @@ Une courte note avant la pause de fin d'année.
 
 Le point faible d'un site, ce n'est pas sa création : c'est son évolution. Chez les personnes que j'accompagne, on **dicte** simplement « ajoute une page Tarifs » ou « crée une offre pour mon nouveau service »… et la modification est prête, **depuis le téléphone**, en quelques minutes.
 
-En janvier, j'ouvre **3 places** pour créer ou refaire un site web, livré en **1 semaine** : simple, rapide, sans abonnement imposé ni plugins à surveiller.
+En janvier, j'ouvre **3 places** pour créer ou refaire un site web, livré en **1 semaine** : un site clair qui dit ce que tu fais, sans abonnement imposé, et **qui t'appartient** (tes contenus restent à toi, sans verrou).
 
 Les 3 personnes retenues recevront aussi **un RDV Clarté offert** pour poser leurs priorités 2027.
 
@@ -40,14 +40,16 @@ Bonjour [[data:firstname:""]],
 Comme annoncé, les 3 places de janvier sont ouvertes.
 
 **Ce que tu obtiens**
-- Un site professionnel, propre et rapide, **livré en 1 semaine** (dès 1 000 CHF HT)
+- **Un RDV Clarté offert** (1 h en ligne, en petit groupe) pour clarifier ton offre et tes priorités 2027 avant de produire quoi que ce soit, au choix le jeudi 21 janvier ou le jeudi 4 février, à 14 h
+- Un site clair qui dit ce que tu fais, **à toi** (tes contenus restent à toi, aucun verrou), **livré en 1 semaine** (dès 1 000 CHF HT)
 - Un site que tu mets à jour **toi-même, à la voix** : tu dictes « ajoute une page Tarifs » depuis ton téléphone, tu vérifies l'aperçu, tu valides. Pas de webmaster, pas d'heures facturées à chaque changement
 - Un référencement pensé pour Google **et** pour les IA comme ChatGPT
-- **Un RDV Clarté offert** (1 h en ligne, en petit groupe) pour clarifier tes priorités 2027, au choix le jeudi 21 janvier ou le jeudi 4 février, à 14 h
 
 **Ce qu'en disent ceux qui l'ont vécu**
-« Je modifie mon site à tout moment, directement depuis mon téléphone, sans webmaster. Imaginer une offre et la mettre en ligne **en moins de cinq minutes**, c'est une liberté incroyable quand on est indépendant. » (Nathalie, kinésithérapeute) — « Et grâce au référencement, j'ai déjà reçu plusieurs demandes de clients. »
-« Un site super propre et efficace, réalisé en très peu de temps. » (Fábio)
+« Aujourd'hui, je peux imaginer une nouvelle offre et la mettre en ligne **en moins de cinq minutes**, directement depuis mon téléphone. » (Nathalie, kinésithérapeute)
+« Mon nouveau site est en ligne depuis seulement quelques jours et **j'ai déjà reçu plusieurs demandes de clients** ! » (Nathalie)
+« … le travail réalisé sur mon site internet en très peu de temps, super propre et efficace… » (Fábio, avis Google)
+Citations mot pour mot, tirées des témoignages de la page : ne pas les reformuler entre guillemets.
 
 👉 [Voir l'offre et réserver un échange gratuit de 25 min]
 
@@ -56,7 +58,7 @@ Les places sont attribuées dans l'ordre des demandes.
 Cédric
 
 ## 3. Relance
-**Objet :** Les places de janvier partent vite · **Aperçu :** Dernier rappel : clôture le 31 janvier, places attribuées dans l'ordre des demandes.
+**Objet :** Offre de janvier : clôture le 31 · **Aperçu :** Dernier rappel : les places sont attribuées dans l'ordre des demandes.
 
 Bonjour [[data:firstname:""]],
 

@@ -30,7 +30,7 @@ const esc = (v) => String(v || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 const PRE_HEADERS = {
   teasing: '3 places en janvier, livraison en 1 semaine. Réponds « oui » pour être prévenu en premier.',
   offre: '3 places, site livré en 1 semaine dès 1 000 CHF HT, avec un RDV Clarté offert.',
-  relance: 'Dernier rappel : clôture le 31 janvier, places attribuées dans l’ordre des demandes.',
+  relance: 'Dernier rappel : les places sont attribuées dans l’ordre des demandes.',
 };
 // Remplissage invisible (mot-jointeur + espace fine) : évite que le début du corps ne remonte dans l'aperçu.
 const PREVIEW_FILLER = '&#847;&zwnj;&nbsp;'.repeat(20);
@@ -53,12 +53,12 @@ export const CAMPAIGNS = [
       p(`Bonjour${n ? ` ${esc(n)}` : ''},`) +
       p('Une courte note avant la pause de fin d’année.') +
       p('Le point faible d’un site, ce n’est pas sa création : c’est son évolution. Chez les personnes que j’accompagne, on <strong>dicte</strong> simplement « ajoute une page Tarifs » ou « crée une offre pour mon nouveau service »… et la modification est prête, <strong>depuis le téléphone</strong>, en quelques minutes.') +
-      p('En janvier, j’ouvre <strong>3 places</strong> pour créer ou refaire un site web, livré en <strong>1 semaine</strong> : simple, rapide, sans abonnement imposé ni plugins à surveiller.') +
+      p('En janvier, j’ouvre <strong>3 places</strong> pour créer ou refaire un site web, livré en <strong>1 semaine</strong> : un site clair qui dit ce que tu fais, sans abonnement imposé, et <strong>qui t’appartient</strong> (tes contenus restent à toi, sans verrou).') +
       p('Les 3 personnes retenues recevront aussi <strong>un RDV Clarté offert</strong> pour poser leurs priorités 2027.') +
       p(`Pour voir de quoi il s’agit : <a href="${TEASING_URL}" style="color:#0A6BCE">la page du site web en 1 semaine</a>.`) +
       p('Si l’idée t’intéresse, réponds simplement « oui » à ce mail : je te préviens en premier le 12 janvier.') +
       p('Belle fin d’année,<br>Cédric'), u, PRE_HEADERS.teasing),
-    text: (n, u) => `Bonjour${n ? ` ${n}` : ''},\n\nUne courte note avant la pause de fin d’année.\n\nLe point faible d’un site, ce n’est pas sa création : c’est son évolution. Chez les personnes que j’accompagne, on dicte simplement « ajoute une page Tarifs » ou « crée une offre pour mon nouveau service »… et la modification est prête, depuis le téléphone, en quelques minutes.\n\nEn janvier, j’ouvre 3 places pour créer ou refaire un site web, livré en 1 semaine : simple, rapide, sans abonnement imposé ni plugins à surveiller.\n\nLes 3 personnes retenues recevront aussi un RDV Clarté offert pour poser leurs priorités 2027.\n\nPour voir de quoi il s’agit : ${TEASING_URL}\n\nSi l’idée t’intéresse, réponds simplement « oui » à ce mail : je te préviens en premier le 12 janvier.\n\nBelle fin d’année,\nCédric\n\nMe désinscrire : ${u}\n`,
+    text: (n, u) => `Bonjour${n ? ` ${n}` : ''},\n\nUne courte note avant la pause de fin d’année.\n\nLe point faible d’un site, ce n’est pas sa création : c’est son évolution. Chez les personnes que j’accompagne, on dicte simplement « ajoute une page Tarifs » ou « crée une offre pour mon nouveau service »… et la modification est prête, depuis le téléphone, en quelques minutes.\n\nEn janvier, j’ouvre 3 places pour créer ou refaire un site web, livré en 1 semaine : un site clair qui dit ce que tu fais, sans abonnement imposé, et qui t’appartient (tes contenus restent à toi, sans verrou).\n\nLes 3 personnes retenues recevront aussi un RDV Clarté offert pour poser leurs priorités 2027.\n\nPour voir de quoi il s’agit : ${TEASING_URL}\n\nSi l’idée t’intéresse, réponds simplement « oui » à ce mail : je te préviens en premier le 12 janvier.\n\nBelle fin d’année,\nCédric\n\nMe désinscrire : ${u}\n`,
   },
   {
     id: 'janvier2027_offre',
@@ -71,23 +71,23 @@ export const CAMPAIGNS = [
       p('Comme annoncé, les 3 places de janvier sont ouvertes.') +
       p('<strong>Ce que tu obtiens</strong>') +
       `<ul style="margin:0 0 16px;padding-left:20px">` +
-      li('Un site professionnel, propre et rapide, <strong>livré en 1 semaine</strong> (dès 1 000 CHF HT)') +
+      li('<strong>Un RDV Clarté offert</strong> (1 h en ligne, en petit groupe) pour clarifier ton offre et tes priorités 2027 avant de produire quoi que ce soit, au choix le jeudi 21 janvier ou le jeudi 4 février, à 14 h') +
+      li('Un site clair qui dit ce que tu fais, <strong>à toi</strong> (tes contenus restent à toi, aucun verrou), <strong>livré en 1 semaine</strong> (dès 1 000 CHF HT)') +
       li('Un site que tu mets à jour <strong>toi-même, à la voix</strong> : tu dictes « ajoute une page Tarifs » depuis ton téléphone, tu vérifies l’aperçu, tu valides. Pas de webmaster, pas d’heures facturées à chaque changement') +
       li('Un référencement pensé pour Google <strong>et</strong> pour les IA comme ChatGPT') +
-      li('<strong>Un RDV Clarté offert</strong> (1 h en ligne, en petit groupe) pour clarifier tes priorités 2027, au choix le jeudi 21 janvier ou le jeudi 4 février, à 14 h') +
       `</ul>` +
       p('<strong>Ce qu’en disent ceux qui l’ont vécu</strong>') +
-      p('« Je modifie mon site à tout moment, directement depuis mon téléphone, sans webmaster. Imaginer une offre et la mettre en ligne <strong>en moins de cinq minutes</strong>, c’est une liberté incroyable quand on est indépendant. » <em>(Nathalie, kinésithérapeute)</em> — « Et grâce au référencement, <strong>j’ai déjà reçu plusieurs demandes de clients</strong>. »<br>« Un site super propre et efficace, réalisé en très peu de temps. » <em>(Fábio)</em>') +
+      p('« Aujourd’hui, je peux imaginer une nouvelle offre et la mettre en ligne <strong>en moins de cinq minutes</strong>, directement depuis mon téléphone. » <em>(Nathalie, kinésithérapeute)</em><br>« Mon nouveau site est en ligne depuis seulement quelques jours et <strong>j’ai déjà reçu plusieurs demandes de clients</strong> ! » <em>(Nathalie)</em><br>« … le travail réalisé sur mon site internet en très peu de temps, super propre et efficace… » <em>(Fábio, avis Google)</em>') +
       btn('Voir l’offre et réserver un échange gratuit de 25 min') +
       p('Les places sont attribuées dans l’ordre des demandes.') +
       p('Cédric'), u, PRE_HEADERS.offre),
-    text: (n, u) => `Bonjour${n ? ` ${n}` : ''},\n\nComme annoncé, les 3 places de janvier sont ouvertes.\n\nCe que tu obtiens :\n- Un site professionnel, propre et rapide, livré en 1 semaine (dès 1 000 CHF HT)\n- Un site que tu mets à jour toi-même, à la voix : tu dictes « ajoute une page Tarifs » depuis ton téléphone, tu vérifies l’aperçu, tu valides. Pas de webmaster, pas d’heures facturées à chaque changement\n- Un référencement pensé pour Google et pour les IA comme ChatGPT\n- Un RDV Clarté offert (1 h en ligne, en petit groupe), au choix le jeudi 21 janvier ou le jeudi 4 février, à 14 h\n\n« Je modifie mon site à tout moment, directement depuis mon téléphone, sans webmaster. Imaginer une offre et la mettre en ligne en moins de cinq minutes, c’est une liberté incroyable quand on est indépendant. » (Nathalie, kinésithérapeute) — « Et grâce au référencement, j’ai déjà reçu plusieurs demandes de clients. »\n« Un site super propre et efficace, réalisé en très peu de temps. » (Fábio)\n\nVoir l’offre : ${OFFER_URL}\n\nLes places sont attribuées dans l’ordre des demandes.\n\nCédric\n\nMe désinscrire : ${u}\n`,
+    text: (n, u) => `Bonjour${n ? ` ${n}` : ''},\n\nComme annoncé, les 3 places de janvier sont ouvertes.\n\nCe que tu obtiens :\n- Un RDV Clarté offert (1 h en ligne, en petit groupe) pour clarifier ton offre et tes priorités 2027 avant de produire quoi que ce soit, au choix le jeudi 21 janvier ou le jeudi 4 février, à 14 h\n- Un site clair qui dit ce que tu fais, à toi (tes contenus restent à toi, aucun verrou), livré en 1 semaine (dès 1 000 CHF HT)\n- Un site que tu mets à jour toi-même, à la voix : tu dictes « ajoute une page Tarifs » depuis ton téléphone, tu vérifies l’aperçu, tu valides. Pas de webmaster, pas d’heures facturées à chaque changement\n- Un référencement pensé pour Google et pour les IA comme ChatGPT\n\n« Aujourd’hui, je peux imaginer une nouvelle offre et la mettre en ligne en moins de cinq minutes, directement depuis mon téléphone. » (Nathalie, kinésithérapeute)\n« Mon nouveau site est en ligne depuis seulement quelques jours et j’ai déjà reçu plusieurs demandes de clients ! » (Nathalie)\n« … le travail réalisé sur mon site internet en très peu de temps, super propre et efficace… » (Fábio, avis Google)\n\nVoir l’offre : ${OFFER_URL}\n\nLes places sont attribuées dans l’ordre des demandes.\n\nCédric\n\nMe désinscrire : ${u}\n`,
   },
   {
     id: 'janvier2027_relance',
     date: '2027-01-18',
     audience: 'sent:janvier2027_offre', // destinataires de l'offre, moins les exclus
-    subject: 'Les places de janvier partent vite',
+    subject: 'Offre de janvier : clôture le 31',
     preheader: PRE_HEADERS.relance,
     html: (n, u) => wrap(
       p(`Bonjour${n ? ` ${esc(n)}` : ''},`) +
