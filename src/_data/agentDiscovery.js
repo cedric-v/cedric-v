@@ -65,20 +65,20 @@ module.exports = {
       description: "Contact details in English."
     },
     {
-      title: "Votre site web en 1 semaine",
+      title: "Un site clair, à vous, en 1 semaine",
       locale: "fr",
       url: "https://cedricv.com/fr/site-web-rapide/",
       path: "/fr/site-web-rapide/",
       category: "service",
-      description: "Site web professionnel livré en 1 semaine pour les projets éligibles, dès 1'000 CHF HT. Simple, rapide, sans maintenance et sans abonnement inutile."
+      description: "Site web qui dit clairement ce que vous faites, qui vous appartient et reste simple à faire évoluer. Livré en 1 semaine pour les projets éligibles, dès 1'000 CHF HT."
     },
     {
-      title: "Your website in 1 week",
+      title: "A clear website that stays yours, in 1 week",
       locale: "en",
       url: "https://cedricv.com/en/site-web-rapide/",
       path: "/en/site-web-rapide/",
       category: "service",
-      description: "Professional website delivered in 1 week for eligible projects, from CHF 1,000 excl. VAT. Simple, fast, maintenance-free and with no unnecessary subscription."
+      description: "A website that says clearly what you do, belongs to you and stays easy to evolve. Delivered in 1 week for eligible projects, from CHF 1,000 excl. VAT."
     },
     {
       title: "Approche Fluance Pro",

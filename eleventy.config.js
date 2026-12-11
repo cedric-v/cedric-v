@@ -589,11 +589,11 @@ module.exports = async function (eleventyConfig) {
       const fastWebService = {
         "@context": "https://schema.org",
         "@type": "Service",
-        "serviceType": locale === 'fr' ? "Création de sites web livrés en 1 semaine pour les projets éligibles" : "Website creation delivered in 1 week for eligible projects",
-        "name": locale === 'fr' ? "Votre site web en 1 semaine" : "Your website in 1 week",
+        "serviceType": locale === 'fr' ? "Création de sites web clairs, livrés en 1 semaine pour les projets éligibles" : "Creation of clear websites, delivered in 1 week for eligible projects",
+        "name": locale === 'fr' ? "Un site clair, à vous, en 1 semaine" : "A clear website that stays yours, in 1 week",
         "description": locale === 'fr'
-          ? "Site web professionnel livré en 1 semaine pour les projets éligibles, dès 1'000 CHF HT. Simple, rapide, sans maintenance et sans abonnement inutile."
-          : "Professional website delivered in 1 week for eligible projects, from CHF 1,000 excl. VAT. Simple, fast, maintenance-free and with no unnecessary subscription.",
+          ? "Site web qui dit clairement ce que vous faites, qui vous appartient et reste simple à faire évoluer. Livré en 1 semaine pour les projets éligibles, dès 1'000 CHF HT."
+          : "A website that says clearly what you do, belongs to you and stays easy to evolve. Delivered in 1 week for eligible projects, from CHF 1,000 excl. VAT.",
         "provider": {
           "@type": "Person",
           "name": "Cédric Vonlanthen",

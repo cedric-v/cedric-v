@@ -25,7 +25,7 @@ En janvier, j'ouvre **3 places** pour créer ou refaire un site web, livré en *
 
 Les 3 personnes retenues recevront aussi **un RDV Clarté offert** pour poser leurs priorités 2027.
 
-Pour voir de quoi il s'agit : [la page du site web en 1 semaine] (lien discret, `utm_campaign=janvier-2027-teasing`).
+Pour voir de quoi il s'agit : [la page de l’offre : un site clair, à toi, en 1 semaine] (lien discret, `utm_campaign=janvier-2027-teasing`).
 
 Si l'idée t'intéresse, réponds simplement « oui » à ce mail : je te préviens en premier le 12 janvier.
 
