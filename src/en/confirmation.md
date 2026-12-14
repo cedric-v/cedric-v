@@ -22,7 +22,7 @@ hasTranslation: false
     <div id="diagnostic-confirmation" class="section-card p-8 bg-white space-y-4" style="display: none;">
       <h2 class="text-2xl font-semibold text-[#0A6BCE]">Your Diagnostic Clarté is booked</h2>
       <p class="text-lg text-[#0f172a]/80">
-        Thank you for your trust. <strong>I will contact you within 24 business hours</strong> to schedule our 5 hours of diagnostic.
+        Thank you for your trust. <strong>I will contact you within 24 business hours</strong> to schedule our half-day diagnostic.
       </p>
       <p class="text-[#0f172a]/80">
         Meanwhile, you can prepare your situation: list your tools, your acquisition channels and your digital questions.

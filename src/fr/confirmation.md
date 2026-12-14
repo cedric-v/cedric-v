@@ -20,7 +20,7 @@ hasTranslation: false
     <div id="diagnostic-confirmation" class="section-card p-8 bg-white space-y-4" style="display: none;">
       <h2 class="text-2xl font-semibold text-[#0A6BCE]">Votre Diagnostic Clarté est réservé</h2>
       <p class="text-lg text-[#0f172a]/80">
-        Merci pour votre confiance. <strong>Je vous contacte sous 24h ouvrées</strong> pour planifier nos 5 heures de diagnostic.
+        Merci pour votre confiance. <strong>Je vous contacte sous 24h ouvrées</strong> pour planifier notre demi-journée de diagnostic.
       </p>
       <p class="text-[#0f172a]/80">
         En attendant, vous pouvez préparer votre situation : listez vos outils, vos canaux d'acquisition et vos questions digitales.

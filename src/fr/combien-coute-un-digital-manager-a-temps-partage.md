@@ -77,7 +77,7 @@ translation: "/en/how-much-does-a-fractional-digital-manager-cost/"
       </ul>
 
       <h2 class="text-2xl font-semibold text-[#0A6BCE]">Par où commencer ?</h2>
-      <p class="text-lg leading-relaxed">Le plus simple est le <a href="{{ '/digital-manager/' | relativeUrl }}" class="text-[#0A6BCE] hover:underline">Diagnostic Clarté</a> : une analyse de votre environnement digital, de vos outils et de vos processus, qui débouche sur une priorisation et une feuille de route concrète. Son prix, 750 CHF HT, est déductible si vous lancez ensuite un projet avec moi.</p>
+      <p class="text-lg leading-relaxed">Le plus simple est le <a href="{{ '/digital-manager/' | relativeUrl }}" class="text-[#0A6BCE] hover:underline">Diagnostic Clarté</a> : une demi-journée ensemble, puis une analyse de votre environnement digital, de vos outils et de vos processus, qui débouche sur une priorisation et une feuille de route concrète. Son prix, 750 CHF HT, est déductible si vous lancez ensuite un projet avec moi.</p>
     </div>
   </article>
   <!-- CTA vers le Diagnostic Clarté -->
