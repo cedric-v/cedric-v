@@ -1,7 +1,7 @@
 ---
 layout: "base.njk"
 title: "Combien coûte un digital manager à temps partagé ?"
-description: "Diagnostic à 750 CHF, sprint IA dès 5 000 CHF, digital manager dès 2 500 CHF/mois : ce que coûte un responsable digital à temps partagé."
+description: "Diagnostic à 750 CHF, sprint IA autour de 5 000 CHF, digital manager autour de 2 500 CHF/mois : ce que coûte un responsable digital à temps partagé."
 locale: "fr"
 permalink: "/combien-coute-un-digital-manager-a-temps-partage/"
 date: "2026-12-07"
@@ -17,7 +17,7 @@ translation: "/en/how-much-does-a-fractional-digital-manager-cost/"
 
   <article class="max-w-none space-y-8 text-[#1f1f1f] prose prose-lg h-entry">
     <div class="section-card p-8 bg-white space-y-6">
-      <p class="text-lg leading-relaxed"><strong>En bref :</strong> chez moi, un digital manager à temps partagé commence à <strong>2 500 CHF HT par mois</strong>. On peut démarrer plus léger avec un <strong>Diagnostic Clarté à 750 CHF HT</strong>, ou cibler un seul processus avec un <strong>sprint IA et automatisation dès 5 000 CHF HT</strong>. Ces trois formules répondent à trois situations différentes, détaillées ci-dessous.</p>
+      <p class="text-lg leading-relaxed"><strong>En bref :</strong> chez moi, un digital manager à temps partagé se situe autour de <strong>2 500 CHF HT par mois</strong>. On peut démarrer plus léger avec un <strong>Diagnostic Clarté à 750 CHF HT</strong>, ou cibler un seul processus avec un <strong>sprint IA et automatisation sur devis, autour de 5 000 CHF HT</strong>. Ces trois formules répondent à trois situations différentes, détaillées ci-dessous.</p>
 
       <p class="text-lg leading-relaxed">Je suis basé à Fribourg et j'accompagne des PME de toute la Suisse romande. Ces prix sont ceux que j'applique aujourd'hui ; ils dépendent du périmètre, que nous définissons ensemble avant de commencer.</p>
 
@@ -40,12 +40,12 @@ translation: "/en/how-much-does-a-fractional-digital-manager-cost/"
             <tr class="border-b border-[#0f172a]/10 align-top">
               <td class="py-3 pr-4"><strong>Sprint IA &amp; Automatisation</strong></td>
               <td class="py-3 pr-4">Vous avez identifié un processus qui vous fait perdre du temps</td>
-              <td class="py-3">Dès 5 000 CHF HT</td>
+              <td class="py-3">Sur devis, autour de 5 000 CHF HT</td>
             </tr>
             <tr class="align-top">
               <td class="py-3 pr-4"><strong>Digital Manager à temps partagé</strong></td>
               <td class="py-3 pr-4">Vous avez besoin d'une compétence digitale senior en continu, sans poste à plein temps</td>
-              <td class="py-3">Dès 2 500 CHF HT par mois</td>
+              <td class="py-3">Autour de 2 500 CHF HT par mois</td>
             </tr>
           </tbody>
         </table>

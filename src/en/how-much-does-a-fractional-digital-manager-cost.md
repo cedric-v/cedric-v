@@ -1,7 +1,7 @@
 ---
 layout: "base.njk"
 title: "How much does a fractional digital manager cost?"
-description: "Diagnostic at CHF 750, AI sprint from CHF 5,000, digital manager from CHF 2,500/month: what a part-time digital lead costs."
+description: "Diagnostic at CHF 750, AI sprint around CHF 5,000, digital manager around CHF 2,500/month: what a part-time digital lead costs."
 locale: "en"
 permalink: "/en/how-much-does-a-fractional-digital-manager-cost/"
 date: "2026-12-07"
@@ -17,7 +17,7 @@ translation: "/combien-coute-un-digital-manager-a-temps-partage/"
 
   <article class="max-w-none space-y-8 text-[#1f1f1f] prose prose-lg h-entry">
     <div class="section-card p-8 bg-white space-y-6">
-      <p class="text-lg leading-relaxed"><strong>In short:</strong> with me, a fractional digital manager starts at <strong>CHF 2,500 per month excl. VAT</strong>. You can start lighter with a <strong>Diagnostic Clarté at CHF 750 excl. VAT</strong>, or focus on a single process with an <strong>AI and automation sprint from CHF 5,000 excl. VAT</strong>. These three options fit three different situations, detailed below.</p>
+      <p class="text-lg leading-relaxed"><strong>In short:</strong> with me, a fractional digital manager is around <strong>CHF 2,500 per month excl. VAT</strong>. You can start lighter with a <strong>Diagnostic Clarté at CHF 750 excl. VAT</strong>, or focus on a single process with an <strong>AI and automation sprint by custom quote, around CHF 5,000 excl. VAT</strong>. These three options fit three different situations, detailed below.</p>
 
       <p class="text-lg leading-relaxed">I'm based in Fribourg and work with SMEs across French-speaking Switzerland. These are the prices I apply today; they depend on the scope, which we define together before starting.</p>
 
@@ -40,12 +40,12 @@ translation: "/combien-coute-un-digital-manager-a-temps-partage/"
             <tr class="border-b border-[#0f172a]/10 align-top">
               <td class="py-3 pr-4"><strong>AI &amp; Automation Sprint</strong></td>
               <td class="py-3 pr-4">You've identified a process that wastes your time</td>
-              <td class="py-3">From CHF 5,000 excl. VAT</td>
+              <td class="py-3">Custom quote, around CHF 5,000 excl. VAT</td>
             </tr>
             <tr class="align-top">
               <td class="py-3 pr-4"><strong>Fractional Digital Manager</strong></td>
               <td class="py-3 pr-4">You need senior digital expertise on an ongoing basis, without a full-time hire</td>
-              <td class="py-3">From CHF 2,500 excl. VAT per month</td>
+              <td class="py-3">Around CHF 2,500 excl. VAT per month</td>
             </tr>
           </tbody>
         </table>
