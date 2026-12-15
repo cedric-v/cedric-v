@@ -18,7 +18,7 @@ ogImage: assets/img/miniature-cedricv-accueil.jpg
   </div>
   <div class="relative z-10 max-w-2xl text-white space-y-8">
     <div class="space-y-4">
-      <p class="text-lg font-medium text-white/90">Digital Manager à temps partagé · Fribourg et Suisse romande</p>
+      <p class="text-lg font-medium text-white/90">Digital Manager à temps partagé · Fribourg, Suisse romande et à distance</p>
       <h1 class="text-4xl md:text-5xl font-semibold leading-tight">
         Plus de clarté. Plus de fluidité. Plus de résultats.
       </h1>

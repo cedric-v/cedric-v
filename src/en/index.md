@@ -20,7 +20,7 @@ ogImage: "assets/img/miniature-cedricv-accueil-en.jpg"
   </div>
   <div class="relative z-10 max-w-2xl text-white space-y-8">
     <div class="space-y-4">
-      <p class="text-lg font-medium text-white/90">Fractional Digital Manager · Fribourg and French-speaking Switzerland</p>
+      <p class="text-lg font-medium text-white/90">Fractional Digital Manager · Fribourg, French-speaking Switzerland and remote</p>
       <h1 class="text-4xl md:text-5xl font-semibold leading-tight">
         More clarity. More fluidity. More results.
       </h1>
