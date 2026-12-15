@@ -6,6 +6,7 @@ locale: fr
 permalink: /a-propos/histoire-cedric/
 ---
 
+<div class="band-sand">
 <section class="max-w-4xl mx-auto px-6 md:px-12 py-16 space-y-12">
   <header class="space-y-4 text-center">
     <p class="cta-pill inline-flex">A propos du parcours professionnel de Cédric Vonlanthen</p>
@@ -112,3 +113,4 @@ permalink: /a-propos/histoire-cedric/
     </p>
   </div>
 </section>
+</div>

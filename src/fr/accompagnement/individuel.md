@@ -194,7 +194,7 @@ templateEngineOverride: njk
   </section>
 
   <!-- Témoignages -->
-  <section class="section-card p-8 bg-white space-y-8">
+  <section class="section-card p-8 band-sand space-y-8">
     <div id="temoignages" style="scroll-margin-top: 8rem;"></div>
     <h2 class="text-2xl font-semibold text-[#0A6BCE] text-center mb-6">Ce qu'ils en disent</h2>
 

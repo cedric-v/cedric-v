@@ -16,7 +16,7 @@ ogImage: "assets/img/miniature-cedricv-accueil-en.jpg"
     <!-- Mobile: fond bleu uniforme -->
     <div class="absolute inset-0 bg-[#356DAE]/95 md:hidden"></div>
     <!-- Desktop: dégradé -->
-    <div class="hidden md:block absolute inset-0 bg-gradient-to-r from-transparent via-[#4a7cb8]/75 to-[#356DAE]"></div>
+    <div class="hidden md:block absolute inset-0 hero-golden"></div>
   </div>
   <div class="relative z-10 max-w-2xl text-white space-y-8">
     <div class="space-y-4">
@@ -61,6 +61,7 @@ ogImage: "assets/img/miniature-cedricv-accueil-en.jpg"
   </div>
 </section>
 
+<div class="band-sand">
 <section class="max-w-6xl mx-auto px-6 md:px-12 py-16 grid md:grid-cols-[2fr_1fr] gap-8 items-center">
   <div class="text-left space-y-4">
     <h2 class="text-3xl md:text-4xl font-semibold text-[#0f172a]">For independents: Fluance Pro</h2>
@@ -83,12 +84,13 @@ ogImage: "assets/img/miniature-cedricv-accueil-en.jpg"
     </div>
   </a>
 </section>
+</div>
 
-<section class="max-w-6xl mx-auto px-6 md:px-12 pb-8">
+<section class="max-w-6xl mx-auto px-6 md:px-12 py-16">
   <div class="section-card p-8 md:p-10 bg-[#0A6BCE]/5 border-l-4 border-[#0A6BCE] rounded-r-lg space-y-3">
     <h2 class="text-2xl md:text-3xl font-semibold text-[#0A6BCE]">A website to create or rebuild?</h2>
     <p class="text-lg text-[#0f172a]/80">
-      For independents and small businesses, I design <strong>websites that say clearly what you do</strong>, that belong to you and that you <strong>update by voice</strong>. Ready in 1 week for eligible projects.
+      For independents and small businesses, I design <strong>websites that say clearly what you do</strong>, with <strong>someone accountable behind them</strong>. They belong to you and stay easy to update, even by yourself. Ready in 1 week for eligible projects.
     </p>
     <p>
       <a href="{{ '/en/site-web-rapide/' | relativeUrl }}" class="inline-flex items-center gap-2 border-2 border-[#0A6BCE] text-[#0A6BCE] rounded-full px-6 py-2 font-semibold">A clear website, yours <span>→</span></a>
@@ -96,6 +98,7 @@ ogImage: "assets/img/miniature-cedricv-accueil-en.jpg"
   </div>
 </section>
 
+<div class="band-sand">
 <section class="max-w-6xl mx-auto px-6 md:px-12 pt-8 pb-16">
   <!-- Client Testimonials -->
   <div class="text-center space-y-4 mb-8">
@@ -119,4 +122,13 @@ ogImage: "assets/img/miniature-cedricv-accueil-en.jpg"
       <span class="text-sm font-normal opacity-90">Clarify my offer and grow my business</span>
     </a>
   </div>
+  <div class="flex flex-col sm:flex-row gap-4 items-center justify-center mt-12">
+    {% image "assets/img/cedricv-juin26.jpg", "Cédric Vonlanthen", "avatar-xs", "lazy", "", "400", "300" %}
+    <div class="text-center sm:text-left">
+      <p class="text-lg text-[#0f172a]/75">Talk soon,</p>
+      <p class="signature-script">Cédric</p>
+      <p class="mt-2"><a href="https://cal.com/cedricv/session" target="_blank" rel="noopener noreferrer" class="text-[#0A6BCE] font-semibold hover:underline">A coffee or a 25-min call, on me →</a></p>
+    </div>
+  </div>
 </section>
+</div>

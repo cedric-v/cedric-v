@@ -19,7 +19,7 @@ translation: "/en/forward-deployed-engineer/"
 
     <div class="section-card p-8 bg-white space-y-6">
       <p class="text-xl leading-relaxed">La plupart des entreprises n'ont pas un problème d'IA. Elles ont un problème de passage à l'exécution.</p>
-      <p class="text-lg leading-relaxed">Depuis deux ans, presque toutes les PME ont testé ChatGPT. Un collaborateur l'utilise pour rédiger un email difficile, un autre pour résumer un contrat, un troisième pour préparer une réponse commerciale. Le gain est réel, mais il reste individuel, informel et difficile à mesurer.</p>
+      <p class="text-lg leading-relaxed">Depuis 2023, presque toutes les PME ont testé l'IA générative. Un collaborateur l'utilise pour rédiger un email difficile, un autre pour résumer un contrat, un troisième pour préparer une réponse commerciale. Le gain est réel, mais il reste individuel, informel et difficile à mesurer.</p>
       <p class="text-lg leading-relaxed">Le prototype qui impressionnait en démonstration, lui, n'est jamais passé en production. Les données sont éparpillées entre trois logiciels, l'ERP n'a pas d'API ouverte, le processus est à moitié manuel, et personne ne sait vraiment qui doit valider les résultats du modèle.</p>
       <p class="text-lg leading-relaxed">C'est exactement ce vide que comble un métier encore peu connu en Europe : le <strong>Forward Deployed Engineer</strong>.</p>
     </div>

@@ -19,7 +19,7 @@ translation: "/forward-deployed-engineer/"
 
     <div class="section-card p-8 bg-white space-y-6">
       <p class="text-xl leading-relaxed">Most companies don't have an AI problem. They have an execution problem.</p>
-      <p class="text-lg leading-relaxed">Over the past two years, almost every SME has tried ChatGPT. One team member uses it to write a difficult email, another to summarise a contract, a third to draft a sales reply. The gain is real, but it stays individual, informal and hard to measure.</p>
+      <p class="text-lg leading-relaxed">Since 2023, almost every SME has tried generative AI. One team member uses it to write a difficult email, another to summarise a contract, a third to draft a sales reply. The gain is real, but it stays individual, informal and hard to measure.</p>
       <p class="text-lg leading-relaxed">The prototype that impressed everyone in the demo never made it to production. The data is spread across three systems, the ERP has no open API, the process is half manual, and nobody really knows who is supposed to validate the model's output.</p>
       <p class="text-lg leading-relaxed">That gap is exactly what a still little-known role fills: the <strong>Forward Deployed Engineer</strong>.</p>
     </div>

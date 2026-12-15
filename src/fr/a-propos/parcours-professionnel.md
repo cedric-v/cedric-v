@@ -7,6 +7,7 @@ permalink: /a-propos/parcours-professionnel/
 translation: /en/a-propos/parcours-professionnel/
 ---
 
+<div class="band-sand">
 <section class="max-w-4xl mx-auto px-6 md:px-12 py-16 space-y-12">
   <header class="space-y-4 text-center">
     <h1 class="text-4xl md:text-5xl font-semibold text-[#0f172a] p-name">
@@ -68,3 +69,4 @@ translation: /en/a-propos/parcours-professionnel/
   </div>
 
 </section>
+</div>

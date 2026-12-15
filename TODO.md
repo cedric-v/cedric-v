@@ -33,3 +33,9 @@
 ## SEO — contenu (audit 2026-12-07)
 
 - [ ] **Études de cas** pour l'offre Digital Manager et l'offre site web : preuve et confiance, point faible relevé par l'audit (le site n'a ni cas client chiffré ni témoignage vérifiable pour ces offres). Contenu non disponible pour l'instant ; prévoir un entretien client (contexte, intervention, résultat chiffré, autorisation de publier). À relier ensuite depuis `/digital-manager/` et `/fr/site-web-rapide/`.
+
+## Positionnement et offre (revue 2026-12-15)
+
+- [ ] **Décembre 2027 — revoir le nom « Sprint IA & Automatisation »** (`src/fr/digital-manager.njk`, `src/en/digital-manager.njk`, page tarifs, `llms.txt`) : le mot « IA » aide le SEO aujourd'hui, mais ne différenciera plus quand tout le monde en parlera. Piste : « Sprint Gain de temps ». Vérifier avant dans Search Console les requêtes qui amènent sur la page DM.
+- [ ] **Ajouter 1 ou 2 cas clients PME anonymisés** sur la page DM, avec un résultat mesuré (heures gagnées, délai), en remplacement ou en complément de l'« exemple concret » illustratif. Cédric fournit les cas.
+- [ ] **Règle de rédaction durable** : vendre le jugement, la responsabilité du résultat, l'intégration, la fiabilité, l'adoption et la relation ; ne pas promettre une tâche que l'IA rendra banale (« site en X jours », « mise à jour à la voix ») sans la présenter comme une preuve plutôt que comme la promesse. Éviter les noms de marques d'IA et les formulations relatives au temps (« depuis deux ans »).

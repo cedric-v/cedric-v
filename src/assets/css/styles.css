@@ -1051,10 +1051,11 @@ img {
 }
 
 .testimonial-text mark {
-  background-color: #ffce2d;
+  /* Surlignage discret façon feutre (bas de ligne seulement) : plus élégant qu'un aplat jaune plein. */
+  background: linear-gradient(transparent 60%, rgba(255, 206, 45, 0.45) 60%);
   color: inherit;
-  padding: 0 0.2rem;
-  border-radius: 2px;
+  padding: 0 0.05rem;
+  border-radius: 0;
 }
 
 /* Responsive testimonials grid */
@@ -2740,4 +2741,39 @@ iframe {
 
 @media (max-width: 640px) {
 
+}
+/* Chaleur (essai 2026-12-15) : bandes de fond sable et signature manuscrite. */
+.band-sand {
+  background-color: #f6eee2;
+}
+
+.signature-script {
+  font-family: "Snell Roundhand", "Bradley Hand", "Segoe Script", "Brush Script MT", cursive;
+  font-size: 2.25rem;
+  line-height: 1.1;
+  color: #0A6BCE;
+}
+
+/* Hero « lumière dorée » : pointe d'ambre côté photo, bleu plein côté texte (contraste conservé). */
+.hero-golden {
+  background: linear-gradient(to right, rgba(232, 163, 61, 0.22) 0%, rgba(232, 163, 61, 0.10) 25%, rgba(74, 124, 184, 0.75) 55%, #356DAE 100%);
+}
+
+/* Cartes sable : ombre chaude très douce, pour un rendu plus premium que l'ombre grise par défaut. */
+.section-card.band-sand {
+  box-shadow: 0 1px 2px rgb(146 98 38 / 0.06), 0 12px 32px -16px rgb(146 98 38 / 0.22);
+}
+
+.avatar-xs {
+  width: 112px;
+  height: 112px;
+  border-radius: 9999px;
+  object-fit: cover;
+  object-position: top;
+  box-shadow: 0 8px 24px -12px rgb(146 98 38 / 0.35);
+}
+
+/* Quand une page se termine par une bande sable, le footer s'y colle (pas de bande crème résiduelle). */
+body:has(.page-main > .band-sand:last-child) .site-footer {
+  margin-top: 0;
 }
