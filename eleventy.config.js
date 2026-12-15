@@ -312,8 +312,8 @@ module.exports = async function (eleventyConfig) {
       "url": baseUrl,
       "logo": `${baseUrl}/assets/img/fondateur.png`,
       "description": locale === 'fr'
-        ? "Accompagnement individuel pour entrepreneurs et indépendants. Retrouvez fluidité, clarté stratégique et sérénité dans votre activité professionnelle."
-        : "Individual coaching for entrepreneurs and independents. Find clarity, strategic fluidity and serenity in your professional activity.",
+        ? "Digital Manager à temps partagé pour les PME de Suisse romande (digital, IA, automatisation, intégration), et accompagnement individuel Fluance Pro pour les indépendants et entrepreneurs."
+        : "Fractional Digital Manager for SMEs in French-speaking Switzerland (digital, AI, automation, integration), and Fluance Pro individual coaching for independents and entrepreneurs.",
       "address": {
         "@type": "PostalAddress",
         "addressCountry": "CH",
@@ -346,16 +346,16 @@ module.exports = async function (eleventyConfig) {
       "@id": "https://cedricv.com/#person",
       "name": "Cédric Vonlanthen",
       "jobTitle": locale === 'fr'
-        ? "Consultant en marketing stratégique & fluidité opérationnelle"
-        : "Strategic Marketing & Operational Fluidity Consultant",
+        ? "Digital Manager à temps partagé, ingénieur informatique HES"
+        : "Fractional Digital Manager, computer engineer (HES)",
       "worksFor": {
         "@id": `${baseUrl}/#organization`
       },
       "url": baseUrl,
       "image": `${baseUrl}/assets/img/fondateur.png`,
       "description": locale === 'fr'
-        ? "J'aide les entrepreneurs à aligner leur marketing stratégique avec une fluidité opérationnelle pour une croissance sereine et durable."
-        : "I help entrepreneurs align their strategic marketing with operational fluidity for serene and sustainable growth.",
+        ? "Je conçois, construis et mets en production les solutions digitales, d'automatisation et d'IA des PME romandes, et j'accompagne les indépendants avec Fluance Pro."
+        : "I design, build and put into production digital, automation and AI solutions for SMEs in French-speaking Switzerland, and coach independents with Fluance Pro.",
       "sameAs": [
         "https://www.linkedin.com/in/cedricvonlanthen/",
         "https://www.malt.com/profile/cedricvonlanthen",
@@ -368,6 +368,8 @@ module.exports = async function (eleventyConfig) {
       ],
       "knowsAbout": locale === 'fr'
         ? [
+          "Digital Manager à temps partagé",
+          "Intégration de systèmes",
           "Marketing stratégique",
           "Forward Deployed Engineering",
           "Architecture IA agentique",
@@ -383,6 +385,8 @@ module.exports = async function (eleventyConfig) {
           "Mouvement en conscience"
         ]
         : [
+          "Fractional Digital Manager",
+          "Systems integration",
           "Strategic Marketing",
           "Forward Deployed Engineering",
           "Agentic AI architecture",
@@ -408,8 +412,8 @@ module.exports = async function (eleventyConfig) {
         "name": "Fluance Pro",
         "url": baseUrl + (locale === 'en' ? '/en/' : '/fr/'),
         "description": locale === 'fr'
-          ? "Accompagnement individuel pour entrepreneurs et indépendants. Retrouvez fluidité, clarté stratégique et sérénité dans votre activité professionnelle."
-          : "Individual coaching for entrepreneurs and independents. Find clarity, strategic fluidity and serenity in your professional activity.",
+          ? "Digital Manager à temps partagé pour les PME de Suisse romande (digital, IA, automatisation, intégration), et accompagnement individuel Fluance Pro pour les indépendants et entrepreneurs."
+          : "Fractional Digital Manager for SMEs in French-speaking Switzerland (digital, AI, automation, integration), and Fluance Pro individual coaching for independents and entrepreneurs.",
         "inLanguage": locale === 'fr' ? 'fr-FR' : 'en-US',
         "publisher": {
           "@type": "Organization",

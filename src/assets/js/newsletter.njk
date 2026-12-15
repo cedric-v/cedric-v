@@ -58,11 +58,18 @@ eleventyExcludeFromCollections: true
         // Le mode « flexible » de Cloudflare impose une largeur minimale de 300px ;
         // dans les conteneurs plus étroits (carte opt-in, footer, mobile), on bascule
         // sur « compact » pour éviter tout débordement à droite.
-        var widgetSize = container.clientWidth < 300 ? 'compact' : 'flexible';
+        // Dans la pop-up encore masquée, clientWidth vaut 0 : on estime alors la
+        // largeur disponible à partir de la fenêtre pour ne pas forcer « compact »
+        // (150×140 px), qui allonge la pop-up et pousse le bouton hors de vue.
+        var availableWidth = container.clientWidth || Math.min(window.innerWidth - 40, 424);
+        var widgetSize = availableWidth < 300 ? 'compact' : 'flexible';
         form._turnstileWidget = turnstile.render(container, {
           sitekey: turnstileSiteKey,
           theme: 'light',
           size: widgetSize,
+          // N'affiche la widget que si Cloudflare demande une interaction :
+          // la plupart des visiteurs ne voient aucune case, donc moins de friction.
+          appearance: 'interaction-only',
           action: 'newsletter-subscribe',
           callback: function (token) { form._turnstileToken = token; },
           'expired-callback': function () { form._turnstileToken = ''; },

@@ -93,17 +93,22 @@ permalink: /en/a-propos/histoire-cedric/
     <h2 class="text-3xl font-semibold text-[#0A6BCE]">Ready to regain fluidity with your professional activity?</h2>
   </div>
 
-  <div class="pt-36 mt-8 border-t border-[#0A6BCE]/20">
+  <div class="mt-8 space-y-8 text-center">
     <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
-      <a href="{{ '/en/a-propos/philosophie/' | relativeUrl }}" class="btn-primary text-[#0f172a] bg-[#ffce2d] hover:bg-[#ffd84d] text-center">
-        Philosophy
-      </a>
-      <a href="{{ '/en/a-propos/approche-fluance/' | relativeUrl }}" class="btn-primary text-[#0f172a] bg-[#ffce2d] hover:bg-[#ffd84d] text-center">
-        Fluance Pro Approach
-      </a>
       <a href="{{ '/en/accompagnement/individuel/' | relativeUrl }}" class="btn-primary text-[#0f172a] bg-[#ffce2d] hover:bg-[#ffd84d] text-center">
         Discover Fluance Pro coaching
       </a>
+      <a href="{{ '/en/digital-manager/' | relativeUrl }}" class="inline-flex items-center gap-2 border-2 border-[#0A6BCE] text-[#0A6BCE] rounded-full px-6 py-2 font-semibold">
+        I run an SME <span>→</span>
+      </a>
     </div>
+    <p class="text-sm text-[#0f172a]/60">Running a small business or SME? The fractional Digital Manager applies the same logic to your digital, your tools and AI.</p>
+    <p class="text-[#0f172a]/70">
+      <a href="{{ '/en/a-propos/philosophie/' | relativeUrl }}" class="text-[#0A6BCE] hover:underline">Philosophy</a>
+      &nbsp;·&nbsp;
+      <a href="{{ '/en/a-propos/approche-fluance/' | relativeUrl }}" class="text-[#0A6BCE] hover:underline">Fluance Pro Approach</a>
+      &nbsp;·&nbsp;
+      <a href="{{ '/en/a-propos/parcours-professionnel/' | relativeUrl }}" class="text-[#0A6BCE] hover:underline">Professional background</a>
+    </p>
   </div>
 </section>

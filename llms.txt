@@ -15,11 +15,13 @@ Informations clés :
 - [Digital Manager à temps partagé](https://cedricv.com/digital-manager/): Diagnostic Clarté (750 CHF), Sprint IA & Automatisation (sur devis, autour de 5 000 CHF), Digital Manager à temps partagé (autour de 2 500 CHF/mois) ; digital, marketing, IA, automatisation, architecture et pilotage de projets pour PME de Suisse romande ([EN](https://cedricv.com/en/digital-manager/))
 - [Combien coûte un digital manager à temps partagé ?](https://cedricv.com/combien-coute-un-digital-manager-a-temps-partage/): détail des tarifs et de ce qu'ils incluent ([EN](https://cedricv.com/en/how-much-does-a-fractional-digital-manager-cost/))
 - [Forward Deployed Engineer](https://cedricv.com/forward-deployed-engineer/): l'approche qui consiste à concevoir, construire et déployer dans l'environnement du client plutôt que seulement conseiller
+- [IA et emploi : ce que disent vraiment les études](https://cedricv.com/ia-et-emploi-ce-que-disent-vraiment-les-etudes/): synthèse sourcée des études 2025-2026 et leçons pour les PME ([EN](https://cedricv.com/en/ai-and-jobs-what-the-studies-really-say/))
 - [Accompagnement individuel](https://cedricv.com/accompagnement/individuel/): coaching pour entrepreneurs et indépendants (formules Focus SOS / Croissance / Immersion), alignement marketing stratégique et optimisation opérationnelle ; témoignages sur la page
 - [RDV Clarté](https://cedricv.com/rdv/clarte/): rencontre mensuelle en ligne en petit groupe (5 participants maximum), format questions-réponses adapté aux besoins du moment
 
 ## À propos
 
+- [Parcours professionnel](https://cedricv.com/a-propos/parcours-professionnel/): ingénieur informatique HES, 10 ans dans l'industrie (centrales électriques, banques), entrepreneur du digital depuis 2012 ([EN](https://cedricv.com/en/a-propos/parcours-professionnel/))
 - [Histoire de Cédric](https://cedricv.com/a-propos/histoire-cedric/): parcours et expérience
 - [Philosophie](https://cedricv.com/a-propos/philosophie/): les principes qui guident l'approche
 - [Approche Fluance](https://cedricv.com/a-propos/approche-fluance/): la méthode, combinant intuition et rigueur d'ingénierie

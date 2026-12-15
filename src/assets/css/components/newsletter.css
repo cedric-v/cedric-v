@@ -376,6 +376,15 @@
   outline: none;
 }
 
+/* Le bouton d'inscription reste visible en bas de la pop-up, même quand
+   son contenu dépasse la hauteur de l'écran et doit défiler. */
+.newsletter-popup-dialog .newsletter-submit {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  box-shadow: 0 0.75rem 0 0.75rem #fff, 0 -0.5rem 1rem 0.25rem #fff;
+}
+
 .newsletter-popup-open {
   overflow: hidden;
 }

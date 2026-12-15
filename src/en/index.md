@@ -1,7 +1,7 @@
 ---
 layout: "base.njk"
-title: "Strategic marketing consultant, French-speaking Switzerland"
-description: "Fluance Pro: individual coaching for independents, entrepreneurs and SME leaders. Simplify your activity, regain focus and build a more fluid organisation."
+title: "Fractional digital & AI manager for SMEs, French-speaking Switzerland"
+description: "Your fractional digital and AI manager: I design, build and put into production what saves SMEs in French-speaking Switzerland time. Plus Fluance Pro for independents."
 locale: "en"
 newsletterPopup: false
 permalink: "/en/"
@@ -21,30 +21,48 @@ ogImage: "assets/img/miniature-cedricv-accueil-en.jpg"
   <div class="relative z-10 max-w-2xl text-white space-y-8">
     <div class="space-y-4">
       <h1 class="text-4xl md:text-5xl font-semibold leading-tight">
-        Strategic marketing consultant for independents and SMEs in French-speaking Switzerland
+        Your fractional digital and AI manager, for SMEs in French-speaking Switzerland
       </h1>
       <p class="text-xl md:text-2xl text-white">
-        More clarity. More fluidity. More results in your business.
+        I design, build and put into production what saves your business time. From diagnosis to a solution that runs.
       </p>
     </div>
     <div class="flex flex-col sm:flex-row gap-4">
-      <a href="{{ '/en/accompagnement/individuel/' | relativeUrl }}" class="flex-1 rounded-2xl border-2 border-white/70 text-white backdrop-blur-sm px-6 py-4 shadow-lg transition-all duration-200 hover:opacity-90" style="background-color: rgba(255, 255, 255, 0.08);">
-        <span class="block text-lg font-semibold">I'm an independent / entrepreneur</span>
-        <span class="block text-sm font-normal opacity-90 mt-1">Clarify my offer and grow my business →</span>
-        <span class="block text-sm font-normal text-white/90 mt-2">Regain clarity in your positioning, your offer and your strategy to grow a business that suits you.</span>
-      </a>
       <a href="{{ '/en/digital-manager/' | relativeUrl }}" class="flex-1 rounded-2xl border-2 border-white/70 text-white backdrop-blur-sm px-6 py-4 shadow-lg transition-all duration-200 hover:opacity-90" style="background-color: rgba(255, 255, 255, 0.08);">
         <span class="block text-lg font-semibold">I run a small business / SME</span>
         <span class="block text-sm font-normal opacity-90 mt-1">Start with the Diagnostic Clarté →</span>
         <span class="block text-sm font-normal text-white/90 mt-2">Take back control of your digital, simplify your tools and use AI where it's relevant to gain efficiency and move your projects forward.</span>
       </a>
+      <a href="{{ '/en/accompagnement/individuel/' | relativeUrl }}" class="flex-1 rounded-2xl border-2 border-white/70 text-white backdrop-blur-sm px-6 py-4 shadow-lg transition-all duration-200 hover:opacity-90" style="background-color: rgba(255, 255, 255, 0.08);">
+        <span class="block text-lg font-semibold">I'm an independent / entrepreneur</span>
+        <span class="block text-sm font-normal opacity-90 mt-1">Clarify my offer and grow my business →</span>
+        <span class="block text-sm font-normal text-white/90 mt-2">Regain clarity in your positioning, your offer and your strategy to grow a business that suits you.</span>
+      </a>
     </div>
+  </div>
+</section>
+
+<section class="max-w-6xl mx-auto px-6 md:px-12 py-16">
+  <div class="max-w-4xl space-y-4">
+    <h2 class="text-3xl md:text-4xl font-semibold text-[#0f172a]">For SMEs: from idea to a solution that runs</h2>
+    <p class="text-lg md:text-xl text-[#0f172a]/75">
+      Most SMEs have already tried AI. Few have built it into their processes: trials stay individual, and prototypes never reach production.
+    </p>
+    <p class="text-lg md:text-xl text-[#0f172a]/75">
+      I bridge your business needs and the technology: <strong>I understand the problem, design the solution, build it and put it into production</strong>, with a measured result at the end.
+    </p>
+    <p class="text-lg md:text-xl text-[#0f172a]/75">
+      With the rigour of 10 years of engineering in industry, on projects for power plants and banks.
+    </p>
+    <p>
+      <a href="{{ '/en/digital-manager/' | relativeUrl }}" class="inline-flex items-center gap-2 border-2 border-[#0A6BCE] text-[#0A6BCE] rounded-full px-6 py-2 font-semibold">Fractional Digital Manager <span>→</span></a>
+    </p>
   </div>
 </section>
 
 <section class="max-w-6xl mx-auto px-6 md:px-12 py-16 grid md:grid-cols-[2fr_1fr] gap-8 items-center">
   <div class="text-left space-y-4">
-    <h2 class="text-3xl md:text-4xl font-semibold text-[#0f172a]">What is Fluance Pro?</h2>
+    <h2 class="text-3xl md:text-4xl font-semibold text-[#0f172a]">For independents: Fluance Pro</h2>
     <p class="text-lg md:text-xl text-[#0f172a]/75">
       Fluance Pro is individual coaching for independents, entrepreneurs and SME leaders.
     </p>
@@ -53,6 +71,9 @@ ogImage: "assets/img/miniature-cedricv-accueil-en.jpg"
     </p>
     <p class="text-lg md:text-xl text-[#0f172a]/75">
       Because your activity can grow without becoming more complex.
+    </p>
+    <p>
+      <a href="{{ '/en/accompagnement/individuel/' | relativeUrl }}" class="inline-flex items-center gap-2 border-2 border-[#0A6BCE] text-[#0A6BCE] rounded-full px-6 py-2 font-semibold">Fluance Pro coaching <span>→</span></a>
     </p>
   </div>
   <a href="{{ '/en/a-propos/approche-fluance/' | relativeUrl }}" class="section-card overflow-hidden block mx-auto" style="width: min(100%, 20rem); box-sizing: border-box;">
@@ -145,13 +166,13 @@ ogImage: "assets/img/miniature-cedricv-accueil-en.jpg"
     <h2 class="text-3xl font-semibold text-[#0A6BCE]">Do you want to regain time and focus?</h2>
   </div>
   <div class="flex flex-col sm:flex-row gap-4 justify-center mb-12 mt-12">
-    <a href="{{ '/en/accompagnement/individuel/' | relativeUrl }}" class="btn-primary text-[#0f172a] bg-[#ffce2d] hover:bg-[#ffd84d] text-center flex flex-col">
-      <span>I'm an independent / entrepreneur →</span>
-      <span class="text-sm font-normal opacity-90">Clarify my offer and grow my business</span>
-    </a>
     <a href="{{ '/en/digital-manager/' | relativeUrl }}" class="btn-primary text-[#0f172a] bg-[#ffce2d] hover:bg-[#ffd84d] text-center flex flex-col">
       <span>I run a small business / SME →</span>
       <span class="text-sm font-normal opacity-90">Start with the Diagnostic Clarté</span>
+    </a>
+    <a href="{{ '/en/accompagnement/individuel/' | relativeUrl }}" class="btn-primary text-[#0f172a] bg-[#ffce2d] hover:bg-[#ffd84d] text-center flex flex-col">
+      <span>I'm an independent / entrepreneur →</span>
+      <span class="text-sm font-normal opacity-90">Clarify my offer and grow my business</span>
     </a>
   </div>
 
@@ -168,13 +189,13 @@ ogImage: "assets/img/miniature-cedricv-accueil-en.jpg"
     </p>
   </div>
   <div class="flex flex-col sm:flex-row gap-4 justify-center mt-12">
-    <a href="{{ '/en/accompagnement/individuel/' | relativeUrl }}" class="btn-primary text-[#0f172a] bg-[#ffce2d] hover:bg-[#ffd84d] text-center flex flex-col">
-      <span>I'm an independent / entrepreneur →</span>
-      <span class="text-sm font-normal opacity-90">Clarify my offer and grow my business</span>
-    </a>
     <a href="{{ '/en/digital-manager/' | relativeUrl }}" class="btn-primary text-[#0f172a] bg-[#ffce2d] hover:bg-[#ffd84d] text-center flex flex-col">
       <span>I run a small business / SME →</span>
       <span class="text-sm font-normal opacity-90">Start with the Diagnostic Clarté</span>
+    </a>
+    <a href="{{ '/en/accompagnement/individuel/' | relativeUrl }}" class="btn-primary text-[#0f172a] bg-[#ffce2d] hover:bg-[#ffd84d] text-center flex flex-col">
+      <span>I'm an independent / entrepreneur →</span>
+      <span class="text-sm font-normal opacity-90">Clarify my offer and grow my business</span>
     </a>
   </div>
 </section>

@@ -67,18 +67,25 @@ permalink: /a-propos/approche-fluance/
     </div>
   </article>
 
-  <div class="pt-36 mt-8 border-t border-[#0A6BCE]/20">
+  <div class="pt-36 mt-8 border-t border-[#0A6BCE]/20 space-y-8 text-center">
+    <div class="space-y-3">
+      <h2 class="text-2xl md:text-3xl font-semibold text-[#0A6BCE]">Envie d'appliquer l'approche à ton activité ?</h2>
+      <p class="text-lg text-[#0f172a]/75">Indépendant ou entrepreneur : l'accompagnement Fluance Pro t'aide à retrouver clarté, structure et fluidité.</p>
+    </div>
     <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
-      <a href="{{ '/a-propos/philosophie/' | relativeUrl }}" class="btn-primary text-[#0f172a] bg-[#ffce2d] hover:bg-[#ffd84d] text-center">
-        Philosophie
-      </a>
-      <a href="{{ '/a-propos/histoire-cedric/' | relativeUrl }}" class="btn-primary text-[#0f172a] bg-[#ffce2d] hover:bg-[#ffd84d] text-center">
-        Parcours de Cédric
-      </a>
       <a href="{{ '/accompagnement/individuel/' | relativeUrl }}" class="btn-primary text-[#0f172a] bg-[#ffce2d] hover:bg-[#ffd84d] text-center">
-        Découvrir l'accompagnement
+        Découvrir l'accompagnement Fluance Pro
+      </a>
+      <a href="{{ '/digital-manager/' | relativeUrl }}" class="inline-flex items-center gap-2 border-2 border-[#0A6BCE] text-[#0A6BCE] rounded-full px-6 py-2 font-semibold">
+        Je dirige une PME <span>→</span>
       </a>
     </div>
+    <p class="text-sm text-[#0f172a]/60">Vous dirigez une TPE ou une PME ? Le Digital Manager à temps partagé applique la même logique à votre digital, vos outils et l'IA.</p>
+    <p class="text-[#0f172a]/70">
+      <a href="{{ '/a-propos/philosophie/' | relativeUrl }}" class="text-[#0A6BCE] hover:underline">Philosophie</a>
+      &nbsp;·&nbsp;
+      <a href="{{ '/a-propos/histoire-cedric/' | relativeUrl }}" class="text-[#0A6BCE] hover:underline">Mon histoire</a>
+    </p>
   </div>
 </section>
 

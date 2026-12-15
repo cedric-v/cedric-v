@@ -1,7 +1,7 @@
 ---
 layout: base.njk
-title: Consultant marketing stratégique, Suisse romande
-description: "Fluance Pro : accompagnement individuel pour indépendants, entrepreneurs et dirigeants de TPE/PME. Simplifiez votre activité, retrouvez du focus et construisez une organisation plus fluide."
+title: "Digital Manager et IA à temps partagé pour PME, Suisse romande"
+description: "Votre responsable digital et IA à temps partagé : je conçois, construis et mets en production ce qui fait gagner du temps aux PME romandes. Et Fluance Pro pour les indépendants."
 locale: fr
 newsletterPopup: false
 permalink: /fr/
@@ -19,30 +19,48 @@ ogImage: assets/img/miniature-cedricv-accueil.jpg
   <div class="relative z-10 max-w-2xl text-white space-y-8">
     <div class="space-y-4">
       <h1 class="text-4xl md:text-5xl font-semibold leading-tight">
-        Consultant marketing stratégique pour indépendants et PME en Suisse romande
+        Votre responsable digital et IA à temps partagé, pour les PME de Suisse romande
       </h1>
       <p class="text-xl md:text-2xl text-white">
-        Plus de clarté. Plus de fluidité. Plus de résultats dans votre activité.
+        Je conçois, construis et mets en production ce qui fait gagner du temps à votre entreprise. Du diagnostic à la solution qui tourne.
       </p>
     </div>
     <div class="flex flex-col sm:flex-row gap-4">
-      <a href="{{ '/accompagnement/individuel/' | relativeUrl }}" class="flex-1 rounded-2xl border-2 border-white/70 text-white backdrop-blur-sm px-6 py-4 shadow-lg transition-all duration-200 hover:opacity-90" style="background-color: rgba(255, 255, 255, 0.08);">
-        <span class="block text-lg font-semibold">Je suis indépendant / entrepreneur</span>
-        <span class="block text-sm font-normal opacity-90 mt-1">Clarifier mon offre et développer mon activité →</span>
-        <span class="block text-sm font-normal text-white/90 mt-2">Retrouvez de la clarté dans votre positionnement, votre offre et votre stratégie pour développer une activité qui vous correspond.</span>
-      </a>
       <a href="{{ '/digital-manager/' | relativeUrl }}" class="flex-1 rounded-2xl border-2 border-white/70 text-white backdrop-blur-sm px-6 py-4 shadow-lg transition-all duration-200 hover:opacity-90" style="background-color: rgba(255, 255, 255, 0.08);">
         <span class="block text-lg font-semibold">Je dirige une TPE / PME</span>
         <span class="block text-sm font-normal opacity-90 mt-1">Commencer par le Diagnostic Clarté →</span>
         <span class="block text-sm font-normal text-white/90 mt-2">Reprenez le contrôle de votre digital, simplifiez vos outils et utilisez l'IA lorsque c'est pertinent pour gagner en efficacité et faire avancer vos projets.</span>
       </a>
+      <a href="{{ '/accompagnement/individuel/' | relativeUrl }}" class="flex-1 rounded-2xl border-2 border-white/70 text-white backdrop-blur-sm px-6 py-4 shadow-lg transition-all duration-200 hover:opacity-90" style="background-color: rgba(255, 255, 255, 0.08);">
+        <span class="block text-lg font-semibold">Je suis indépendant / entrepreneur</span>
+        <span class="block text-sm font-normal opacity-90 mt-1">Clarifier mon offre et développer mon activité →</span>
+        <span class="block text-sm font-normal text-white/90 mt-2">Retrouvez de la clarté dans votre positionnement, votre offre et votre stratégie pour développer une activité qui vous correspond.</span>
+      </a>
     </div>
+  </div>
+</section>
+
+<section class="max-w-6xl mx-auto px-6 md:px-12 py-16">
+  <div class="max-w-4xl space-y-4">
+    <h2 class="text-3xl md:text-4xl font-semibold text-[#0f172a]">Pour les PME : de l'idée à la solution qui tourne</h2>
+    <p class="text-lg md:text-xl text-[#0f172a]/75">
+      La plupart des PME ont déjà testé l'IA. Peu l'ont intégrée dans leurs processus : les essais restent individuels, et les prototypes ne passent pas en production.
+    </p>
+    <p class="text-lg md:text-xl text-[#0f172a]/75">
+      Je fais le lien entre vos enjeux métier et la technologie : <strong>je comprends le problème, je conçois la solution, je la construis et je la mets en production</strong>, avec un résultat mesuré à la fin.
+    </p>
+    <p class="text-lg md:text-xl text-[#0f172a]/75">
+      Avec la rigueur de 10 ans d'ingénierie dans l'industrie, sur des projets pour des centrales électriques et des banques.
+    </p>
+    <p>
+      <a href="{{ '/digital-manager/' | relativeUrl }}" class="inline-flex items-center gap-2 border-2 border-[#0A6BCE] text-[#0A6BCE] rounded-full px-6 py-2 font-semibold">Digital Manager à temps partagé <span>→</span></a>
+    </p>
   </div>
 </section>
 
 <section class="max-w-6xl mx-auto px-6 md:px-12 py-16 grid md:grid-cols-[2fr_1fr] gap-8 items-center">
   <div class="text-left space-y-4">
-    <h2 class="text-3xl md:text-4xl font-semibold text-[#0f172a]">Qu'est-ce que Fluance Pro ?</h2>
+    <h2 class="text-3xl md:text-4xl font-semibold text-[#0f172a]">Pour les indépendants : Fluance Pro</h2>
     <p class="text-lg md:text-xl text-[#0f172a]/75">
       Fluance Pro est un accompagnement individuel pour indépendants, entrepreneurs et dirigeants de TPE/PME.
     </p>
@@ -51,6 +69,9 @@ ogImage: assets/img/miniature-cedricv-accueil.jpg
     </p>
     <p class="text-lg md:text-xl text-[#0f172a]/75">
       Parce que ton activité peut évoluer sans devenir plus complexe.
+    </p>
+    <p>
+      <a href="{{ '/accompagnement/individuel/' | relativeUrl }}" class="inline-flex items-center gap-2 border-2 border-[#0A6BCE] text-[#0A6BCE] rounded-full px-6 py-2 font-semibold">Accompagnement Fluance Pro <span>→</span></a>
     </p>
   </div>
   <a href="{{ '/a-propos/approche-fluance/' | relativeUrl }}" class="section-card overflow-hidden block mx-auto" style="width: min(100%, 20rem); box-sizing: border-box;">
@@ -143,13 +164,13 @@ ogImage: assets/img/miniature-cedricv-accueil.jpg
     <h2 class="text-3xl font-semibold text-[#0A6BCE]">Envie de retrouver du temps et du focus ?</h2>
   </div>
   <div class="flex flex-col sm:flex-row gap-4 justify-center mb-12 mt-12">
-    <a href="{{ '/accompagnement/individuel/' | relativeUrl }}" class="btn-primary text-[#0f172a] bg-[#ffce2d] hover:bg-[#ffd84d] text-center flex flex-col">
-      <span>Je suis indépendant / entrepreneur →</span>
-      <span class="text-sm font-normal opacity-90">Clarifier mon offre et développer mon activité</span>
-    </a>
     <a href="{{ '/digital-manager/' | relativeUrl }}" class="btn-primary text-[#0f172a] bg-[#ffce2d] hover:bg-[#ffd84d] text-center flex flex-col">
       <span>Je dirige une TPE/PME →</span>
       <span class="text-sm font-normal opacity-90">Commencer par le Diagnostic Clarté</span>
+    </a>
+    <a href="{{ '/accompagnement/individuel/' | relativeUrl }}" class="btn-primary text-[#0f172a] bg-[#ffce2d] hover:bg-[#ffd84d] text-center flex flex-col">
+      <span>Je suis indépendant / entrepreneur →</span>
+      <span class="text-sm font-normal opacity-90">Clarifier mon offre et développer mon activité</span>
     </a>
   </div>
 
@@ -166,13 +187,13 @@ ogImage: assets/img/miniature-cedricv-accueil.jpg
     </p>
   </div>
   <div class="flex flex-col sm:flex-row gap-4 justify-center mt-12">
-    <a href="{{ '/accompagnement/individuel/' | relativeUrl }}" class="btn-primary text-[#0f172a] bg-[#ffce2d] hover:bg-[#ffd84d] text-center flex flex-col">
-      <span>Je suis indépendant / entrepreneur →</span>
-      <span class="text-sm font-normal opacity-90">Clarifier mon offre et développer mon activité</span>
-    </a>
     <a href="{{ '/digital-manager/' | relativeUrl }}" class="btn-primary text-[#0f172a] bg-[#ffce2d] hover:bg-[#ffd84d] text-center flex flex-col">
       <span>Je dirige une TPE/PME →</span>
       <span class="text-sm font-normal opacity-90">Commencer par le Diagnostic Clarté</span>
+    </a>
+    <a href="{{ '/accompagnement/individuel/' | relativeUrl }}" class="btn-primary text-[#0f172a] bg-[#ffce2d] hover:bg-[#ffd84d] text-center flex flex-col">
+      <span>Je suis indépendant / entrepreneur →</span>
+      <span class="text-sm font-normal opacity-90">Clarifier mon offre et développer mon activité</span>
     </a>
   </div>
 </section>

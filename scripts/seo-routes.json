@@ -75,6 +75,14 @@
       ]
     },
     {
+      "path": "/a-propos/parcours-professionnel/",
+      "canonical": "https://cedricv.com/a-propos/parcours-professionnel/",
+      "languages": [
+        "en",
+        "fr"
+      ]
+    },
+    {
       "path": "/a-propos/philosophie/",
       "canonical": "https://cedricv.com/a-propos/philosophie/",
       "languages": [
@@ -368,6 +376,14 @@
       ]
     },
     {
+      "path": "/en/a-propos/parcours-professionnel/",
+      "canonical": "https://cedricv.com/en/a-propos/parcours-professionnel/",
+      "languages": [
+        "en",
+        "fr"
+      ]
+    },
+    {
       "path": "/en/a-propos/philosophie/",
       "canonical": "https://cedricv.com/en/a-propos/philosophie/",
       "languages": [
@@ -386,6 +402,14 @@
     {
       "path": "/en/accompagnement/individuel/",
       "canonical": "https://cedricv.com/en/accompagnement/individuel/",
+      "languages": [
+        "en",
+        "fr"
+      ]
+    },
+    {
+      "path": "/en/ai-and-jobs-what-the-studies-really-say/",
+      "canonical": "https://cedricv.com/en/ai-and-jobs-what-the-studies-really-say/",
       "languages": [
         "en",
         "fr"
@@ -1154,6 +1178,14 @@
     {
       "path": "/gagnez-du-temps-et-de-la-serenite-avec-cette-approche-a-2-facettes/",
       "canonical": "https://cedricv.com/gagnez-du-temps-et-de-la-serenite-avec-cette-approche-a-2-facettes/",
+      "languages": [
+        "en",
+        "fr"
+      ]
+    },
+    {
+      "path": "/ia-et-emploi-ce-que-disent-vraiment-les-etudes/",
+      "canonical": "https://cedricv.com/ia-et-emploi-ce-que-disent-vraiment-les-etudes/",
       "languages": [
         "en",
         "fr"

@@ -10,9 +10,8 @@ const groups = {
     id: "a-propos",
     label: "header.about",
     links: [
-      { label: "nav.philosophy", url: "/a-propos/philosophie/" },
       { label: "nav.story", url: "/a-propos/histoire-cedric/" },
-      { label: "nav.approach", url: "/a-propos/approche-fluance/" },
+      { label: "nav.background", url: "/a-propos/parcours-professionnel/" },
     ],
   },
   independents: {
@@ -23,6 +22,8 @@ const groups = {
       { label: "nav.coaching", url: "/accompagnement/individuel/" },
       { label: "nav.testimonials", url: { fr: "/accompagnement/individuel/#temoignages", en: "/accompagnement/individuel/#testimonials" } },
       { label: "nav.formulas", url: "/accompagnement/formules/" },
+      { label: "nav.approach", url: "/a-propos/approche-fluance/" },
+      { label: "nav.philosophy", url: "/a-propos/philosophie/" },
     ],
   },
 };
@@ -41,9 +42,8 @@ module.exports = {
       type: "group",
       label: "header.about",
       links: [
-        { label: "nav.philosophy", url: "/a-propos/philosophie/" },
         { label: "nav.story", url: "/a-propos/histoire-cedric/" },
-        { label: "nav.approach", url: "/a-propos/approche-fluance/" },
+        { label: "nav.background", url: "/a-propos/parcours-professionnel/" },
       ],
     },
     {
@@ -54,6 +54,8 @@ module.exports = {
         { label: "nav.testimonials", url: { fr: "/accompagnement/individuel/#temoignages", en: "/accompagnement/individuel/#testimonials" } },
         { label: "nav.formulas", url: "/accompagnement/formules/" },
         { label: "nav.clarte", url: "/rdv/clarte/" },
+        { label: "nav.approach", url: "/a-propos/approche-fluance/" },
+        { label: "nav.philosophy", url: "/a-propos/philosophie/" },
       ],
     },
     {
