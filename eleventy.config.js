@@ -1022,6 +1022,8 @@ module.exports = async function (eleventyConfig) {
 
   // 4. Copie des assets statiques (images, audio, js, PDFs, CSS, etc.)
   eleventyConfig.addPassthroughCopy({ "src/assets/img": "assets/img" });
+  // Clé IndexNow (scripts/indexnow.mjs) : publique, servie à la racine.
+  eleventyConfig.addPassthroughCopy({ "src/215a17bd25dff8d8a37f1960febc860a.txt": "215a17bd25dff8d8a37f1960febc860a.txt" });
   eleventyConfig.addPassthroughCopy({ "src/assets/audio": "assets/audio" });
   eleventyConfig.addPassthroughCopy({ "src/assets/js": "assets/js" });
   eleventyConfig.addPassthroughCopy({ "src/assets/css": "assets/css" });
