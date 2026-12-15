@@ -44,3 +44,7 @@ __pycache__/
 secrets.local.json
 *service-account*.json
 *.pem
+
+# Métriques locales (crapper, c8)
+.metrics/
+coverage/
