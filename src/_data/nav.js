@@ -20,10 +20,8 @@ const groups = {
     large: true,
     links: [
       { label: "nav.coaching", url: "/accompagnement/individuel/" },
-      { label: "nav.testimonials", url: { fr: "/accompagnement/individuel/#temoignages", en: "/accompagnement/individuel/#testimonials" } },
       { label: "nav.formulas", url: "/accompagnement/formules/" },
       { label: "nav.approach", url: "/a-propos/approche-fluance/" },
-      { label: "nav.philosophy", url: "/a-propos/philosophie/" },
     ],
   },
 };
