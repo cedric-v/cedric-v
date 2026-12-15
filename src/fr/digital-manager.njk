@@ -441,7 +441,7 @@ translation: /en/digital-manager/
   </section>
 
   <!-- LE PROFIL -->
-  <section class="section-card p-8 band-sand border-l-4 border-[#0A6BCE] rounded-r-lg space-y-8">
+  <section class="section-card p-8 band-sand space-y-8">
     <div class="text-center space-y-4 pb-4">
       <h2 class="text-3xl font-semibold text-[#0A6BCE]">
         Un profil à la croisée du business, du marketing et de la technologie
@@ -591,32 +591,21 @@ translation: /en/digital-manager/
     </div>
   </section>
 
-  <!-- FOOTER -->
-  <section class="section-card p-10 bg-[#0A6BCE] text-center space-y-4">
-    <p class="text-3xl md:text-4xl font-semibold text-white">Clarifier. Structurer. Fluidifier.</p>
-    <p class="text-xl text-white/90">Digital · Marketing · IA · Automatisation</p>
-    <p class="text-lg text-white/90">
-      Pour entrepreneurs et PME qui veulent avancer sans ajouter de complexité.
-    </p>
+  <!-- Clôture : un seul bloc chaleureux (promesse + CTA + signature) -->
+  <section class="section-card band-sand p-10 text-center space-y-4">
+    <p class="text-3xl md:text-4xl font-semibold text-[#0A6BCE]">Clarifier. Structurer. Fluidifier.</p>
+    <p class="text-lg text-[#0f172a]/70">Digital · Marketing · IA · Automatisation</p>
+    <p class="text-lg text-[#0f172a]/80">Pour entrepreneurs et PME qui veulent avancer sans ajouter de complexité.</p>
     <div class="pt-2">
-      <a href="{{ '/contact/' | relativeUrl }}" class="inline-flex items-center gap-2 bg-white text-[#0A6BCE] rounded-full px-7 py-3 font-semibold hover:bg-white/90">
-        Parlons de votre situation <span>→</span>
-      </a>
+      <a href="{{ '/contact/' | relativeUrl }}" class="btn-primary inline-flex items-center gap-2">Parlons de votre situation <span>→</span></a>
+    </div>
+    <div class="flex flex-col sm:flex-row gap-4 items-center justify-center pt-8">
+      {% image "assets/img/cedricv-juin26.jpg", "Cédric Vonlanthen", "avatar-xs", "lazy", "", "400", "300" %}
+      <div class="text-center sm:text-left">
+        <p class="text-lg text-[#0f172a]/75">À bientôt,</p>
+        <p class="signature-script">Cédric</p>
+        <p class="mt-2"><a href="https://cal.com/cedricv/session" target="_blank" rel="noopener noreferrer" class="text-[#0A6BCE] font-semibold hover:underline">Un café ou un appel de 25 min, offert →</a></p>
+      </div>
     </div>
   </section>
-
-  <!-- Signature -->
-  <div class="band-sand rounded-xl p-8 flex flex-col md:flex-row gap-6 items-center md:justify-end">
-    <div class="shrink-0">
-      {% image "assets/img/cedricv-juin26.jpg", "Cédric Vonlanthen", "avatar-sm", "lazy", "", "400", "300" %}
-    </div>
-    <div class="space-y-1">
-      <p class="text-xl md:text-2xl font-semibold text-[#0f172a] leading-relaxed">
-        À bientôt peut-être,
-      </p>
-      <p class="text-lg md:text-xl text-[#0A6BCE] font-bold">
-        Cédric Vonlanthen
-      </p>
-    </div>
-  </div>
 </section>

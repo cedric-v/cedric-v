@@ -177,7 +177,7 @@ templateEngineOverride: njk
       </p>
     </div>
 
-    <div class="section-card p-8 bg-[#0A6BCE]/5 border-l-4 border-[#0A6BCE] rounded-r-lg">
+    <div class="section-card p-8 band-sand border-l-4 border-[#0A6BCE] rounded-r-lg">
       <p class="text-lg text-[#0f172a]/80 italic leading-relaxed">
         <em>Je sais d'expérience que les personnes qui arrivent à s'en sortir puis à s'épanouir professionnellement sont celles qui arrivent à <strong>obtenir régulièrement des clients avec qui ils aiment travailler tout en étant rentables</strong>.</em>
       </p>
@@ -929,7 +929,7 @@ templateEngineOverride: njk
       </a>
     </div>
 
-    <div class="section-card p-6 bg-[#0A6BCE]/5 mt-8">
+    <div class="section-card p-6 band-sand mt-8">
       <p class="text-lg text-[#0f172a]/80">
         Je me réjouis de faire ta connaissance et de découvrir ton activité.
       </p>

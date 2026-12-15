@@ -1984,7 +1984,10 @@ img {
 }
 
 .bg-\[\#0A6BCE\]\/5 {
-  background-color: rgba(10, 107, 206, 0.05);
+  /* Charte chaleureuse (2026-12-15) : l'ancien voile bleu 5 % paraissait gris sur le fond crème.
+     Les cartes d'information deviennent blanches avec une ombre chaude. */
+  background-color: #ffffff;
+  box-shadow: 0 1px 2px rgb(146 98 38 / 0.05), 0 10px 28px -18px rgb(146 98 38 / 0.25);
 }
 
 .bg-\[\#ffce2d\]\/5 {
@@ -2777,3 +2780,8 @@ iframe {
 body:has(.page-main > .band-sand:last-child) .site-footer {
   margin-top: 0;
 }
+.page-main:has(> .band-sand:first-child) { padding-top: 0; }
+.page-main > .band-sand:first-child { padding-top: 7rem; }
+.rounded-full.bg-\[\#0A6BCE\]\/5 { background-color: rgba(10, 107, 206, 0.1); box-shadow: none; }
+.text-warm-muted { color: #7a6650; }
+.bg-sand-deep { background-color: #eadcc7; }
