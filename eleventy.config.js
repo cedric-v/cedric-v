@@ -1,3 +1,4 @@
+const { gitLastmod } = require('./scripts/sitemap-lastmod.mjs');
 // eleventy.config.js
 // Force rebuild: 2026-01-06 - Fix testimonials display in production
 // html-minifier-next v7+ est ESM-only : chargement différé via import() depuis ce fichier CommonJS
@@ -16,6 +17,7 @@ const path = require("path");
 const PATH_PREFIX = "";
 
 module.exports = async function (eleventyConfig) {
+  eleventyConfig.addFilter("gitLastmod", gitLastmod);
 
   // L'I18nPlugin est livré avec Eleventy (pas de dépendance supplémentaire).
   // @11ty/eleventy est ESM-only : import() dynamique depuis ce fichier CommonJS,

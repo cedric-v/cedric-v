@@ -41,11 +41,6 @@ eleventyExcludeFromCollections: true
         
         {%- if not hasJson and not hasXml and not hasReadme and not hasJs and not isRedirect and not isNoindex and not isExcludedFromCollections and not page.url.startsWith("/.well-known/") and page.url != "/COPYRIGHT" -%}
           {%- set fullUrl = "https://cedricv.com" + cleanUrl -%}
-          {%- if page.date -%}
-            {%- set lastmod = page.date | date("YYYY-MM-DD") -%}
-          {%- else -%}
-            {%- set lastmod = "now" | date("YYYY-MM-DD") -%}
-          {%- endif -%}
           {%- set changefreq = "monthly" -%}
           {%- if cleanUrl == "/" -%}
             {%- set changefreq = "weekly" -%}
@@ -71,7 +66,7 @@ eleventyExcludeFromCollections: true
           {%- endif -%}
   <url>
     <loc>{{ fullUrl }}</loc>
-    <lastmod>{{ lastmod }}</lastmod>
+    {% set modified = page.inputPath | gitLastmod %}{% if modified %}<lastmod>{{ modified }}</lastmod>{% endif %}
     <changefreq>{{ changefreq }}</changefreq>
     <priority>{{ priority }}</priority>
     {%- if page.data.hasTranslation != false -%}
