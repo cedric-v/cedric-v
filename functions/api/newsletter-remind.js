@@ -30,12 +30,22 @@ async function sha256(value) {
 
 // En-tête uniquement (une clé en ?key= finit dans les journaux), comparée en
 // temps constant (empreintes SHA-256 de même longueur, octet par octet).
-async function authorized(request, env) {
-  const key = String(env.NEWSLETTER_REMIND_KEY || '').trim();
-  if (!key) return false;
+async function authorized(request, env, dryRun) {
   const header = request.headers.get('Authorization') || '';
   if (!header.startsWith('Bearer ')) return false;
-  const [a, b] = await Promise.all([sha256(header.slice(7).trim()), sha256(key)]);
+  const token = header.slice(7).trim();
+  if (!token) return false;
+  const digest = await sha256(token);
+  const expected = env.NEWSLETTER_DRY_SHA256;
+  if (dryRun && /^[a-f0-9]{64}$/.test(expected || '')) {
+    const bytes = Uint8Array.from(expected.match(/../g), hex => parseInt(hex, 16));
+    if (equalDigest(digest, bytes)) return true;
+  }
+  const key = String(env.NEWSLETTER_REMIND_KEY || '').trim();
+  return !!key && equalDigest(digest, await sha256(key));
+}
+
+function equalDigest(a, b) {
   let diff = 0;
   for (let i = 0; i < a.length; i += 1) diff |= a[i] ^ b[i];
   return diff === 0;
@@ -53,12 +63,13 @@ async function listPendingKeys(env) {
 }
 
 async function run(request, env) {
-  if (!(await authorized(request, env))) return json({ success: false, error: 'unauthorized' }, 403);
+  const dryRun = new URL(request.url).searchParams.get('dry') === '1';
+  if (!(await authorized(request, env, dryRun))) return json({ success: false, error: 'unauthorized' }, 403);
   if (!env.NEWSLETTER_KV) return json({ success: false, error: 'kv_missing' }, 503);
   if (!String(env.NEWSLETTER_REMIND_KEY || '').trim()) return json({ success: false, error: 'configuration_missing' }, 503);
 
   // ?dry=1 : compte les destinataires de la campagne du jour sans rien envoyer.
-  if (new URL(request.url).searchParams.get('dry') === '1') {
+  if (dryRun) {
     return json({ success: true, dry: true, campaigns: await runCampaigns(env, { dryRun: true }).catch((e) => ({ error: e.message })) });
   }
 

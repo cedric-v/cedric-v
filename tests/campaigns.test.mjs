@@ -148,3 +148,32 @@ test('alerte si audience vide, silence si tous ont déjà reçu la campagne', as
   await runCampaigns(e, { now });
   assert.equal(campaignReport(await runCampaigns(e, { now })), null);
 });
+
+test('la clé de diagnostic ne peut déclencher ni campagne ni relance', async () => {
+  const { onRequest } = await import('../functions/api/newsletter-remind.js');
+  const { createHash } = await import('node:crypto');
+  const e = env({
+    NEWSLETTER_REMIND_KEY: 'cron',
+    NEWSLETTER_DRY_SHA256: createHash('sha256').update('diagnostic').digest('hex'),
+  });
+  const sends = mockMailjet(3);
+  const call = (key, query, method = 'GET') => onRequest({
+    env: e,
+    request: new Request('https://cedricv.com/api/newsletter-remind' + query, {
+      method, headers: { Authorization: 'Bearer ' + key },
+    }),
+  });
+  for (const query of ['', '?dry=0', '?dry=0&dry=1']) {
+    for (const method of ['GET', 'POST']) {
+      assert.equal((await call('diagnostic', query, method)).status, 403);
+    }
+  }
+  assert.equal((await call('incorrect', '?dry=1')).status, 403);
+  for (const key of ['diagnostic', 'cron']) {
+    const response = await call(key, '?dry=1');
+    assert.equal(response.status, 200);
+    assert.equal((await response.json()).dry, true);
+  }
+  assert.equal(sends.length, 0);
+  assert.equal(e.NEWSLETTER_KV.m.size, 0);
+});

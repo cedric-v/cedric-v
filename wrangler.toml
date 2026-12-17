@@ -9,6 +9,8 @@ compatibility_date = "2026-10-01"
 compatibility_flags = ["nodejs_compat"]
 
 [vars]
+# Empreinte SHA-256 de la clé aléatoire de 256 bits du diagnostic GitHub Actions.
+NEWSLETTER_DRY_SHA256 = "f28ebd163f082e8f151e14a4ff0c418249e9b066276564244dbaffc90e692287"
 SITE_URL = "https://cedricv.com"
 MAILJET_SENDER_NAME = "Cédric Vonlanthen"
 MAILJET_SENDER_EMAIL = "cedric@e.cedricv.com"
