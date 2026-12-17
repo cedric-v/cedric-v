@@ -8,14 +8,14 @@ function kv() {
 }
 
 // Faux Mailjet : liste de `n` abonnés + contacts nommés ; enregistre les envois.
-function mockMailjet(n, { unsubscribed = [] } = {}) {
+function mockMailjet(n, { unsubscribed = [], excluded = [] } = {}) {
   const emails = Array.from({ length: n }, (_, i) => `u${i}@ex.ch`);
   const sends = [];
   globalThis.fetch = async (url, init) => {
     const u = String(url);
     const ok = (body) => ({ ok: true, status: 200, text: async () => JSON.stringify(body) });
-    if (u.includes('/listrecipient')) return ok({ Data: emails.filter((e) => !unsubscribed.includes(e)).map((e) => ({ ContactAlt: e })) });
-    if (u.includes('/REST/contact')) return ok({ Data: emails.map((e) => ({ Email: e, Name: 'Alice Martin' })) });
+    if (u.includes('/listrecipient')) return ok({ Data: emails.map((e, i) => ({ ID: 100 + i, ListID: 1, ContactID: i + 1, IsUnsubscribed: unsubscribed.includes(e) })) });
+    if (u.includes('/REST/contact')) return ok({ Data: emails.map((e, i) => ({ ID: i + 1, Email: e, Name: 'Alice Martin', IsExcludedFromCampaigns: excluded.includes(e) })) });
     if (u.includes('/v3.1/send')) {
       const { Messages } = JSON.parse(init.body);
       sends.push(...Messages);
@@ -118,4 +118,33 @@ test('compte rendu : rien les jours sans envoi, alerte en cas d’échec ou d’
   assert.match(ok.text, /150 envoyé\(s\), 0 échec\(s\), 125 restant/);
   assert.match(campaignReport({ today: '2026-12-15', campaigns: [{ id: 'a', audience: 5, pending: 5, sentNow: 3, failed: 2 }] }).subject, /🚨/);
   assert.match(campaignReport({ today: '2026-12-15', error: 'MAILJET_CONFIGURATION_MISSING', campaigns: [] }).subject, /🚨/);
+});
+
+test('incident du 15 décembre : rattrapage par ContactID les 18 et 19, sans doublon', async () => {
+  const sends = mockMailjet(277, { unsubscribed: ['u0@ex.ch'], excluded: ['u1@ex.ch'] });
+  const e = env();
+  const first = await runCampaigns(e, { now: at('2026-12-18') });
+  assert.equal(first.audienceSize, 275);
+  assert.equal(first.campaigns[0].sentNow, 150);
+  const last = await runCampaigns(e, { now: at('2026-12-19') });
+  assert.equal(last.campaigns[0].alreadySent, 150);
+  assert.equal(last.campaigns[0].sentNow, 125);
+  const recipients = new Set(sends.map(m => m.To[0].Email));
+  assert.equal(recipients.size, 275);
+  assert.ok(!recipients.has('u0@ex.ch') && !recipients.has('u1@ex.ch'));
+  for (const date of ['2026-12-20', '2027-01-16', '2027-01-22']) {
+    assert.deepEqual((await runCampaigns(e, { now: at(date) })).campaigns, []);
+  }
+});
+
+test('alerte si audience vide, silence si tous ont déjà reçu la campagne', async () => {
+  const e = env();
+  const now = at('2026-12-17');
+  mockMailjet(0);
+  const report = campaignReport(await runCampaigns(e, { now }));
+  assert.match(report.subject, /🚨/);
+  assert.match(report.text, /janvier2027_teasing : audience vide/);
+  mockMailjet(1);
+  await runCampaigns(e, { now });
+  assert.equal(campaignReport(await runCampaigns(e, { now })), null);
 });

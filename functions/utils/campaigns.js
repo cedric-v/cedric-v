@@ -46,6 +46,7 @@ export const CAMPAIGNS = [
   {
     id: 'janvier2027_teasing',
     date: '2026-12-15',
+    catchUpDays: 4, // Incident Mailjet : deux passages les 18 et 19 décembre.
     audience: 'list',
     subject: 'Et si tu dictais les mises à jour de ton site ?',
     preheader: PRE_HEADERS.teasing,
@@ -122,25 +123,32 @@ async function readJson(env, key, fallback) {
 async function fetchAudience(env) {
   const listId = Number(env.MAILJET_LIST_ID);
   if (!Number.isInteger(listId) || listId <= 0) throw new Error('MAILJET_CONFIGURATION_MISSING');
-  const emails = [];
+  // En lecture, listrecipient identifie l’abonné par ContactID. Seules les
+  // adhésions actives donnent le droit d’utiliser l’adresse de /contact.
+  const ids = new Set();
   for (let offset = 0; offset < 10000; offset += 1000) {
     const page = await mailjetRequest(env, `/listrecipient?ListID=${listId}&IsUnsubscribed=false&IsExcludedFromCampaigns=false&Limit=1000&Offset=${offset}`, { method: 'GET' });
-    const rows = page.Data || [];
-    emails.push(...rows.map((r) => String(r.ContactAlt || '').trim().toLowerCase()).filter(Boolean));
-    if (rows.length < 1000) break;
-  }
-  const names = {};
-  try {
-    for (let offset = 0; offset < 10000; offset += 1000) {
-      const page = await mailjetRequest(env, `/contact?ContactsList=${listId}&Limit=1000&Offset=${offset}`, { method: 'GET' });
-      const rows = page.Data || [];
-      for (const r of rows) if (r.Email && r.Name && r.Name !== r.Email) names[String(r.Email).toLowerCase()] = String(r.Name).split(/\s+/)[0];
-      if (rows.length < 1000) break;
+    for (const row of page.Data) {
+      if (row.ContactID && !row.IsUnsubscribed && !row.IsExcludedFromCampaigns && (!row.ListID || Number(row.ListID) === listId)) {
+        ids.add(String(row.ContactID));
+      }
     }
-  } catch (error) {
-    console.error('[campaigns] prénoms indisponibles', error.message); // l'envoi continue avec « Bonjour, »
+    if (page.Data.length < 1000) break;
   }
-  return { emails: [...new Set(emails)], names };
+  const emails = new Set();
+  const names = {};
+  for (let offset = 0; ids.size && offset < 10000; offset += 1000) {
+    const page = await mailjetRequest(env, `/contact?ContactsList=${listId}&Limit=1000&Offset=${offset}`, { method: 'GET' });
+    for (const row of page.Data) {
+      if (!ids.has(String(row.ID)) || row.IsExcludedFromCampaigns || row.IsDeleted) continue;
+      const email = String(row.Email || '').trim().toLowerCase();
+      if (!email) continue;
+      emails.add(email);
+      if (row.Name && row.Name !== row.Email) names[email] = String(row.Name).trim().split(/\s+/)[0];
+    }
+    if (page.Data.length < 1000) break;
+  }
+  return { emails: [...emails], names };
 }
 
 // dryRun : compte les destinataires sans rien envoyer ni écrire.
@@ -152,7 +160,7 @@ export async function runCampaigns(env, { now = new Date(), dryRun = false, site
 
   const due = CAMPAIGNS.filter((c) => {
     const age = daysBetween(c.date, summary.today);
-    return age >= 0 && age <= CATCH_UP_DAYS;
+    return age >= 0 && age <= (c.catchUpDays ?? CATCH_UP_DAYS);
   });
   if (!due.length && !dryRun) return summary;
 
@@ -221,7 +229,10 @@ export function campaignReport(result) {
   let problem = false;
   if (result.error) { problem = true; lines.push(`Erreur : ${result.error}`); }
   for (const c of result.campaigns || []) {
-    if (c.sentNow || c.failed) {
+    if (c.audience === 0) {
+      problem = true;
+      lines.push(`${c.id} : audience vide, aucun envoi. Vérifier la liste Mailjet et les destinataires de la campagne.`);
+    } else if (c.sentNow || c.failed) {
       if (c.failed) problem = true;
       lines.push(`${c.id} : ${c.sentNow} envoyé(s), ${c.failed} échec(s), ${c.pending - c.sentNow} restant(s) sur ${c.audience} destinataires`);
     }

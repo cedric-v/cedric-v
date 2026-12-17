@@ -83,11 +83,11 @@ Code : `functions/utils/campaigns.js`, tests : `tests/campaigns.test.mjs`.
 
 - **Règles :** un envoi par adresse et par campagne (clé KV `cedricv:campaign:<id>`) ; désinscrits jamais écrits ;
   plafond de 150 e-mails/jour (`CAMPAIGN_DAILY_CAP`, le plan gratuit Mailjet limite à 200/jour transactionnels compris),
-  donc ~275 contacts = 2 jours (15 et 16 déc., 12 et 13 janv.) ; rattrapage 3 jours ; plus aucun envoi après le 31.01.2027.
+  donc ~275 contacts = 2 jours (18 et 19 déc. après incident, 12 et 13 janv.) ; rattrapage exceptionnel du teasing jusqu’au 19 décembre inclus, puis 3 jours pour chaque campagne de janvier ; plus aucun envoi après le 31.01.2027.
 - **Relance (18.01) :** uniquement les destinataires de l'offre encore abonnés. Pas de segment à créer. Pour retirer
   ceux qui ont déjà réservé ou répondu : ajouter leurs adresses (séparées par des virgules) à la variable Pages
   `CAMPAIGN_EXCLUDE` **avant le lundi 18.01**. Si les 3 places sont prises, mettre `CAMPAIGN_DAILY_CAP=0`
   ou supprimer l'entrée `janvier2027_relance` de `CAMPAIGNS`.
 - **Vérifier :** `curl -H "Authorization: Bearer $NEWSLETTER_REMIND_KEY" "https://cedricv.com/api/newsletter-remind?dry=1"`
   renvoie `audienceSize` (abonnés actifs de la liste Mailjet du site, à comparer aux ~275 attendus) et, les jours de campagne, le nombre de destinataires, sans rien envoyer. Utilisable dès le déploiement.
-- **Après :** chaque jour d'envoi, un compte rendu part par e-mail à `CONTACT_TO_EMAIL` (✅ envoyés / 🚨 échecs ou erreur de configuration). Rien les autres jours. Les logs du Worker sont désactivés (observabilité coupée) : ne pas compter dessus.
+- **Après :** chaque jour d'envoi, un compte rendu part par e-mail à `CONTACT_TO_EMAIL` (✅ envoyés / 🚨 audience vide, échecs ou erreur de configuration). Rien les autres jours. Les logs du Worker sont désactivés (observabilité coupée) : ne pas compter dessus.

@@ -9,7 +9,7 @@ jobs:
         env:
           REMIND_KEY: ${{ secrets.NEWSLETTER_REMIND_KEY }}
         run: |
-          curl -fsS --max-time 60 -H "Authorization: Bearer $REMIND_KEY" 'https://cedricv.com/api/newsletter-remind?dry=1' |
-            jq -e 'select(.dry == true) | .campaigns |
+          curl -sS --max-time 60 -H "Authorization: Bearer $REMIND_KEY" 'https://cedricv.com/api/newsletter-remind?dry=1' |
+            jq -e 'if .error == "unauthorized" then error("Clé refusée par Pages") else select(.dry == true) end | .campaigns |
               {today, audienceSize, campaigns: [.campaigns[]? | {id, audience, alreadySent, pending}]} |
               if .audienceSize == null then error("Audience indisponible") else . end'
