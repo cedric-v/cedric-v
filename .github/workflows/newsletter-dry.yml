@@ -1,0 +1,15 @@
+name: Diagnostic newsletter
+on: workflow_dispatch
+permissions: {}
+jobs:
+  audience:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Compter les destinataires sans envoi
+        env:
+          REMIND_KEY: ${{ secrets.NEWSLETTER_REMIND_KEY }}
+        run: |
+          curl -fsS --max-time 60 -H "Authorization: Bearer $REMIND_KEY" 'https://cedricv.com/api/newsletter-remind?dry=1' |
+            jq -e 'select(.dry == true) | .campaigns |
+              {today, audienceSize, campaigns: [.campaigns[]? | {id, audience, alreadySent, pending}]} |
+              if .audienceSize == null then error("Audience indisponible") else . end'
