@@ -251,6 +251,7 @@
 
     <!-- Cloudflare Zaraz (loader manuel : l'auto-injection edge n'est pas garantie sur Pages) -->
     <script src="/cdn-cgi/zaraz/i.js" referrerpolicy="origin"></script>
+  {% if cedricOrder %}<link rel="stylesheet" href="{{ '/assets/css/cedric-order.css' | relativeUrl }}">{% endif %}
 </head>
 <body class="page-body">
 
@@ -473,6 +474,8 @@
 
 <!-- Script de paiement Stripe -->
 <script src="{{ '/assets/js/payment.js' | relativeUrl }}"></script>
+
+{% if cedricOrder %}<script src="{{ '/assets/js/cedric-order.js' | relativeUrl }}"></script>{% endif %}
 
 <!-- Configuration WebMCP -->
 {% if title %}
