@@ -38,6 +38,7 @@ window.openCedricOrder = function(product, locale, initial = 'unique') {
           ${field('company', t('Raison sociale ou nom de l’indépendant','Company or freelancer name'), 'organization')}
           ${field('vat', t('N° TVA (facultatif)','VAT ID (optional)'), 'off', 40, true)}
         </fieldset>
+        <small id="cv-tax-note" hidden></small>
         <div class="cv-grid">
           ${field('firstName', t('Prénom','First name'), 'given-name')}
           ${field('lastName', t('Nom','Last name'), 'family-name')}
@@ -88,11 +89,15 @@ window.openCedricOrder = function(product, locale, initial = 'unique') {
     business.hidden = business.disabled = f.kind.value !== 'business';
     f.postal.required = swiss;
     f.vat.placeholder = f.country.value === 'CH' ? 'CHE-123.456.789 TVA' : t('Avec préfixe si applicable', 'Include prefix if applicable');
+    const note = $('#cv-tax-note');
+    note.hidden = business.hidden || !card;
+    note.textContent = t(
+      'La raison sociale et le numéro de TVA, si disponible, sont transmis à Stripe. Certains formats locaux peuvent nécessiter une confirmation.',
+      'Your business name and any VAT ID are sent to Stripe. Some local formats may need confirmation.'
+    );
     $('#cv-hint').textContent = card ?
-      (business.hidden ?
-        t('Adresse et montant final à confirmer sur Stripe.', 'Confirm your address and total on Stripe.') :
-        t('Les numéros de TVA compatibles sont transmis à Stripe. Vérifiez l’adresse et le total avant paiement.',
-          'Supported VAT IDs are sent to Stripe. Check your address and total before paying.')) :
+      t('Paiement sécurisé par Stripe. ' + (diagnostic ? 'Vérifiez votre adresse et le total avant de payer.' :
+        'Vérifie ton adresse et le total avant de payer.'), 'Secure payment via Stripe. Check your address and total before paying.') :
       t('Facture sous un jour ouvré. Réservation confirmée après paiement.',
         'Invoice within one business day. Booking confirmed after payment.');
     const net = (split ? monthly : single) * 100;
@@ -111,7 +116,7 @@ window.openCedricOrder = function(product, locale, initial = 'unique') {
       t(diagnostic ? 'Demander ma facture →' : 'Recevoir ma facture →','Request invoice →');
   }
   form.onchange = render;
-  f.vat.setAttribute('aria-describedby', 'cv-error');
+  f.vat.setAttribute('aria-describedby', 'cv-tax-note cv-error');
   $('[role=alert]').id = 'cv-error';
   form.oninput = () => {
     f.vat.removeAttribute('aria-invalid');
