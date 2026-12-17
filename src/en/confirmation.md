@@ -117,12 +117,19 @@ hasTranslation: false
     }
   })();
 
-  // Affichage spécifique après achat d'un diagnostic digital
+  // Confirmation des prestations de conseil
   (function() {
     const params = new URLSearchParams(window.location.search);
-    if (params.get('produit') === 'diagnostic-digital') {
+    const offers = {'diagnostic-digital':'Diagnostic Clarté', 'focus-sos':'Focus SOS', croissance:'Growth', immersion:'Immersion'};
+    const product = params.get('produit');
+    if (Object.hasOwn(offers, product)) {
       const diag = document.getElementById('diagnostic-confirmation');
-      if (diag) diag.style.display = 'block';
+      diag.style.display = 'block';
+      if (product !== 'diagnostic-digital') {
+        diag.querySelector('h2').textContent = offers[product];
+        diag.querySelector('p').textContent = 'Thank you. I will contact you to schedule our first session.';
+        diag.querySelectorAll('p:not(:first-of-type)').forEach(p => p.remove());
+      }
       const login = document.getElementById('confirmation-login-info');
       if (login) login.style.display = 'none';
     }

@@ -1,4 +1,5 @@
 ---
+cedricOrder: true
 layout: base.njk
 title: Formules d'Accompagnement - Fluance Pro
 description: "Choisis l'accompagnement individuel adapté à tes besoins : Focus SOS, Croissance ou Immersion."
@@ -25,8 +26,8 @@ permalink: /accompagnement/formules/
         <h2 class="text-2xl font-semibold text-[#0A6BCE] mb-2">Focus SOS</h2>
         <p class="text-lg text-[#0f172a]/80 mb-4">Pour un besoin urgent et précis</p>
         <div class="text-center py-4 border-t border-b border-[#0A6BCE]/20">
-          <div class="text-3xl md:text-4xl font-bold text-[#0A6BCE] mb-1">300 CHF</div>
-          <p class="text-sm text-[#0f172a]/60">ou équivalent €</p>
+          <div class="text-3xl md:text-4xl font-bold text-[#0A6BCE] mb-1">300 CHF HT</div>
+          <p class="text-sm text-[#0f172a]/60">324.30 CHF TTC en Suisse</p>
         </div>
       </div>
       
@@ -50,14 +51,10 @@ permalink: /accompagnement/formules/
       </div>
 
       <div class="pt-6 mt-auto space-y-3">
-        <p class="text-center text-sm font-semibold text-[#0f172a]/70">Régler en ligne par carte bancaire (via Stripe)</p>
-        <button onclick="window.CedricVPayment && window.CedricVPayment.redirectToStripe('focus-sos', 'fr', event, 'unique')" class="btn-primary inline-flex items-center gap-2 w-full justify-center">
-          Payer 300 CHF
+        <button type="button" onclick="window.openCedricOrder('focus-sos', 'fr')" class="btn-primary inline-flex items-center gap-2 w-full justify-center">
+          Choisir Focus SOS →
         </button>
-        <button onclick="window.CedricVPayment && window.CedricVPayment.redirectToStripe('focus-sos', 'fr', event, '3x')" class="inline-flex items-center gap-2 w-full justify-center border-2 border-[#0A6BCE] text-[#0A6BCE] rounded-full px-5 py-3 font-semibold hover:bg-[#0A6BCE]/5">
-          Payer en 3 × 100 CHF
-        </button>
-        <a href="{{ '/contact/?facture=focus-sos' | relativeUrl }}" class="block text-center text-sm text-[#0A6BCE] underline">Je préfère recevoir une facture</a>
+        <p class="text-center text-sm text-[#0f172a]/70">Carte en 1 ou 3 fois · Virement en CHF ou EUR</p>
         <a href="https://cal.com/cedricv/session" target="_blank" rel="noopener noreferrer" class="block text-center text-sm text-[#0A6BCE] underline">Ou m'appeler pour clarifier mon besoin (gratuit)</a>
       </div>
     </div>
@@ -72,14 +69,14 @@ permalink: /accompagnement/formules/
         <p class="text-lg text-[#0f172a]/80 mb-4">Pour développer ton activité sereinement</p>
         <div class="text-center py-4 border-t border-b border-[#0A6BCE]/20">
           <div class="text-2xl md:text-3xl font-bold text-[#0A6BCE] mb-2">
-            <div>875 CHF</div>
-            <div class="text-lg font-normal text-gray-600 mt-1">ou équivalent € HT</div>
+            <div>875 CHF HT</div>
+            <div class="text-lg font-normal text-gray-600 mt-1">945.88 CHF TTC en Suisse</div>
             <div class="text-sm font-normal text-gray-600 mt-2">en 1 fois</div>
           </div>
           <div class="text-lg font-semibold text-[#0A6BCE] mt-3 pt-3 border-t border-[#0A6BCE]/20">
-            <div>299 CHF</div>
-            <div class="text-sm font-normal text-gray-600 mt-1">ou équivalent € HT</div>
-            <div class="text-sm font-normal text-gray-600 mt-1">en 3 fois</div>
+            <div>299 CHF HT</div>
+            <div class="text-sm font-normal text-gray-600 mt-1">323.22 CHF TTC en Suisse</div>
+            <div class="text-sm font-normal text-gray-600 mt-1">en 3 fois · 897 CHF HT</div>
           </div>
         </div>
       </div>
@@ -108,14 +105,10 @@ permalink: /accompagnement/formules/
       </div>
 
       <div class="pt-6 mt-auto space-y-3">
-        <p class="text-center text-sm font-semibold text-[#0f172a]/70">Régler en ligne par carte bancaire (via Stripe)</p>
-        <button onclick="window.CedricVPayment && window.CedricVPayment.redirectToStripe('croissance', 'fr', event, 'unique')" class="btn-primary inline-flex items-center gap-2 w-full justify-center">
-          Payer 875 CHF
+        <button type="button" onclick="window.openCedricOrder('croissance', 'fr')" class="btn-primary inline-flex items-center gap-2 w-full justify-center">
+          Choisir Croissance →
         </button>
-        <button onclick="window.CedricVPayment && window.CedricVPayment.redirectToStripe('croissance', 'fr', event, '3x')" class="inline-flex items-center gap-2 w-full justify-center border-2 border-[#0A6BCE] text-[#0A6BCE] rounded-full px-5 py-3 font-semibold hover:bg-[#0A6BCE]/5">
-          Payer en 3 × 299 CHF
-        </button>
-        <a href="{{ '/contact/?facture=croissance' | relativeUrl }}" class="block text-center text-sm text-[#0A6BCE] underline">Je préfère recevoir une facture</a>
+        <p class="text-center text-sm text-[#0f172a]/70">Carte en 1 ou 3 fois · Virement en CHF ou EUR</p>
         <a href="https://cal.com/cedricv/session" target="_blank" rel="noopener noreferrer" class="block text-center text-sm text-[#0A6BCE] underline">Ou m'appeler pour clarifier mon besoin (gratuit)</a>
       </div>
     </div>
@@ -127,14 +120,14 @@ permalink: /accompagnement/formules/
         <p class="text-lg text-[#0f172a]/80 mb-4">Accompagnement intensif et complet</p>
         <div class="text-center py-4 border-t border-b border-[#0A6BCE]/20">
           <div class="text-2xl md:text-3xl font-bold text-[#0A6BCE] mb-2">
-            <div>2500 CHF</div>
-            <div class="text-lg font-normal text-gray-600 mt-1">ou équivalent € HT</div>
+            <div>2500 CHF HT</div>
+            <div class="text-lg font-normal text-gray-600 mt-1">2 702.50 CHF TTC en Suisse</div>
             <div class="text-sm font-normal text-gray-600 mt-2">en 1 fois</div>
           </div>
           <div class="text-lg font-semibold text-[#0A6BCE] mt-3 pt-3 border-t border-[#0A6BCE]/20">
-            <div>850 CHF</div>
-            <div class="text-sm font-normal text-gray-600 mt-1">ou équivalent € HT</div>
-            <div class="text-sm font-normal text-gray-600 mt-1">en 3 fois</div>
+            <div>850 CHF HT</div>
+            <div class="text-sm font-normal text-gray-600 mt-1">918.85 CHF TTC en Suisse</div>
+            <div class="text-sm font-normal text-gray-600 mt-1">en 3 fois · 2550 CHF HT</div>
           </div>
         </div>
       </div>
@@ -166,14 +159,10 @@ permalink: /accompagnement/formules/
 
       <div class="pt-6 mt-auto space-y-3">
         <p class="text-sm text-[#0A6BCE] font-semibold text-center mb-0">🛡️ Après la première session (l'audit), si elle ne t'a rien apporté, tu arrêtes là et je te rembourse les sessions restantes.</p>
-        <p class="text-center text-sm font-semibold text-[#0f172a]/70">Régler en ligne par carte bancaire (via Stripe)</p>
-        <button onclick="window.CedricVPayment && window.CedricVPayment.redirectToStripe('immersion', 'fr', event, 'unique')" class="btn-primary inline-flex items-center gap-2 w-full justify-center">
-          Payer 2500 CHF
+        <button type="button" onclick="window.openCedricOrder('immersion', 'fr')" class="btn-primary inline-flex items-center gap-2 w-full justify-center">
+          Choisir Immersion →
         </button>
-        <button onclick="window.CedricVPayment && window.CedricVPayment.redirectToStripe('immersion', 'fr', event, '3x')" class="inline-flex items-center gap-2 w-full justify-center border-2 border-[#0A6BCE] text-[#0A6BCE] rounded-full px-5 py-3 font-semibold hover:bg-[#0A6BCE]/5">
-          Payer en 3 × 850 CHF
-        </button>
-        <a href="{{ '/contact/?facture=immersion' | relativeUrl }}" class="block text-center text-sm text-[#0A6BCE] underline">Je préfère recevoir une facture</a>
+        <p class="text-center text-sm text-[#0f172a]/70">Carte en 1 ou 3 fois · Virement en CHF ou EUR</p>
         <a href="https://cal.com/cedricv/session" target="_blank" rel="noopener noreferrer" class="block text-center text-sm text-[#0A6BCE] underline">Ou m'appeler pour clarifier mon besoin (gratuit)</a>
       </div>
     </div>

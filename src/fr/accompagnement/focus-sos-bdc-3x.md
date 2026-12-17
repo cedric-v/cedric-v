@@ -1,4 +1,5 @@
 ---
+cedricOrder: true
 layout: base.njk
 title: "Validation de votre inscription - Focus SOS"
 description: "Paiement en ligne sécurisé pour le programme d'accompagnement Focus SOS par Cédric Vonlanthen."
@@ -47,12 +48,12 @@ eleventyExcludeFromCollections: true
         <div class="section-card p-6 bg-white border border-gray-200 flex flex-col rounded-xl hover:border-[#0A6BCE] transition-colors">
           <div class="text-center mb-6">
             <h3 class="text-xl font-semibold text-[#0f172a] mb-2">Paiement unique</h3>
-            <div class="text-3xl font-bold text-[#0A6BCE] my-4">300 CHF</div>
+            <div class="text-3xl font-bold text-[#0A6BCE] my-4">300 CHF HT</div>
             <p class="text-sm text-[#0f172a]/60">Paiement sécurisé via Stripe</p>
           </div>
           <div class="mt-auto">
-            <button onclick="window.CedricVPayment && window.CedricVPayment.redirectToStripe('focus-sos', 'fr', event, 'unique')" class="btn-primary inline-flex items-center gap-2 w-full justify-center">
-              Payer 300 CHF
+            <button onclick="window.openCedricOrder('focus-sos', 'fr', 'unique')" class="btn-primary inline-flex items-center gap-2 w-full justify-center">
+              Payer 300 CHF HT
             </button>
           </div>
         </div>
@@ -64,12 +65,12 @@ eleventyExcludeFromCollections: true
           </div>
           <div class="text-center mb-6">
             <h3 class="text-xl font-semibold text-[#0f172a] mb-2">Paiement en 3 fois</h3>
-            <div class="text-3xl font-bold text-[#0A6BCE] my-4">3 x 100 CHF</div>
+            <div class="text-3xl font-bold text-[#0A6BCE] my-4">3 x 100 CHF HT</div>
             <p class="text-sm text-[#0f172a]/60">Paiement sécurisé via Stripe</p>
           </div>
           <div class="mt-auto">
-            <button onclick="window.CedricVPayment && window.CedricVPayment.redirectToStripe('focus-sos', 'fr', event, '3x')" class="btn-primary flex-col items-center gap-1 w-full justify-center text-center">
-              <span>S'abonner (3x 100 CHF)</span>
+            <button onclick="window.openCedricOrder('focus-sos', 'fr', '3x')" class="btn-primary flex-col items-center gap-1 w-full justify-center text-center">
+              <span>S'abonner (3x 100 CHF HT)</span>
             </button>
           </div>
         </div>

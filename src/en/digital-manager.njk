@@ -1,4 +1,5 @@
 ---
+cedricOrder: true
 layout: base.njk
 title: "Fractional Digital Manager for SMEs"
 description: "A strategic diagnostic of your digital ecosystem: website, tools, acquisition, data, automations. a half-day together, then a prioritised roadmap, credited against your first mission."
@@ -260,9 +261,10 @@ translation: /digital-manager/
           <li class="flex items-start gap-3"><span class="text-[#0A6BCE] font-bold shrink-0">✓</span> a concrete roadmap</li>
           <li class="flex items-start gap-3"><span class="text-[#0A6BCE] font-bold shrink-0">✓</span> what you can now do that you couldn't do before</li>
         </ul>
-        <button onclick="window.CedricVPayment.redirectToStripe('diagnostic-digital', 'en', event, 'unique')" class="btn-primary inline-flex items-center gap-2 justify-center">
+        <button onclick="window.openCedricOrder('diagnostic-digital', 'en', 'unique')" class="btn-primary inline-flex items-center gap-2 justify-center">
           Book a Diagnostic Clarté <span>→</span>
         </button>
+        <p class="text-sm mt-3">CHF 810.75 incl. Swiss VAT · Card or bank transfer in CHF or EUR (invoice)</p>
         <p class="text-sm text-[#0A6BCE] font-medium mt-4">
           The diagnostic fee can be deducted from an implementation project.
         </p>
@@ -543,9 +545,10 @@ translation: /digital-manager/
     <div class="space-y-2">
       <p class="text-2xl font-bold text-white">Diagnostic Clarté : CHF 750 excl. VAT</p>
       <p class="text-lg text-white/90 max-w-2xl mx-auto">A concrete first step to understand where your best opportunities lie, and what they could let you do next.</p>
+      <p class="text-sm text-white">CHF 810.75 incl. Swiss VAT · Card or bank transfer in CHF or EUR (invoice)</p>
     </div>
     <div class="flex flex-col md:flex-row items-center justify-center gap-4 pt-2">
-      <button onclick="window.CedricVPayment.redirectToStripe('diagnostic-digital', 'en', event, 'unique')" class="btn-primary inline-flex items-center gap-2">
+      <button onclick="window.openCedricOrder('diagnostic-digital', 'en', 'unique')" class="btn-primary inline-flex items-center gap-2">
         Book a Diagnostic Clarté <span>→</span>
       </button>
       <a href="https://cal.com/cedricv/session" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 border-2 border-white text-white rounded-full px-7 py-3 font-semibold hover:bg-white/10">

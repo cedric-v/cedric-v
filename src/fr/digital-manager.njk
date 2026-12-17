@@ -1,4 +1,5 @@
 ---
+cedricOrder: true
 layout: base.njk
 title: "Digital Manager à temps partagé · Diagnostic Clarté"
 description: "Un diagnostic stratégique de votre écosystème digital : site, outils, acquisition, données, automatisations. une demi-journée ensemble, puis une feuille de route priorisée, déduit de votre première mission."
@@ -266,9 +267,10 @@ translation: /en/digital-manager/
           <li class="flex items-start gap-3"><span class="text-[#0A6BCE] font-bold shrink-0">✓</span> une feuille de route concrète</li>
           <li class="flex items-start gap-3"><span class="text-[#0A6BCE] font-bold shrink-0">✓</span> ce que vous pouvez faire maintenant que vous ne pouviez pas faire avant</li>
         </ul>
-        <button onclick="window.CedricVPayment.redirectToStripe('diagnostic-digital', 'fr', event, 'unique')" class="btn-primary inline-flex items-center gap-2 justify-center">
+        <button onclick="window.openCedricOrder('diagnostic-digital', 'fr', 'unique')" class="btn-primary inline-flex items-center gap-2 justify-center">
           Réserver un Diagnostic Clarté <span>→</span>
         </button>
+        <p class="text-sm mt-3">810.75 CHF TTC en Suisse · Carte ou virement sur facture en CHF ou EUR</p>
         <p class="text-sm text-[#0A6BCE] font-medium mt-4">
           Le montant du diagnostic peut être déduit d'un projet de mise en œuvre.
         </p>
@@ -551,9 +553,10 @@ translation: /en/digital-manager/
     <div class="space-y-2">
       <p class="text-2xl font-bold text-white">Diagnostic Clarté : 750 CHF HT</p>
       <p class="text-lg text-white/90 max-w-2xl mx-auto">Une première étape concrète pour comprendre où se trouvent vos meilleures opportunités, et ce qu'elles pourraient vous permettre de faire demain.</p>
+      <p class="text-sm text-white">810.75 CHF TTC en Suisse · Carte ou virement sur facture en CHF ou EUR</p>
     </div>
     <div class="flex flex-col md:flex-row items-center justify-center gap-4 pt-2">
-      <button onclick="window.CedricVPayment.redirectToStripe('diagnostic-digital', 'fr', event, 'unique')" class="btn-primary inline-flex items-center gap-2">
+      <button onclick="window.openCedricOrder('diagnostic-digital', 'fr', 'unique')" class="btn-primary inline-flex items-center gap-2">
         Réserver un Diagnostic Clarté <span>→</span>
       </button>
       <a href="https://cal.com/cedricv/session" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 border-2 border-white text-white rounded-full px-7 py-3 font-semibold hover:bg-white/10">

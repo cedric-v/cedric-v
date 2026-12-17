@@ -1,4 +1,5 @@
 ---
+cedricOrder: true
 layout: base.njk
 title: Coaching Formulas - Fluance Pro
 description: "Choose the individual coaching adapted to your needs: Focus SOS, Growth or Immersion."
@@ -25,8 +26,8 @@ permalink: /en/accompagnement/formules/
         <h2 class="text-2xl font-semibold text-[#0A6BCE] mb-2">Focus SOS</h2>
         <p class="text-lg text-[#0f172a]/80 mb-4">For an urgent and specific need</p>
         <div class="text-center py-4 border-t border-b border-[#0A6BCE]/20">
-          <div class="text-3xl md:text-4xl font-bold text-[#0A6BCE] mb-1">300 CHF</div>
-          <p class="text-sm text-[#0f172a]/60">or equivalent €</p>
+          <div class="text-3xl md:text-4xl font-bold text-[#0A6BCE] mb-1">300 CHF excl. VAT</div>
+          <p class="text-sm text-[#0f172a]/60">324.30 CHF incl. Swiss VAT</p>
         </div>
       </div>
       
@@ -50,14 +51,10 @@ permalink: /en/accompagnement/formules/
       </div>
 
       <div class="pt-6 mt-auto space-y-3">
-        <p class="text-center text-sm font-semibold text-[#0f172a]/70">Pay online by credit card (via Stripe)</p>
-        <button onclick="window.CedricVPayment && window.CedricVPayment.redirectToStripe('focus-sos', 'en', event, 'unique')" class="btn-primary inline-flex items-center gap-2 w-full justify-center">
-          Pay 300 CHF
+        <button type="button" onclick="window.openCedricOrder('focus-sos', 'en')" class="btn-primary inline-flex items-center gap-2 w-full justify-center">
+          Choose Focus SOS →
         </button>
-        <button onclick="window.CedricVPayment && window.CedricVPayment.redirectToStripe('focus-sos', 'en', event, '3x')" class="inline-flex items-center gap-2 w-full justify-center border-2 border-[#0A6BCE] text-[#0A6BCE] rounded-full px-5 py-3 font-semibold hover:bg-[#0A6BCE]/5">
-          Pay in 3 × 100 CHF
-        </button>
-        <a href="{{ '/en/contact/?facture=focus-sos' | relativeUrl }}" class="block text-center text-sm text-[#0A6BCE] underline">I'd rather receive an invoice</a>
+        <p class="text-center text-sm text-[#0f172a]/70">Card in one or three payments · Bank transfer in CHF or EUR</p>
         <a href="https://cal.com/cedricv/session" target="_blank" rel="noopener noreferrer" class="block text-center text-sm text-[#0A6BCE] underline">Or call me to clarify my needs (free)</a>
       </div>
     </div>
@@ -72,14 +69,14 @@ permalink: /en/accompagnement/formules/
         <p class="text-lg text-[#0f172a]/80 mb-4">To develop your activity serenely</p>
         <div class="text-center py-4 border-t border-b border-[#0A6BCE]/20">
           <div class="text-2xl md:text-3xl font-bold text-[#0A6BCE] mb-2">
-            <div>875 CHF</div>
-            <div class="text-lg font-normal text-[#0f172a]/70 mt-1">or equivalent € excl. tax</div>
+            <div>875 CHF excl. VAT</div>
+            <div class="text-lg font-normal text-[#0f172a]/70 mt-1">945.88 CHF incl. Swiss VAT</div>
             <div class="text-sm font-normal text-[#0f172a]/60 mt-2">in 1 payment</div>
           </div>
           <div class="text-lg font-semibold text-[#0A6BCE] mt-3 pt-3 border-t border-[#0A6BCE]/20">
-            <div>299 CHF</div>
-            <div class="text-sm font-normal text-[#0f172a]/70 mt-1">or equivalent € excl. tax</div>
-            <div class="text-sm font-normal text-[#0f172a]/60 mt-1">in 3 payments</div>
+            <div>299 CHF excl. VAT</div>
+            <div class="text-sm font-normal text-[#0f172a]/70 mt-1">323.22 CHF incl. Swiss VAT</div>
+            <div class="text-sm font-normal text-[#0f172a]/60 mt-1">in 3 payments · 897 CHF excl. VAT</div>
           </div>
         </div>
       </div>
@@ -108,14 +105,10 @@ permalink: /en/accompagnement/formules/
       </div>
 
       <div class="pt-6 mt-auto space-y-3">
-        <p class="text-center text-sm font-semibold text-[#0f172a]/70">Pay online by credit card (via Stripe)</p>
-        <button onclick="window.CedricVPayment && window.CedricVPayment.redirectToStripe('croissance', 'en', event, 'unique')" class="btn-primary inline-flex items-center gap-2 w-full justify-center">
-          Pay 875 CHF
+        <button type="button" onclick="window.openCedricOrder('croissance', 'en')" class="btn-primary inline-flex items-center gap-2 w-full justify-center">
+          Choose Growth →
         </button>
-        <button onclick="window.CedricVPayment && window.CedricVPayment.redirectToStripe('croissance', 'en', event, '3x')" class="inline-flex items-center gap-2 w-full justify-center border-2 border-[#0A6BCE] text-[#0A6BCE] rounded-full px-5 py-3 font-semibold hover:bg-[#0A6BCE]/5">
-          Pay in 3 × 299 CHF
-        </button>
-        <a href="{{ '/en/contact/?facture=croissance' | relativeUrl }}" class="block text-center text-sm text-[#0A6BCE] underline">I'd rather receive an invoice</a>
+        <p class="text-center text-sm text-[#0f172a]/70">Card in one or three payments · Bank transfer in CHF or EUR</p>
         <a href="https://cal.com/cedricv/session" target="_blank" rel="noopener noreferrer" class="block text-center text-sm text-[#0A6BCE] underline">Or call me to clarify my needs (free)</a>
       </div>
     </div>
@@ -127,14 +120,14 @@ permalink: /en/accompagnement/formules/
         <p class="text-lg text-[#0f172a]/80 mb-4">Intensive and complete coaching</p>
         <div class="text-center py-4 border-t border-b border-[#0A6BCE]/20">
           <div class="text-2xl md:text-3xl font-bold text-[#0A6BCE] mb-2">
-            <div>2500 CHF</div>
-            <div class="text-lg font-normal text-[#0f172a]/70 mt-1">or equivalent € excl. tax</div>
+            <div>2500 CHF excl. VAT</div>
+            <div class="text-lg font-normal text-[#0f172a]/70 mt-1">2 702.50 CHF incl. Swiss VAT</div>
             <div class="text-sm font-normal text-[#0f172a]/60 mt-2">in 1 payment</div>
           </div>
           <div class="text-lg font-semibold text-[#0A6BCE] mt-3 pt-3 border-t border-[#0A6BCE]/20">
-            <div>850 CHF</div>
-            <div class="text-sm font-normal text-[#0f172a]/70 mt-1">or equivalent € excl. tax</div>
-            <div class="text-sm font-normal text-[#0f172a]/60 mt-1">in 3 payments</div>
+            <div>850 CHF excl. VAT</div>
+            <div class="text-sm font-normal text-[#0f172a]/70 mt-1">918.85 CHF incl. Swiss VAT</div>
+            <div class="text-sm font-normal text-[#0f172a]/60 mt-1">in 3 payments · 2550 CHF excl. VAT</div>
           </div>
         </div>
       </div>
@@ -166,14 +159,10 @@ permalink: /en/accompagnement/formules/
 
       <div class="pt-6 mt-auto space-y-3">
         <p class="text-sm text-[#0A6BCE] font-semibold text-center mb-0">🛡️ After the first session (the audit), if it brought you nothing, you stop there and I refund the remaining sessions.</p>
-        <p class="text-center text-sm font-semibold text-[#0f172a]/70">Pay online by credit card (via Stripe)</p>
-        <button onclick="window.CedricVPayment && window.CedricVPayment.redirectToStripe('immersion', 'en', event, 'unique')" class="btn-primary inline-flex items-center gap-2 w-full justify-center">
-          Pay 2500 CHF
+        <button type="button" onclick="window.openCedricOrder('immersion', 'en')" class="btn-primary inline-flex items-center gap-2 w-full justify-center">
+          Choose Immersion →
         </button>
-        <button onclick="window.CedricVPayment && window.CedricVPayment.redirectToStripe('immersion', 'en', event, '3x')" class="inline-flex items-center gap-2 w-full justify-center border-2 border-[#0A6BCE] text-[#0A6BCE] rounded-full px-5 py-3 font-semibold hover:bg-[#0A6BCE]/5">
-          Pay in 3 × 850 CHF
-        </button>
-        <a href="{{ '/en/contact/?facture=immersion' | relativeUrl }}" class="block text-center text-sm text-[#0A6BCE] underline">I'd rather receive an invoice</a>
+        <p class="text-center text-sm text-[#0f172a]/70">Card in one or three payments · Bank transfer in CHF or EUR</p>
         <a href="https://cal.com/cedricv/session" target="_blank" rel="noopener noreferrer" class="block text-center text-sm text-[#0A6BCE] underline">Or call me to clarify my needs (free)</a>
       </div>
     </div>
