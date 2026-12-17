@@ -1,11 +1,12 @@
 ---
 layout: base.njk
 title: "Digital Manager et IA à temps partagé pour PME, Suisse romande"
-description: "Votre responsable digital et IA à temps partagé : je conçois, construis et mets en production ce qui fait gagner du temps aux PME romandes. Et Fluance Pro pour les indépendants."
+description: "J’aide les PME à simplifier leurs outils et à automatiser leurs tâches. Avec Fluance Pro, les indépendants clarifient leur offre et leurs priorités."
 locale: fr
 newsletterPopup: false
 permalink: /fr/
-ogImage: assets/img/miniature-cedricv-accueil.jpg
+socialTitle: "Cédric Vonlanthen | Digital Manager pour PME et accompagnement d’entrepreneurs"
+ogImage: assets/img/cedricv-digital-fluance.jpg
 ---
 
 <section id="fond-cedric" class="relative min-h-screen flex items-center justify-end px-6 md:px-12 pt-32 pb-20 overflow-hidden -mt-28" style="min-height: 100vh; background-color: #356DAE;">

@@ -1,11 +1,12 @@
 ---
 layout: "base.njk"
 title: "Fractional digital & AI manager for SMEs, French-speaking Switzerland"
-description: "Your fractional digital and AI manager: I design, build and put into production what saves SMEs in French-speaking Switzerland time. Plus Fluance Pro for independents."
+description: "I help SMEs simplify their digital tools and automate routine tasks. With Fluance Pro, I help entrepreneurs clarify their offer and priorities."
 locale: "en"
 newsletterPopup: false
 permalink: "/en/"
-ogImage: "assets/img/miniature-cedricv-accueil-en.jpg"
+socialTitle: "Cédric Vonlanthen | Fractional Digital Manager for SMEs & Business Coach"
+ogImage: assets/img/cedricv-digital-fluance-en.jpg
 ---
 
 

@@ -141,7 +141,9 @@
     
     {# Construire le titre OG : éviter la duplication de "Fluance Pro" #}
     {% set testTitle = pageTitle | replace("Fluance Pro", "") %}
-    {% if testTitle != pageTitle %}
+    {% if socialTitle %}
+      {% set ogTitle = socialTitle %}
+    {% elif testTitle != pageTitle %}
       {% set ogTitle = pageTitle %}
     {% else %}
       {% set ogTitle = pageTitle + " | Fluance Pro" %}
