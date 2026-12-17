@@ -177,3 +177,31 @@ test('la clé de diagnostic ne peut déclencher ni campagne ni relance', async (
   assert.equal(sends.length, 0);
   assert.equal(e.NEWSLETTER_KV.m.size, 0);
 });
+
+test('configuration incomplète : arrêt avant de contacter Mailjet', async (t) => {
+  const fetch = t.mock.method(globalThis, 'fetch', async () => assert.fail('requête inattendue'));
+  const options = { now: at('2026-12-15') };
+  assert.equal((await runCampaigns({}, options)).error, 'kv_missing');
+  assert.equal((await runCampaigns({ NEWSLETTER_KV: kv() }, options)).error, 'configuration_missing');
+  assert.equal(fetch.mock.callCount(), 0);
+});
+
+test('lot refusé par Mailjet : les destinataires restent à traiter et le quota est préservé', async (t) => {
+  const e = env({ CAMPAIGN_DAILY_CAP: '2' });
+  const options = { now: at('2026-12-15') };
+  const sends = mockMailjet(2);
+  const mailjet = globalThis.fetch;
+  const log = t.mock.method(console, 'error', () => {});
+  const request = t.mock.method(globalThis, 'fetch', async (url, init) => {
+    if (String(url).includes('/v3.1/send')) throw new Error('lot refusé');
+    return mailjet(url, init);
+  });
+  const [batch] = (await runCampaigns(e, options)).campaigns;
+  assert.equal(batch.failed, 2);
+  assert.equal(batch.sentNow, 0);
+  assert.equal(log.mock.callCount(), 1);
+  request.mock.restore();
+  const [retry] = (await runCampaigns(e, options)).campaigns;
+  assert.equal(retry.sentNow, 2);
+  assert.equal(sends.length, 2);
+});
