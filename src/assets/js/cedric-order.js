@@ -33,6 +33,12 @@ window.openCedricOrder = function(product, locale, initial = 'unique') {
             <option value="private">${t('Particulier','Individual')}</option>
           </select></label>
           <label>${t('Pays de facturation','Billing country')}<select name="country" autocomplete="country"></select></label>
+        </div>
+        <fieldset id="cv-business" class="cv-grid">
+          ${field('company', t('Raison sociale ou nom de l’indépendant','Company or freelancer name'), 'organization')}
+          ${field('vat', t('N° TVA (facultatif)','VAT ID (optional)'), 'off', 40, true)}
+        </fieldset>
+        <div class="cv-grid">
           ${field('firstName', t('Prénom','First name'), 'given-name')}
           ${field('lastName', t('Nom','Last name'), 'family-name')}
         </div>
@@ -48,10 +54,6 @@ window.openCedricOrder = function(product, locale, initial = 'unique') {
         <small id="cv-hint"></small>
       </fieldset>
       <fieldset id="cv-address" hidden><legend>${t('Adresse de facturation','Billing address')}</legend>
-        <fieldset id="cv-business" class="cv-grid">
-          ${field('company', t('Raison sociale','Company name'), 'organization')}
-          ${field('vat', t('N° TVA (facultatif)','VAT ID (optional)'), 'off', 40, true)}
-        </fieldset>
         ${field('street', t('Rue et numéro','Street address'), 'street-address')}
         <div class="cv-grid">
           ${field('postal', t('Code postal','Postal code'), 'postal-code', 20)}
@@ -86,8 +88,10 @@ window.openCedricOrder = function(product, locale, initial = 'unique') {
     business.hidden = business.disabled = f.kind.value !== 'business';
     f.postal.required = swiss;
     $('#cv-hint').textContent = card ?
-      t('Adresse et n° de TVA à saisir sur Stripe. Le montant final est affiché avant paiement.',
-        'Enter your address and any VAT ID on Stripe. Review the final amount before paying.') :
+      (business.hidden ?
+        t('Adresse et montant final à confirmer sur Stripe.', 'Confirm your address and total on Stripe.') :
+        t('Pour le calcul de la TVA, renseignez aussi votre numéro sur Stripe si vous en avez un.',
+          'For tax calculation, also enter your VAT ID on Stripe if you have one.')) :
       t('Facture sous un jour ouvré. Réservation confirmée après paiement.',
         'Invoice within one business day. Booking confirmed after payment.');
     const net = (split ? monthly : single) * 100;
@@ -114,6 +118,7 @@ window.openCedricOrder = function(product, locale, initial = 'unique') {
     event.preventDefault();
     if (submit.disabled) return;
     const data = {product, locale, attemptId, ...Object.fromEntries(new FormData(form))};
+    data.billingVersion = 2;
     const card = data.method === 'card';
     const error = $('[role=alert]');
     error.textContent = '';
