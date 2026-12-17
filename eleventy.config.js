@@ -687,9 +687,8 @@ module.exports = async function (eleventyConfig) {
         "description": locale === 'fr'
           ? "Nathalie Varlet, kinésithérapeute, thérapeute et artiste, raconte sa situation avant la refonte de son site, le déroulé de la collaboration et ce que son nouveau site lui apporte concrètement."
           : "Nathalie Varlet, physiotherapist, therapist and artist, explains her situation before the redesign, how the collaboration went and what her new website brings her in practice.",
-        "thumbnailUrl": `${baseUrl}/assets/img/portfolio-nathalie-varlet.png`,
-        "uploadDate": "2026-11-20T00:00:00+01:00",
-        "contentUrl": "https://player.mediadelivery.net/embed/479894/cf54fac5-c9d8-48dd-9397-d84bc0da4ab5",
+        "thumbnailUrl": `${baseUrl}/assets/img/temoignage-site-nathalie.jpg`,
+        "uploadDate": "2026-11-20T14:33:10.707Z",
         "embedUrl": "https://player.mediadelivery.net/embed/479894/cf54fac5-c9d8-48dd-9397-d84bc0da4ab5",
         "publisher": {
           "@type": "Organization",

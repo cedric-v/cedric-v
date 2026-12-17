@@ -578,7 +578,20 @@ translation: /en/site-web-rapide/
     </div>
 
     <div class="rounded-xl overflow-hidden border border-[#0A6BCE]/10 shadow-lg">
-      <div style="position:relative;padding-top:56.25%;"><iframe src="https://player.mediadelivery.net/embed/479894/cf54fac5-c9d8-48dd-9397-d84bc0da4ab5?autoplay=false&loop=false&muted=false&preload=true&responsive=true" loading="lazy" title="Étude de cas : Nathalie Varlet raconte la refonte de son site web" style="border:0;position:absolute;top:0;height:100%;width:100%;" allow="accelerometer;gyroscope;autoplay;encrypted-media;picture-in-picture;fullscreen;" allowfullscreen="true"></iframe></div>
+      {# Bunny injecte un second VideoObject sans description. Charger le lecteur à la demande. #}
+      {% set playerUrl = "https://player.mediadelivery.net/embed/479894/cf54fac5-c9d8-48dd-9397-d84bc0da4ab5" %}
+      <iframe style="display:block;width:100%;aspect-ratio:16/9;border:0" loading="lazy"
+        title="Étude de cas : Nathalie Varlet raconte la refonte de son site web"
+        allow="accelerometer;gyroscope;autoplay;encrypted-media;picture-in-picture;fullscreen" allowfullscreen
+        srcdoc='
+          <html lang="fr"><body style="margin:0;background:black">
+            <a href="{{ playerUrl }}?autoplay=true&amp;muted=false" target="_self"
+               aria-label="Lire le témoignage de Nathalie Varlet"
+               style="display:grid;place-items:center;height:100%;text-decoration:none">
+              <img src="/assets/img/temoignage-site-nathalie.jpg" alt="" style="width:100%;height:100%;object-fit:cover">
+              <span style="position:absolute;background:#000b;color:white;border-radius:50%;font:32px/72px sans-serif;width:72px;text-align:center">▶</span>
+            </a>
+          </body></html>'></iframe>
     </div>
 
     <div class="space-y-6">
