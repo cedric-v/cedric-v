@@ -1,0 +1,55 @@
+.potential { color: #0f172a; line-height: 1.55; --blue: #0a6bce; }
+.potential h2 { font-size: 1.5rem; color: var(--blue); font-weight: 600; line-height: 1.25; }
+.potential h3 { font-size: 1.15rem; font-weight: 600; margin-top: 1.3rem; }
+#simulation:not([hidden]) { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.5rem; }
+.potential .section-card { padding: clamp(1rem, 3vw, 2rem); min-width: 0; }
+.potential .pair, .potential .actions { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1rem; }
+.potential .pair { justify-content: space-between; margin-top: .9rem; }
+.potential .pair > :first-child { flex: 1 1 10rem; }
+.potential .pair > :last-child { text-align: right; font-variant-numeric: tabular-nums; }
+.potential label, .potential summary { font-weight: 600; }
+.potential input { font: inherit; accent-color: var(--blue); }
+.potential input[type=number] { width: 6rem; border: 1px solid #64748b; border-radius: .5rem; padding: .5rem; background: white; color: inherit; }
+.potential input[type=range] { width: 100%; height: 2rem; cursor: pointer; margin: 0; }
+#simulation p, #notice { font-size: .95rem; color: #475569; }
+.potential aside, #notice { border-left: 4px solid #ffd700; padding-left: 1rem; }
+.potential .actions, .potential details { margin-top: 1rem; }
+.potential button, .potential summary, .potential a:not(.btn-primary) { cursor: pointer; color: #0759ac; text-decoration: underline; padding-block: .65rem; }
+.potential button { background: none; border: none; font: inherit; }
+.potential .btn-primary { white-space: normal; text-align: center; }
+.potential :focus-visible { outline: 3px solid #0f172a; outline-offset: 3px; }
+.potential :is(input, button, a, summary, section) { scroll-margin-block: 8rem; }
+.potential textarea { width: 100%; }
+[data-result=net] { display: block; font-size: clamp(1.6rem, 3.5vw, 2.65rem); color: var(--blue); }
+.potential .track { background: #e2e8f0; margin: .35rem 0 .75rem; border-radius: 1rem; overflow: hidden; }
+.potential .track div { height: .6rem; background: var(--blue); }
+#bar-savings { background: #047857; }
+#bar-costs { background: #a33b16; }
+.potential .jump, .print-value { display: none; }
+@media screen and (max-width: 850px) {
+  #simulation:not([hidden]) { grid-template-columns: minmax(0,1fr); }
+  .potential .jump { display: inline-block; }
+  .potential h1 { font-size: 2rem; }
+  .potential .pair > :first-child { flex-basis: 7rem; }
+}
+@media print {
+  @page { margin: 12mm; }
+  body :is(#main-header,.site-header,footer,#cookie-banner), .potential > :is(header,section),
+  #simulation :is(button,input,summary,textarea,[role=status],[data-key] p,.track) { display:none !important; }
+  .potential, .potential .section-card, body, main { padding: 0 !important; margin: 0 !important; box-shadow: none !important; }
+  .potential, #simulation p, #notice { font-size: 10pt; }
+  .print-value { display: block; font-weight: bold; }
+  #simulation:not([hidden]) { display: block; }
+  #simulation [data-key] { display:flex; justify-content:space-between; }
+  #simulation .pair, #simulation h3 { margin-top: .25rem; }
+  #resultats { break-inside: avoid; }
+}
+@media print {
+  html, body, main { min-height: 0 !important; height: auto !important; display: block !important; }
+  .potential { font-family: Arial, sans-serif; line-height: 1.3; }
+  #simulation h2, #simulation h3 { font-size: 13pt; margin: 6pt 0; }
+  #simulation, #notice { margin-top: 8pt !important; }
+  #simulation .pair { margin-top: 2pt; }
+  #simulation [data-key] { align-items: baseline; }
+  [data-result=net] { font-size: 20pt; }
+}

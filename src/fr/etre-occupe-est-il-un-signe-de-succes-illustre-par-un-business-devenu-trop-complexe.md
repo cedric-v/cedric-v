@@ -32,6 +32,7 @@ translation: "/en/etre-occupe-est-il-un-signe-de-succes-illustre-par-un-business
 <p class="text-lg leading-relaxed">Quand est-ce la dernière fois que vous vous êtes dit "ah ce truc, c'est trop compliqué" ?</p>
 <p class="text-lg leading-relaxed">Le moment est peut-être venu de réaliser un ajustement. 😉</p>
 <p class="text-lg leading-relaxed">Qu'est-ce qui vous est venu à l'esprit ? Quelle part de votre activité gagnerait à être simplifiée ?</p>
+<p class="text-lg leading-relaxed">Si vous pensez à ces deux logiciels entre lesquels vous recopiez les mêmes informations, chronométrez la prochaine saisie. Multipliez ce temps par le nombre de saisies de la semaine. Vous avez déjà de quoi <a class="text-[#0A6BCE] underline" href="/simulateur-potentiel-digital/">estimer le temps que vous pourriez récupérer sur un an</a>.</p>
     </div>
   </article>
   <!-- CTA pour l'accompagnement -->

@@ -32,6 +32,7 @@ translation: "/en/3-facons-daugmenter-la-rentabilite-de-votre-business/"
         
         <div>
           <p class="text-lg leading-relaxed"><strong>3.</strong> Réduisez vos charges en simplifiant certains processus. (ex. bon de commande en ligne pour les paiements échelonnés vs facture et virements bancaires puis charges de suivi manuel)</p>
+          <p class="text-lg leading-relaxed">Dans cet exemple, combien de temps passez-vous chaque mois à vérifier les virements et à relancer vos clients ? Ramenez ce temps à une semaine, puis <a class="text-[#0A6BCE] underline" href="/simulateur-potentiel-digital/">estimez ce que vous gagneriez à automatiser le suivi</a> en tenant compte du prix de l’outil.</p>
         </div>
       </div>
     </div>

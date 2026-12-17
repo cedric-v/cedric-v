@@ -120,6 +120,7 @@ permalink: /rdv/clarte/
       </div>
       
     </div>
+    <p>Tu aimerais simplifier ton quotidien ? Choisis une tâche qui te prend trop de temps et <a class="text-[#0A6BCE] underline" href="/simulateur-potentiel-digital/">estime le temps que tu pourrais libérer</a> avant la rencontre. Tu pourras venir avec une question bien concrète sur ce que tu aimerais changer.</p>
   </section>
 
   <section class="section-card p-8 bg-[#0A6BCE]/5 border-l-4 border-[#0A6BCE] rounded-r-lg space-y-6">

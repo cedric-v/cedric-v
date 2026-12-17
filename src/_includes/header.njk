@@ -1,3 +1,4 @@
+{% set headerNav = nav.headerFr if lang == 'fr' else nav.header %}
 <header id="main-header" class="site-header">
   <div class="header-container">
     <a href="{{ '/' | navUrl(lang) | relativeUrl }}" class="header-logo">
@@ -12,7 +13,7 @@
     </button>
 
     <nav class="header-navigation" data-menu>
-      {%- for group in nav.header.groups %}
+      {%- for group in headerNav.groups %}
       <!-- {{ group.label }} dropdown -->
       <div class="nav-dropdown">
         <button class="nav-dropdown-toggle">
@@ -31,7 +32,7 @@
       </div>
       {%- endfor %}
 
-      {%- for item in nav.header.links %}
+      {%- for item in headerNav.links %}
       <a href="{{ item.url | navUrl(lang) | relativeUrl }}" class="nav-link{% if item.cta %} nav-cta{% endif %}">{{ item.label | t }}</a>
       {%- endfor %}
 
@@ -51,7 +52,7 @@
 
   <!-- Mobile menu -->
   <nav class="mobile-navigation" data-menu-mobile>
-    {%- for group in nav.header.groups %}
+    {%- for group in headerNav.groups %}
     <div class="mobile-nav-section">
       <button class="mobile-dropdown-toggle" data-mobile-dropdown="{{ group.id }}">
         {{ group.label | t }}
@@ -67,7 +68,7 @@
     </div>
     {%- endfor %}
 
-    {%- for item in nav.header.links %}
+    {%- for item in headerNav.links %}
     <a href="{{ item.url | navUrl(lang) | relativeUrl }}" class="mobile-nav-link{% if item.cta %} nav-cta{% endif %}">{{ item.label | t }}</a>
     {%- endfor %}
 

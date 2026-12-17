@@ -77,6 +77,7 @@ translation: "/en/how-much-does-a-fractional-digital-manager-cost/"
       </ul>
 
       <h2 class="text-2xl font-semibold text-[#0A6BCE]">Par où commencer ?</h2>
+      <p class="text-lg leading-relaxed">Pour comparer une offre à ce qu’elle pourrait vous apporter, saisissez les frais de mise en place et le coût mensuel de l’accompagnement dans le <a class="text-[#0A6BCE] underline" href="/simulateur-potentiel-digital/">simulateur de rentabilité</a>. Regardez ensuite ce que donnerait le scénario prudent si vous ne réalisiez que la moitié des gains envisagés.</p>
       <p class="text-lg leading-relaxed">Le plus simple est le <a href="{{ '/digital-manager/' | relativeUrl }}" class="text-[#0A6BCE] hover:underline">Diagnostic Clarté</a> : une demi-journée ensemble, puis une analyse de votre environnement digital, de vos outils et de vos processus, qui débouche sur une priorisation et une feuille de route concrète. Son prix, 750 CHF HT, est déductible si vous lancez ensuite un projet avec moi.</p>
     </div>
   </article>

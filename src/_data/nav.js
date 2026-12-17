@@ -26,12 +26,25 @@ const groups = {
   },
 };
 
+const contact = { label: "nav.cta", url: "/contact/", cta: true };
+
 module.exports = {
+  headerFr: {
+    groups: [groups.about, groups.independents, {
+      id: "pme",
+      label: "nav.sme",
+      links: [
+        { label: "nav.manager", url: "/digital-manager/" },
+        { label: "nav.simulator", url: "/simulateur-potentiel-digital/" },
+      ],
+    }],
+    links: [contact],
+  },
   header: {
     groups: [groups.about, groups.independents],
     links: [
       { label: "nav.sme", url: "/digital-manager/" },
-      { label: "nav.cta", url: "/contact/", cta: true },
+      contact,
     ],
   },
   footer: [

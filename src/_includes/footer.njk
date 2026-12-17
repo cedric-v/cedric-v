@@ -15,6 +15,9 @@
                 {%- for link in item.links %}
                 <li class="footer-nav-item"><a href="{{ link.url | navUrl(lang) | relativeUrl }}" class="footer-nav-link">{{ link.label | t }}</a></li>
                 {%- endfor %}
+                {% if item.label == "nav.sme" and lang == "fr" %}
+                <li class="footer-nav-item"><a class="footer-nav-link" href="/simulateur-potentiel-digital/">Simulateur de potentiel digital</a></li>
+                {% endif %}
               </ul>
             </li>
             {%- elif item.type == "separator" %}

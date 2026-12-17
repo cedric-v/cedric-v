@@ -1,0 +1,95 @@
+---
+layout: base.njk
+title: Simulateur de rentabilité de la digitalisation pour PME
+description: Estimez le temps libéré, les économies en CHF et le retour sur investissement de la digitalisation de votre PME suisse selon trois scénarios.
+locale: fr
+newsletterPopup: false
+hasTranslation: false
+permalink: /simulateur-potentiel-digital/
+---
+<link rel="stylesheet" href="/assets/css/components/potential.css">
+<script type="module" src="/assets/js/calculator.js"></script>
+{% macro field(key, label, hint) %}
+<div data-key="{{ key }}">
+  <div class="pair">
+    <label for="{{ key }}" id="{{ key }}-label">{{ label }}</label>
+    <input type="number" id="{{ key }}" inputmode="{{ 'decimal' if key == 'heures' else 'numeric' }}" aria-describedby="{{ key }}-hint">
+  </div>
+  <input type="range" aria-labelledby="{{ key }}-label" aria-describedby="{{ key }}-hint">
+  <p id="{{ key }}-hint">{{ hint }}</p>
+  <span class="print-value"></span>
+</div>
+{% endmacro %}
+<div class="potential max-w-6xl mx-auto px-6 py-16 space-y-8">
+  <header class="text-center max-w-3xl mx-auto space-y-4">
+    <h1 class="text-4xl md:text-6xl font-semibold text-[#0A6BCE] leading-tight">Quel est le potentiel digital de votre entreprise ?</h1>
+    <p class="text-xl">Combien de temps et d'argent votre entreprise pourrait-elle économiser en simplifiant ses outils numériques, en optimisant ses processus et en automatisant certaines tâches répétitives ?</p>
+    <p>Estimez votre potentiel en moins d'une minute grâce à ce simulateur gratuit.</p>
+  </header>
+  <noscript>Activez JavaScript pour calculer votre potentiel dans ce navigateur.</noscript>
+  <div id="simulation" hidden>
+    <section class="section-card bg-white" id="hypotheses">
+      <div class="pair"><h2>Vos hypothèses</h2><button id="reset">Réinitialiser</button></div>
+      <a class="jump" href="#resultats">Voir les résultats ↓</a>
+      {{ field('equipe', 'Collaborateurs concernés', 'Comptez les personnes qui utilisent le processus, par exemple l’équipe de vente.') }}
+      {{ field('heures', 'Heures gagnées par personne et par semaine', 'Additionnez les tâches évitées, comme la ressaisie des commandes. Une demi-heure vaut 0,5 h.') }}
+      {{ field('taux', 'Coût horaire complet moyen (CHF)', 'Incluez le salaire et les charges patronales pour une heure travaillée.') }}
+      {{ field('charges', 'Charges fixes économisées par mois (CHF)', 'Comptez les abonnements que vous pourriez résilier.') }}
+      {{ field('investissement', 'Investissement initial (CHF)', 'Additionnez les dépenses ponctuelles de configuration, de migration et de formation.') }}
+      {{ field('frais', 'Nouveaux coûts mensuels (CHF)', 'Incluez les nouvelles licences et la maintenance supplémentaire.') }}
+      <details><summary>Paramètres avancés</summary>
+        {{ field('semaines', 'Semaines travaillées par an', 'Déduisez les vacances et les périodes de fermeture.') }}
+      </details>
+      <a class="jump" href="#resultats">Voir les résultats ↓</a>
+    </section>
+    <section class="section-card bg-white" id="resultats" tabindex="-1">
+      <div id="report">
+        <h2>Potentiel économique annuel net</h2>
+        <strong data-result="net" aria-live="polite" aria-atomic="true"></strong>
+        <p>Si vous réalisez 100 % des gains estimés, avant déduction de l’investissement initial.</p>
+        <div class="pair"><b>Temps libéré par an</b><strong data-result="hours"></strong></div>
+        <h3>Composition annuelle</h3>
+        {% for key, label in [['time','Valeur du temps libéré'],['savings','Économies directes sur les charges fixes'],['costs','Coûts récurrents à déduire']] %}
+        <div class="pair"><span>{{ label }}</span><b data-result="{{ key }}"></b></div>
+        <div class="track" aria-hidden="true"><div id="bar-{{ key }}"></div></div>
+        {% endfor %}
+        <p>Seules les charges évitées et les dépenses supplémentaires modifient directement la trésorerie. Le temps récupéré peut servir à mieux suivre vos clients.</p>
+        {% for key, label in [['gross','Potentiel annuel brut'],['first','Net de la première année'],['months','Retour sur investissement théorique'],['three','Net cumulé sur trois ans']] %}
+        <div class="pair"><span>{{ label }}</span><strong data-result="{{ key }}"></strong></div>
+        {% endfor %}
+        <p>Projection à gains constants, sans actualisation financière.</p>
+        <h3>Quel net annuel selon les gains réalisés ?</h3>
+        <p>Les coûts récurrents restent entiers. L’investissement initial reste fixe et intervient dans le bilan de la première année.</p>
+        {% for rate, label in [[50,'Prudent'],[75,'Intermédiaire'],[100,'Optimal']] %}
+        <div class="pair"><span>{{ label }} · {{ rate }} %</span><b data-result="{{ rate }}"></b></div>
+        {% endfor %}
+      </div>
+      <div class="actions">
+        <button id="copy">Copier le résumé</button><button id="share">Copier le lien de partage</button><button id="print">Imprimer / PDF</button>
+      </div>
+      <p role="status"></p>
+      <textarea hidden readonly aria-label="Texte à copier manuellement"></textarea>
+      <a class="jump" href="#hypotheses">Modifier les hypothèses ↑</a>
+    </section>
+  </div>
+  <p id="notice">Cette simulation fournit une estimation indicative basée sur vos hypothèses. Le temps libéré représente une capacité de travail récupérée et non nécessairement une économie financière directe. Les résultats réels dépendent notamment de vos processus, de vos outils, de l'adoption des solutions et des coûts de mise en œuvre.</p>
+  <section class="section-card bg-white space-y-4">
+    <h2>Et si vous transformiez ce potentiel en résultats concrets ?</h2>
+    <p>Identifier les bons leviers de digitalisation ne signifie pas nécessairement investir davantage dans la technologie. Il s'agit souvent de simplifier l'existant, de mieux exploiter ses outils et de concentrer ses efforts là où ils créent réellement de la valeur.</p>
+    <p>Je vous accompagne pour identifier ces opportunités et les transformer en améliorations concrètes, adaptées à votre entreprise.</p>
+    <div class="actions">
+    <div class="text-center">
+      <a class="btn-primary" href="https://cal.com/cedricv/session" rel="noreferrer">Faire le point ensemble →</a>
+      <p class="text-sm mt-2">25 minutes offertes · Sans engagement</p>
+    </div>
+    <a href="/digital-manager/#offres">Découvrir le Diagnostic Clarté PME</a></div>
+  </section>
+  <section class="space-y-4">
+    <h2>Où chercher des gains dans votre PME ?</h2>
+    <p>En tant que Digital Manager à temps partagé, je commence la transformation digitale d’une PME suisse par l’observation du travail quotidien.</p>
+    <p><strong>Réduction des coûts informatiques.</strong> Supprimez les abonnements redondants et simplifiez l’environnement numérique en regroupant les outils qui font double emploi.</p>
+    <p><strong>Optimisation des processus.</strong> Reliez vos outils métiers pour éviter les doubles saisies. Standardisez les étapes de validation pour que l’information circule mieux entre les équipes.</p>
+    <p><strong>Automatisation.</strong> Automatisez les relances administratives répétitives et utilisez l’intelligence artificielle pour préparer des synthèses que votre équipe relit.</p>
+    <aside>J’ai notamment aidé plusieurs clients à réduire leurs charges fixes de plusieurs centaines de francs par mois tout en améliorant leurs processus opérationnels.</aside>
+  </section>
+</div>

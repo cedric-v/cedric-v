@@ -55,6 +55,7 @@ ogImage: assets/img/miniature-cedricv-accueil.jpg
     </p>
     <p>
       <a href="{{ '/digital-manager/' | relativeUrl }}" class="inline-flex items-center gap-2 border-2 border-[#0A6BCE] text-[#0A6BCE] rounded-full px-6 py-2 font-semibold">Digital Manager à temps partagé <span>→</span></a>
+      <a class="text-[#0A6BCE] font-medium underline" href="/simulateur-potentiel-digital/">Estimer votre potentiel digital en CHF →</a>
     </p>
   </div>
 </section>

@@ -313,6 +313,7 @@ img {
   min-width: var(--dropdown-width);
 }
 
+.nav-dropdown:focus-within .nav-dropdown-menu,
 .nav-dropdown:hover .nav-dropdown-menu {
   opacity: 1;
   visibility: visible;
