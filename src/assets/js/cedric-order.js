@@ -87,11 +87,12 @@ window.openCedricOrder = function(product, locale, initial = 'unique') {
     const business = $('#cv-business');
     business.hidden = business.disabled = f.kind.value !== 'business';
     f.postal.required = swiss;
+    f.vat.placeholder = f.country.value === 'CH' ? 'CHE-123.456.789 TVA' : t('Avec préfixe si applicable', 'Include prefix if applicable');
     $('#cv-hint').textContent = card ?
       (business.hidden ?
         t('Adresse et montant final à confirmer sur Stripe.', 'Confirm your address and total on Stripe.') :
-        t('Pour le calcul de la TVA, renseignez aussi votre numéro sur Stripe si vous en avez un.',
-          'For tax calculation, also enter your VAT ID on Stripe if you have one.')) :
+        t('Les numéros de TVA compatibles sont transmis à Stripe. Vérifiez l’adresse et le total avant paiement.',
+          'Supported VAT IDs are sent to Stripe. Check your address and total before paying.')) :
       t('Facture sous un jour ouvré. Réservation confirmée après paiement.',
         'Invoice within one business day. Booking confirmed after payment.');
     const net = (split ? monthly : single) * 100;
@@ -110,6 +111,12 @@ window.openCedricOrder = function(product, locale, initial = 'unique') {
       t(diagnostic ? 'Demander ma facture →' : 'Recevoir ma facture →','Request invoice →');
   }
   form.onchange = render;
+  f.vat.setAttribute('aria-describedby', 'cv-error');
+  $('[role=alert]').id = 'cv-error';
+  form.oninput = () => {
+    f.vat.removeAttribute('aria-invalid');
+    $('#cv-error').textContent = '';
+  };
   const close = $('header button');
   close.onclick = () => dialog.close();
   dialog.onclose = () => dialog.remove();
@@ -149,6 +156,13 @@ window.openCedricOrder = function(product, locale, initial = 'unique') {
       controls.forEach(el => el.disabled = false);
       close.disabled = false;
       render();
+      if (e.details?.field === 'vat') {
+        error.textContent = t('Vérifiez le pays et le format du numéro de TVA (préfixe obligatoire dans l’UE).',
+          'Check the country and VAT ID format. EU VAT IDs require a country prefix.');
+        f.vat.setAttribute('aria-invalid', 'true');
+        f.vat.focus();
+        return;
+      }
       error.textContent = e.code === 'functions/already-exists' ?
         t('Une demande existe déjà pour cette offre. Merci de nous contacter pour la modifier.', 'An invoice was already requested. Contact us to change it.') :
         e.code === 'functions/resource-exhausted' ? t('Merci de réessayer dans dix minutes.', 'Please try again in ten minutes.') :
