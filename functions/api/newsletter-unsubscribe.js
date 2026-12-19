@@ -20,11 +20,12 @@ export async function onRequestGet(context) {
     const token = new URL(request.url).searchParams.get('token');
     const payload = await readConfirmationToken(token, env.NEWSLETTER_CONFIRM_SECRET, TOKEN_MAX_AGE_MS);
     if (!payload || payload.action !== 'unsubscribe' || !payload.email) {
+      if (request.method === 'POST') return new Response(null, { status: 400 });
       return page(context, locale,
         locale === 'en' ? 'Invalid link' : 'Lien invalide',
         locale === 'en'
-          ? 'This unsubscription link is invalid or has expired. Please contact us to be removed from the newsletter.'
-          : 'Ce lien de désinscription est invalide ou a expiré. Contactez-nous pour être retiré de la newsletter.');
+          ? 'This unsubscription link is invalid or has expired. Please email <a href="mailto:cedric@cedricv.com?subject=Unsubscribe">cedric@cedricv.com</a> to unsubscribe.'
+          : 'Ce lien de désinscription est invalide ou a expiré. Pour vous désinscrire, écrivez à <a href="mailto:cedric@cedricv.com?subject=Desinscription">cedric@cedricv.com</a>.');
     }
 
     const { absent } = await unsubscribeFromList(env, payload.email);
@@ -57,6 +58,11 @@ export async function onRequestGet(context) {
 }
 
 export async function onRequest(context) {
+  if (context.request.method === 'POST') {
+    const form = await context.request.formData().catch(() => null);
+    if (form?.get('List-Unsubscribe') !== 'One-Click') return new Response(null, { status: 400 });
+    return onRequestGet(context);
+  }
   if (context.request.method !== 'GET') {
     return new Response(localeSafeMethodError(context), { status: 405, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' } });
   }

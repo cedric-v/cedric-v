@@ -219,3 +219,15 @@ test('plainte Mailjet et blocage privé priment sur une adhésion active', async
   await runCampaigns(e, { now });
   assert.deepEqual(sends.map(m => m.To[0].Email), ['u2@ex.ch']);
 });
+
+test('janvier : priorité sans réinscription, conversations et réservations hors relance', async () => {
+  const sends = mockMailjet(6, { unsubscribed: ['u5@ex.ch'] });
+  const e = env({ CAMPAIGN_DAILY_CAP: '2', CAMPAIGN_PRIORITY: 'U4@ex.ch,u5@ex.ch',
+    CAMPAIGN_NO_REMINDER: 'u0@ex.ch', CAMPAIGN_EXCLUDE: 'u2@ex.ch' });
+  for (const day of [12, 13, 18]) await runCampaigns(e, { now: at('2027-01-' + day) });
+  assert.deepEqual(sends.map(m => m.To[0].Email), ['u4@ex.ch', 'u0@ex.ch', 'u1@ex.ch', 'u3@ex.ch', 'u1@ex.ch', 'u3@ex.ch']);
+  assert.ok(sends.every(m => m.Headers['List-Unsubscribe-Post'] === 'List-Unsubscribe=One-Click'));
+  const closed = env({ CAMPAIGN_CLOSED: 'true' });
+  await runCampaigns(closed, { now: at('2027-01-12') });
+  assert.equal(sends.length, 6);
+});

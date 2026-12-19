@@ -88,7 +88,10 @@ export async function onRequestGet(context) {
         unsubUrl,
         segmentUrls,
       });
-      await sendEmail(env, { to: payload.email, replyTo: env.MAILJET_REPLY_TO_EMAIL || env.CONTACT_TO_EMAIL, ...mail });
+      await sendEmail(env, {
+        to: payload.email, replyTo: env.MAILJET_REPLY_TO_EMAIL || env.CONTACT_TO_EMAIL, ...mail,
+        headers: { 'List-Unsubscribe': `<${unsubUrl}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' },
+      });
     }
 
     // Confirmation obtenue : plus besoin de relance.

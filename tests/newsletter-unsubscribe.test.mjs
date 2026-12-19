@@ -35,3 +35,14 @@ for (const [scenario, statuses, expected] of [
     ]);
   });
 }
+
+test('POST en un clic : exige le champ attendu et un lien signé', async (t) => {
+  const calls = t.mock.method(globalThis, 'fetch', async () => Response.json({}, { status: 404 }));
+  const post = (value, signature = token) => onRequest({ env, request: new Request('https://example.org/?token=' + signature,
+    { method: 'POST', body: new URLSearchParams({ 'List-Unsubscribe': value }) }) });
+  assert.equal((await post('non')).status, 400);
+  assert.equal((await post('One-Click', 'invalid')).status, 400);
+  assert.equal(calls.mock.callCount(), 0);
+  assert.equal((await post('One-Click')).status, 200);
+  assert.equal(calls.mock.callCount(), 1);
+});

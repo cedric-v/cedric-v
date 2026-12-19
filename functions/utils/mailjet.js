@@ -130,7 +130,7 @@ export async function unsubscribeFromList(env, email) {
   return { absent: false };
 }
 
-export async function sendEmail(env, { to, subject, html, text, replyTo }) {
+export async function sendEmail(env, { to, subject, html, text, replyTo, headers }) {
   if (!env.MAILJET_SENDER_EMAIL || !env.MAILJET_SENDER_NAME) {
     throw new Error('MAILJET_CONFIGURATION_MISSING');
   }
@@ -141,8 +141,8 @@ export async function sendEmail(env, { to, subject, html, text, replyTo }) {
     HTMLPart: html,
     TextPart: text,
   };
-  if (replyTo) {
-    message.Headers = { 'Reply-To': replyTo };
+  if (replyTo || headers) {
+    message.Headers = { ...(replyTo ? { 'Reply-To': replyTo } : {}), ...headers };
   }
   const response = await fetch('https://api.mailjet.com/v3.1/send', {
     method: 'POST',

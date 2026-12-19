@@ -59,19 +59,22 @@ export function confirmationEmail({ firstname, confirmUrl, locale }) {
 // Relance de confirmation : envoyée ~24 h après l'opt-in si le double opt-in
 // n'a pas été confirmé (voir /api/newsletter-remind). Même promesse que la
 // page /newsletter, ton plus léger, une seule relance.
-export function reminderEmail({ firstname, confirmUrl, locale }) {
+export function reminderEmail({ firstname, confirmUrl, locale, expiresAt }) {
+  const date = new Intl.DateTimeFormat(locale === 'en' ? 'en-GB' : 'fr-CH', {
+    dateStyle: 'long', timeStyle: 'short', timeZone: 'Europe/Zurich',
+  }).format(expiresAt);
   const name = firstname ? ` ${escapeHtml(firstname)}` : '';
   if (locale === 'en') {
     return {
       subject: 'Your subscription is still awaiting confirmation',
-      html: shell('Still one click away', `<p>Hello${name},</p><p>You recently subscribed to Cédric’s letter, but your address hasn’t been confirmed yet. <a href="${confirmUrl}" style="color:#0A6BCE">Confirm your address</a> to start receiving:</p>${benefitsList('en')}${rhythmNote('en')}`, `<p style="margin:28px 0"><a href="${confirmUrl}" style="display:inline-block;background:#ffce2d;color:#0f172a;padding:13px 22px;border-radius:999px;text-decoration:none;font-weight:bold">Confirm my subscription</a></p><p style="font-size:13px;color:#64748b">This link is valid for 7 days. Not you? Simply ignore this email and you won’t hear from us again.</p>`, 'en'),
-      text: `Hello${name},\n\nYou recently subscribed to Cédric’s letter, but your address hasn’t been confirmed yet.\n\nConfirm here: ${confirmUrl}\n\nThis link is valid for 7 days. Not you? Simply ignore this email.`,
+      html: shell('Still one click away', `<p>Hello${name},</p><p>You recently subscribed to Cédric’s letter, but your address hasn’t been confirmed yet. <a href="${confirmUrl}" style="color:#0A6BCE">Confirm your address</a> to start receiving:</p>${benefitsList('en')}${rhythmNote('en')}`, `<p style="margin:28px 0"><a href="${confirmUrl}" style="display:inline-block;background:#ffce2d;color:#0f172a;padding:13px 22px;border-radius:999px;text-decoration:none;font-weight:bold">Confirm my subscription</a></p><p style="font-size:13px;color:#64748b">This link expires on ${date} (Swiss time). Not you? Simply ignore this email and you won’t hear from us again.</p>`, 'en'),
+      text: `Hello${name},\n\nYou recently subscribed to Cédric’s letter, but your address hasn’t been confirmed yet.\n\nConfirm here: ${confirmUrl}\n\nThis link expires on ${date} (Swiss time). Not you? Simply ignore this email.`,
     };
   }
   return {
-    subject: 'Votre inscription attend encore votre confirmation',
-    html: shell('Plus qu’un clic', `<p>Bonjour${name},</p><p>Vous vous êtes récemment inscrit(e) à la lettre de Cédric, mais votre adresse n’a pas encore été confirmée. <a href="${confirmUrl}" style="color:#0A6BCE">Confirmez votre adresse</a> pour commencer à recevoir :</p>${benefitsList('fr')}${rhythmNote('fr')}`, `<p style="margin:28px 0"><a href="${confirmUrl}" style="display:inline-block;background:#ffce2d;color:#0f172a;padding:13px 22px;border-radius:999px;text-decoration:none;font-weight:bold">Confirmer mon inscription</a></p><p style="font-size:13px;color:#64748b">Ce lien est valable 7 jours. Vous ne vous êtes pas inscrit(e)&nbsp;? Ignorez simplement ce message.</p>`, 'fr'),
-    text: `Bonjour${name},\n\nVous vous êtes récemment inscrit(e) à la lettre de Cédric, mais votre adresse n’a pas encore été confirmée.\n\nConfirmez ici : ${confirmUrl}\n\nCe lien est valable 7 jours. Vous ne vous êtes pas inscrit(e) ? Ignorez simplement ce message.`,
+    subject: 'Souhaitez-vous toujours recevoir ma lettre ?',
+    html: shell('Plus qu’un clic', `<p>Bonjour${name},</p><p>Vous vous êtes récemment inscrit(e) à la lettre de Cédric, mais votre adresse n’a pas encore été confirmée. <a href="${confirmUrl}" style="color:#0A6BCE">Confirmez votre adresse</a> pour commencer à recevoir :</p>${benefitsList('fr')}${rhythmNote('fr')}`, `<p style="margin:28px 0"><a href="${confirmUrl}" style="display:inline-block;background:#ffce2d;color:#0f172a;padding:13px 22px;border-radius:999px;text-decoration:none;font-weight:bold">Confirmer mon inscription</a></p><p style="font-size:13px;color:#64748b">Ce lien expire le ${date} (heure suisse). Vous ne vous êtes pas inscrit(e)&nbsp;? Ignorez simplement ce message.</p>`, 'fr'),
+    text: `Bonjour${name},\n\nVous vous êtes récemment inscrit(e) à la lettre de Cédric, mais votre adresse n’a pas encore été confirmée.\n\nConfirmez ici : ${confirmUrl}\n\nCe lien expire le ${date} (heure suisse). Vous ne vous êtes pas inscrit(e) ? Ignorez simplement ce message.`,
   };
 }
 
@@ -85,15 +88,15 @@ export function welcomeEmail({ firstname, locale, promotions, unsubUrl, segmentU
     return {
       subject: 'Welcome to Cédric’s letter',
       html: shell('Welcome', `<p>Hello${name},</p><p>Your subscription is confirmed. I’ll share practical reflections about clarity, focus and building a simpler business, at a measured pace.</p><p>Start with the <a href="${SITE_URL}/en/blog/" style="color:#0A6BCE">latest articles on the blog</a>.</p>${promotions ? '<p>You will also hear about occasional Fluance Pro invitations and offers.</p>' : ''}${cta}`, '', 'en', unsub),
-      text: `Hello${name},\n\nYour subscription is confirmed. Explore the latest articles: ${SITE_URL}/en/blog/\n\n${segmentUrls ? `To tailor what I share next, tell me who you are:\n- Independent / entrepreneur: ${segmentUrls.independant}\n- Small business / SME: ${segmentUrls.tpePme}\n\n` : 'Discover individual coaching: '}${SITE_URL}/en/accompagnement/individuel/\n\nUnsubscribe: ${unsub || '(link available in the HTML version)'}`,
+      text: `Hello${name},\n\nYour subscription is confirmed. Explore the latest articles: ${SITE_URL}/en/blog/\n\n${segmentUrls ? `To tailor what I share next, tell me who you are:\n- Independent / entrepreneur: ${segmentUrls.independant}\n- Small business / SME: ${segmentUrls.tpePme}\n\n` : `Discover individual coaching: ${SITE_URL}/en/accompagnement/individuel/`}\n\nUnsubscribe: ${unsub || '(link available in the HTML version)'}`,
     };
   }
   const cta = segmentUrls
-    ? `<p style="margin:24px 0 10px">Pour que mes prochains partages collent à votre réalité, dites-moi qui vous êtes :</p><p style="margin:0 0 8px"><a href="${segmentUrls.independant}" style="display:inline-block;background:#0A6BCE;color:#ffffff;padding:13px 22px;border-radius:999px;text-decoration:none;font-weight:bold">Je suis indépendant / entrepreneur</a></p><p style="margin:8px 0 0"><a href="${segmentUrls.tpePme}" style="display:inline-block;background:#0A6BCE;color:#ffffff;padding:13px 22px;border-radius:999px;text-decoration:none;font-weight:bold">Je dirige une TPE / PME</a></p>`
+    ? `<p style="margin:24px 0 10px">Choisissez votre profil pour découvrir comment je peux vous accompagner.</p><p style="margin:0 0 8px"><a href="${segmentUrls.independant}" style="display:inline-block;background:#0A6BCE;color:#ffffff;padding:13px 22px;border-radius:999px;text-decoration:none;font-weight:bold">Je travaille à mon compte</a></p><p style="margin:8px 0 0"><a href="${segmentUrls.tpePme}" style="display:inline-block;background:#0A6BCE;color:#ffffff;padding:13px 22px;border-radius:999px;text-decoration:none;font-weight:bold">Je dirige une petite équipe</a></p>`
     : `<p style="margin:28px 0"><a href="${SITE_URL}/accompagnement/individuel/" style="display:inline-block;background:#ffce2d;color:#0f172a;padding:13px 22px;border-radius:999px;text-decoration:none;font-weight:bold">Découvrir l’accompagnement individuel</a></p>`;
   return {
     subject: 'Bienvenue dans la lettre de Cédric',
-    html: shell('Bienvenue', `<p>Bonjour${name},</p><p>Votre inscription est confirmée. Je partagerai avec vous des réflexions concrètes sur la clarté, le focus et une activité plus simple, à un rythme mesuré.</p><p>Pour commencer, découvrez les <a href="${SITE_URL}/blog/" style="color:#0A6BCE">derniers articles du blog</a>.</p>${promotions ? '<p>Vous recevrez également les invitations et offres ponctuelles de Fluance Pro.</p>' : ''}${cta}`, '', 'fr', unsub),
-    text: `Bonjour${name},\n\nVotre inscription est confirmée. Découvrez les derniers articles : ${SITE_URL}/blog/\n\n${segmentUrls ? `Pour que mes prochains partages collent à votre réalité, dites-moi qui vous êtes :\n- Indépendant / entrepreneur : ${segmentUrls.independant}\n- TPE / PME : ${segmentUrls.tpePme}\n\n` : 'Découvrir l’accompagnement individuel : '}${SITE_URL}/accompagnement/individuel/\n\nSe désinscrire : ${unsub || '(lien disponible dans la version HTML)'}`,
+    html: shell('Bienvenue', `<p>Bonjour${name},</p><p>Merci de rejoindre ma lettre. Quelle tâche aimeriez-vous simplifier dans votre activité cette semaine ? Vous pouvez me répondre en quelques mots.</p>${cta}<p>À bientôt,<br>Cédric</p>`, '', 'fr', unsub),
+    text: `Bonjour${name},\\n\\nMerci de rejoindre ma lettre. Quelle tâche aimeriez-vous simplifier dans votre activité cette semaine ? Vous pouvez me répondre en quelques mots.\\n\\n${segmentUrls ? `Choisissez votre profil pour découvrir comment je peux vous accompagner.\\nJe travaille à mon compte — ${segmentUrls.independant}\\nJe dirige une petite équipe — ${segmentUrls.tpePme}` : `Découvrir l’accompagnement individuel — ${SITE_URL}/accompagnement/individuel/`}\\n\\nÀ bientôt,\\nCédric\\n\\nSe désinscrire — ${unsub || '(lien disponible dans la version HTML)'}`,
   };
 }

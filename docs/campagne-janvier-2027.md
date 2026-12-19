@@ -91,3 +91,16 @@ Code : `functions/utils/campaigns.js`, tests : `tests/campaigns.test.mjs`.
 - **Vérifier :** `curl -H "Authorization: Bearer $NEWSLETTER_REMIND_KEY" "https://cedricv.com/api/newsletter-remind?dry=1"`
   renvoie `audienceSize` (abonnés actifs de la liste Mailjet du site, à comparer aux ~275 attendus) et, les jours de campagne, le nombre de destinataires, sans rien envoyer. Utilisable dès le déploiement.
 - **Après :** chaque jour d'envoi, un compte rendu part par e-mail à `CONTACT_TO_EMAIL` (✅ envoyés / 🚨 audience vide, échecs ou erreur de configuration). Rien les autres jours. Les logs du Worker sont désactivés (observabilité coupée) : ne pas compter dessus.
+
+## Mise à jour du 19 décembre
+
+Les textes définitifs des messages de janvier sont dans `functions/utils/campaigns.js`. Les formulations historiques ci-dessus servent d’archive.
+
+Avant chaque lot, mettre à jour les variables privées de Cloudflare Pages, puis redéployer pour appliquer les changements. Adresses séparées par des virgules, sans les placer dans Git.
+
+- `CAMPAIGN_PRIORITY` pour les « oui ». Ces contacts passent en tête de l’offre et ne reçoivent pas la relance. Le plafond journalier reste applicable.
+- `CAMPAIGN_NO_REMINDER` pour les personnes déjà en discussion qui souhaitent recevoir l’offre.
+- `CAMPAIGN_EXCLUDE` pour les réservations, refus et autres personnes à sortir de toute la campagne.
+- `CAMPAIGN_CLOSED=true` pour arrêter les lots si les trois places sont prises.
+
+Les réponses et l’agenda ne sont pas importés automatiquement. Aucune priorité ne contourne une exclusion ou une désinscription.

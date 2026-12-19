@@ -22,7 +22,6 @@ const BATCH_SIZE = 50;
 const END_DATE = '2027-01-31'; // clôture de l'offre : aucun envoi après cette date
 
 const p = (t) => `<p style="margin:0 0 16px">${t}</p>`;
-const li = (t) => `<li style="margin:0 0 8px">${t}</li>`;
 const btn = (label) =>
   `<p style="margin:24px 0"><a href="${OFFER_URL}" style="background:#0A6BCE;color:#fff;padding:14px 22px;border-radius:10px;text-decoration:none;font-weight:bold;display:inline-block">${label}</a></p>`;
 const esc = (v) => String(v || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -30,8 +29,8 @@ const esc = (v) => String(v || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 // Aperçus (preheaders) : texte lu en boîte de réception, complémentaire de l'objet (pas de doublon).
 const PRE_HEADERS = {
   teasing: '3 places en janvier, livraison en 1 semaine. Réponds « oui » pour être prévenu en premier.',
-  offre: '3 places, site livré en 1 semaine dès 1 000 CHF HT, avec un RDV Clarté offert.',
-  relance: 'Dernier rappel : les places sont attribuées dans l’ordre des demandes.',
+  offre: 'Un échange de 25 minutes pour savoir si ton projet peut être prêt en une semaine.',
+  relance: 'Une petite modification suffit parfois. Tu peux me répondre avec ton exemple.',
 };
 // Remplissage invisible (mot-jointeur + espace fine) : évite que le début du corps ne remonte dans l'aperçu.
 const PREVIEW_FILLER = '&#847;&zwnj;&nbsp;'.repeat(20);
@@ -41,6 +40,30 @@ function wrap(body, unsubUrl, preheader = '') {
     ? `<div style="display:none;font-size:1px;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;mso-hide:all" aria-hidden="true">${esc(preheader)}${PREVIEW_FILLER}</div>`
     : '';
   return `<!doctype html><html lang="fr"><body style="margin:0">${preview}<div style="font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.55;color:#0f172a;max-width:600px;margin:0 auto;padding:24px">${body}<p style="margin:32px 0 0;font-size:12px;color:#64748b">Tu reçois cet e-mail car tu es inscrit·e à ma newsletter. <a href="${unsubUrl}" style="color:#64748b">Me désinscrire</a></p></div></body></html>`;
+}
+
+const opening = [
+  'Tu changes un tarif entre deux rendez-vous. Tu dictes la modification, tu vérifies l’aperçu sur ton téléphone et tu publies quand tout te convient. C’est ce geste que j’aimerais te rendre simple.',
+  '« Aujourd’hui, je peux imaginer une nouvelle offre et la mettre en ligne en moins de cinq minutes, directement depuis mon téléphone. » — Nathalie, kinésithérapeute',
+  'En janvier, j’accompagne trois projets de création ou de refonte, dès 1 000 CHF HT. Ton site t’appartient, sans abonnement imposé.',
+  'Pendant un échange gratuit de 25 minutes, on vérifie ensemble si ton site peut être livré en une semaine et on fixe la date de départ.',
+  'Le rendez-vous Clarté est offert pour poser tes priorités, en petit groupe le 21 janvier ou le 4 février à 14 h.',
+];
+const reminder = [
+  'Si tu pouvais modifier une seule chose sur ton site aujourd’hui, ce serait quoi ? Une offre, un tarif, une page que tu n’oses plus partager ?',
+  'Tu peux simplement me répondre avec ton exemple. Je te dirai si une petite modification pourrait suffire.',
+  'Si tu envisages une refonte, je prends les demandes jusqu’au 31 janvier, dans la limite des places disponibles.',
+];
+
+function januaryMessage(name, unsub, paragraphs, preheader, html) {
+  const greeting = `Bonjour${name ? ' ' + name : ''},`;
+  const isOpening = paragraphs === opening;
+  const label = isOpening ? 'Voir l’offre et choisir un créneau' : 'Consulter l’offre de janvier';
+  if (!html) return [greeting, ...paragraphs, label + ' — ' + OFFER_URL,
+    'Belle journée,\\nCédric', 'Me désinscrire — ' + unsub].join('\\n\\n');
+  const link = isOpening ? btn(label) : p(`<a href="${OFFER_URL}">${label}</a>`);
+  return wrap(p(esc(greeting)) + paragraphs.map(p).join('') + link +
+    p('Belle journée,<br>Cédric'), unsub, preheader);
 }
 
 export const CAMPAIGNS = [
@@ -66,40 +89,19 @@ export const CAMPAIGNS = [
     id: 'janvier2027_offre',
     date: '2027-01-12',
     audience: 'list',
-    subject: '3 sites livrés en 1 semaine, ouverture aujourd’hui',
+    subject: 'Pouvoir modifier ton site depuis ton téléphone',
     preheader: PRE_HEADERS.offre,
-    html: (n, u) => wrap(
-      p(`Bonjour${n ? ` ${esc(n)}` : ''},`) +
-      p('Comme annoncé, les 3 places de janvier sont ouvertes.') +
-      p('<strong>Ce que tu obtiens</strong>') +
-      `<ul style="margin:0 0 16px;padding-left:20px">` +
-      li('<strong>Un RDV Clarté offert</strong> (1 h en ligne, en petit groupe) pour clarifier ton offre et tes priorités 2027 avant de produire quoi que ce soit, au choix le jeudi 21 janvier ou le jeudi 4 février, à 14 h') +
-      li('Un site clair qui dit ce que tu fais, <strong>à toi</strong> (tes contenus restent à toi, aucun verrou), <strong>livré en 1 semaine</strong> (dès 1 000 CHF HT)') +
-      li('Un site que tu mets à jour <strong>toi-même, à la voix</strong> : tu dictes « ajoute une page Tarifs » depuis ton téléphone, tu vérifies l’aperçu, tu valides. Pas de webmaster, pas d’heures facturées à chaque changement') +
-      li('Un référencement pensé pour Google <strong>et</strong> pour les IA comme ChatGPT') +
-      `</ul>` +
-      p('<strong>Ce qu’en disent ceux qui l’ont vécu</strong>') +
-      p('« Aujourd’hui, je peux imaginer une nouvelle offre et la mettre en ligne <strong>en moins de cinq minutes</strong>, directement depuis mon téléphone. » <em>(Nathalie, kinésithérapeute)</em><br>« Mon nouveau site est en ligne depuis seulement quelques jours et <strong>j’ai déjà reçu plusieurs demandes de clients</strong> ! » <em>(Nathalie)</em><br>« … le travail réalisé sur mon site internet en très peu de temps, super propre et efficace… » <em>(Fábio, avis Google)</em>') +
-      btn('Voir l’offre et réserver un échange gratuit de 25 min') +
-      p('Les places sont attribuées dans l’ordre des demandes.') +
-      p('Cédric'), u, PRE_HEADERS.offre),
-    text: (n, u) => `Bonjour${n ? ` ${n}` : ''},\n\nComme annoncé, les 3 places de janvier sont ouvertes.\n\nCe que tu obtiens :\n- Un RDV Clarté offert (1 h en ligne, en petit groupe) pour clarifier ton offre et tes priorités 2027 avant de produire quoi que ce soit, au choix le jeudi 21 janvier ou le jeudi 4 février, à 14 h\n- Un site clair qui dit ce que tu fais, à toi (tes contenus restent à toi, aucun verrou), livré en 1 semaine (dès 1 000 CHF HT)\n- Un site que tu mets à jour toi-même, à la voix : tu dictes « ajoute une page Tarifs » depuis ton téléphone, tu vérifies l’aperçu, tu valides. Pas de webmaster, pas d’heures facturées à chaque changement\n- Un référencement pensé pour Google et pour les IA comme ChatGPT\n\n« Aujourd’hui, je peux imaginer une nouvelle offre et la mettre en ligne en moins de cinq minutes, directement depuis mon téléphone. » (Nathalie, kinésithérapeute)\n« Mon nouveau site est en ligne depuis seulement quelques jours et j’ai déjà reçu plusieurs demandes de clients ! » (Nathalie)\n« … le travail réalisé sur mon site internet en très peu de temps, super propre et efficace… » (Fábio, avis Google)\n\nVoir l’offre : ${OFFER_URL}\n\nLes places sont attribuées dans l’ordre des demandes.\n\nCédric\n\nMe désinscrire : ${u}\n`,
+    html: (n, u) => januaryMessage(n, u, opening, PRE_HEADERS.offre, true),
+    text: (n, u) => januaryMessage(n, u, opening, PRE_HEADERS.offre, false),
   },
   {
     id: 'janvier2027_relance',
     date: '2027-01-18',
-    audience: 'sent:janvier2027_offre', // destinataires de l'offre, moins les exclus
-    subject: 'Offre de janvier : clôture le 31',
+    audience: 'sent:janvier2027_offre',
+    subject: 'Qu’aimerais-tu pouvoir changer toi-même sur ton site ?',
     preheader: PRE_HEADERS.relance,
-    html: (n, u) => wrap(
-      p(`Bonjour${n ? ` ${esc(n)}` : ''},`) +
-      p('Petit rappel : mon offre de janvier (<strong>3 places</strong>, un site livré en 1 semaine, avec le RDV Clarté offert) se termine le 31 janvier.') +
-      p('<strong>Ce que ça change :</strong> tu dictes une modification depuis ton téléphone, elle est en ligne en quelques minutes, sans dépendre de personne.') +
-      p('Si ton site actuel te freine (trop lent, impossible à modifier, absent des recherches IA), c’est le moment de le faire avant que l’année ne s’emballe.') +
-      btn('Réserver un échange gratuit de 25 min') +
-      p('Une question avant de te décider ? Réponds directement à ce mail.') +
-      p('Cédric'), u, PRE_HEADERS.relance),
-    text: (n, u) => `Bonjour${n ? ` ${n}` : ''},\n\nPetit rappel : mon offre de janvier (3 places, un site livré en 1 semaine, avec le RDV Clarté offert) se termine le 31 janvier.\n\nCe que ça change : tu dictes une modification depuis ton téléphone, elle est en ligne en quelques minutes, sans dépendre de personne.\n\nSi ton site actuel te freine (trop lent, impossible à modifier, absent des recherches IA), c’est le moment de le faire avant que l’année ne s’emballe.\n\nRéserver un échange gratuit de 25 min : ${OFFER_URL}\n\nUne question avant de te décider ? Réponds directement à ce mail.\n\nCédric\n\nMe désinscrire : ${u}\n`,
+    html: (n, u) => januaryMessage(n, u, reminder, PRE_HEADERS.relance, true),
+    text: (n, u) => januaryMessage(n, u, reminder, PRE_HEADERS.relance, false),
   },
 ];
 
@@ -169,6 +171,9 @@ export async function runCampaigns(env, { now = new Date(), dryRun = false, site
   const daily = await readJson(env, dayKey(summary.today), { count: 0 });
   let remaining = Math.max(0, cap - daily.count);
   const exclude = new Set(String(env.CAMPAIGN_EXCLUDE || '').split(/[,;\s]+/).map((e) => e.trim().toLowerCase()).filter(Boolean));
+  // Les réponses restent dans la configuration privée, jamais dans le dépôt.
+  const priority = new Set(String(env.CAMPAIGN_PRIORITY || '').toLowerCase().split(/[,;\s]+/).filter(Boolean));
+  const noReminder = new Set(String(env.CAMPAIGN_NO_REMINDER || '').toLowerCase().split(/[,;\s]+/).filter(Boolean));
   const audience = await fetchAudience(env);
   const blocked = await blockedKeys(env.NEWSLETTER_KV);
   const active = new Set();
@@ -190,7 +195,12 @@ export async function runCampaigns(env, { now = new Date(), dryRun = false, site
       const source = await readJson(env, kvKey(campaign.audience.slice(5)), { sent: [] });
       base = source.sent.filter((e) => active.has(e)); // toujours abonnés
     }
-    const pending = base.filter((e) => !sent.has(e) && !exclude.has(e));
+    const followUp = campaign.id === 'janvier2027_relance';
+    const pending = base.filter((e) => !sent.has(e) && !exclude.has(e) &&
+      !(followUp && (priority.has(e) || noReminder.has(e))) && env.CAMPAIGN_CLOSED !== 'true');
+    if (campaign.id === 'janvier2027_offre') {
+      pending.sort((a, b) => Number(priority.has(b)) - Number(priority.has(a)));
+    }
     const entry = { id: campaign.id, audience: base.length, alreadySent: sent.size, pending: pending.length, sentNow: 0, failed: 0 };
     summary.campaigns.push(entry);
     if (dryRun) continue;
@@ -208,7 +218,7 @@ export async function runCampaigns(env, { now = new Date(), dryRun = false, site
           html: campaign.html(name, unsub),
           text: campaign.text(name, unsub),
           replyTo: env.MAILJET_REPLY_TO_EMAIL || env.CONTACT_TO_EMAIL,
-          headers: { 'List-Unsubscribe': `<${unsub}>` },
+          headers: { 'List-Unsubscribe': `<${unsub}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' },
         };
       }));
       try {

@@ -99,6 +99,7 @@ async function run(request, env) {
     }
     const siteUrl = env.SITE_URL || new URL(request.url).origin;
     const mail = reminderEmail({
+      expiresAt: Number(entry.created_at) + MAX_AGE_MS,
       firstname: entry.firstname,
       locale: entry.locale,
       confirmUrl: `${siteUrl}/api/newsletter-confirm?token=${encodeURIComponent(entry.token)}`,
