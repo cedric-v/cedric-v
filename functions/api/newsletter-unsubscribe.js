@@ -1,4 +1,4 @@
-import { ensureContact, unsubscribeFromList, updateContactData } from '../utils/mailjet.js';
+import { unsubscribeFromList, updateContactData } from '../utils/mailjet.js';
 import { readConfirmationToken } from '../utils/newsletter-token.js';
 
 // Le lien de désinscription reste valable 90 jours (les e-mails de bienvenue
@@ -27,13 +27,19 @@ export async function onRequestGet(context) {
           : 'Ce lien de désinscription est invalide ou a expiré. Contactez-nous pour être retiré de la newsletter.');
     }
 
-    await ensureContact(env, payload.email);
-    await unsubscribeFromList(env, payload.email);
-    await updateContactData(env, payload.email, {
-      statut_consentement: 'retire',
-      statut_double_optin: 'desabonne',
-      date_retrait_consentement: new Date().toISOString(),
-    });
+    const { absent } = await unsubscribeFromList(env, payload.email);
+    if (!absent) {
+      // Le retrait reste effectif même si les propriétés personnalisées échouent.
+      try {
+        await updateContactData(env, payload.email, {
+          statut_consentement: 'retire',
+          statut_double_optin: 'desabonne',
+          date_retrait_consentement: new Date().toISOString(),
+        });
+      } catch (error) {
+        console.error('[newsletter-unsubscribe] contactdata', error.status);
+      }
+    }
 
     return page(context, locale,
       locale === 'en' ? 'You are unsubscribed' : 'Vous êtes désinscrit',
@@ -41,8 +47,8 @@ export async function onRequestGet(context) {
         ? 'Your email address has been removed from Cédric’s letter. You will not receive any further emails.'
         : 'Votre adresse e-mail a été retirée de la lettre de Cédric. Vous ne recevrez plus aucun message.');
   } catch (error) {
-    console.error('[newsletter-unsubscribe]', error.message);
-    return page(context, locale,
+    console.error('[newsletter-unsubscribe]', error.status);
+    return page({ status: 502 }, locale,
       locale === 'en' ? 'Unsubscription unavailable' : 'Désinscription indisponible',
       locale === 'en'
         ? 'We could not process your unsubscription. Please try again later.'
