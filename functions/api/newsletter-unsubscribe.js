@@ -57,12 +57,14 @@ export async function onRequestGet(context) {
   }
 }
 
+export async function onRequestPost(context) {
+  const form = await context.request.formData().catch(() => null);
+  if (form?.get('List-Unsubscribe') !== 'One-Click') return new Response(null, { status: 400 });
+  return onRequestGet(context);
+}
+
 export async function onRequest(context) {
-  if (context.request.method === 'POST') {
-    const form = await context.request.formData().catch(() => null);
-    if (form?.get('List-Unsubscribe') !== 'One-Click') return new Response(null, { status: 400 });
-    return onRequestGet(context);
-  }
+  if (context.request.method === 'POST') return onRequestPost(context);
   if (context.request.method !== 'GET') {
     return new Response(localeSafeMethodError(context), { status: 405, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' } });
   }

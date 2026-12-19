@@ -141,9 +141,8 @@ export async function sendEmail(env, { to, subject, html, text, replyTo, headers
     HTMLPart: html,
     TextPart: text,
   };
-  if (replyTo || headers) {
-    message.Headers = { ...(replyTo ? { 'Reply-To': replyTo } : {}), ...headers };
-  }
+  if (headers) message.Headers = { ...headers };
+  if (replyTo) message.Headers = { ...message.Headers, 'Reply-To': replyTo };
   const response = await fetch('https://api.mailjet.com/v3.1/send', {
     method: 'POST',
     headers: {

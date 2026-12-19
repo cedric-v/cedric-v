@@ -154,6 +154,40 @@ async function fetchAudience(env) {
   return { emails: [...emails], names };
 }
 
+function addresses(value = '') {
+  return new Set(value.toLowerCase().split(/[,;\s]+/).filter(Boolean));
+}
+
+function selectRecipients(env, campaign, base, sent) {
+  if (env.CAMPAIGN_CLOSED === 'true') return [];
+  const exclude = addresses(env.CAMPAIGN_EXCLUDE);
+  const priority = addresses(env.CAMPAIGN_PRIORITY);
+  if (campaign.id === 'janvier2027_relance') {
+    for (const email of priority) exclude.add(email);
+    for (const email of addresses(env.CAMPAIGN_NO_REMINDER)) exclude.add(email);
+  }
+  const pending = base.filter(email => !sent.has(email) && !exclude.has(email));
+  if (campaign.id === 'janvier2027_offre') {
+    pending.sort((a, b) => Number(priority.has(b)) - Number(priority.has(a)));
+  }
+  return pending;
+}
+
+async function applyBlocks(env, audience, summary, dryRun) {
+  const blocked = await blockedKeys(env.NEWSLETTER_KV);
+  const active = new Set();
+  for (const email of audience.emails) {
+    if (!blocked.size || !blocked.has(await blockKey(email))) active.add(email);
+  }
+  if (dryRun) {
+    summary.privateBlocks = blocked.size;
+    summary.removedByBlock = audience.emails.length - active.size;
+  }
+  audience.emails = [...active];
+  summary.audienceSize = audience.emails.length; // abonnés actifs de la liste (contrôle du compte Mailjet)
+  return active;
+}
+
 // dryRun : compte les destinataires sans rien envoyer ni écrire.
 export async function runCampaigns(env, { now = new Date(), dryRun = false, siteUrl = SITE_URL } = {}) {
   const summary = { today: zurichDate(now), campaigns: [] };
@@ -170,22 +204,8 @@ export async function runCampaigns(env, { now = new Date(), dryRun = false, site
   const cap = Math.max(1, Number(env.CAMPAIGN_DAILY_CAP) || DEFAULT_DAILY_CAP);
   const daily = await readJson(env, dayKey(summary.today), { count: 0 });
   let remaining = Math.max(0, cap - daily.count);
-  const exclude = new Set(String(env.CAMPAIGN_EXCLUDE || '').split(/[,;\s]+/).map((e) => e.trim().toLowerCase()).filter(Boolean));
-  // Les réponses restent dans la configuration privée, jamais dans le dépôt.
-  const priority = new Set(String(env.CAMPAIGN_PRIORITY || '').toLowerCase().split(/[,;\s]+/).filter(Boolean));
-  const noReminder = new Set(String(env.CAMPAIGN_NO_REMINDER || '').toLowerCase().split(/[,;\s]+/).filter(Boolean));
   const audience = await fetchAudience(env);
-  const blocked = await blockedKeys(env.NEWSLETTER_KV);
-  const active = new Set();
-  for (const email of audience.emails) {
-    if (!blocked.size || !blocked.has(await blockKey(email))) active.add(email);
-  }
-  if (dryRun) {
-    summary.privateBlocks = blocked.size;
-    summary.removedByBlock = audience.emails.length - active.size;
-  }
-  audience.emails = [...active];
-  summary.audienceSize = audience.emails.length; // abonnés actifs de la liste (contrôle du compte Mailjet)
+  const active = await applyBlocks(env, audience, summary, dryRun);
 
   for (const campaign of due) {
     const state = await readJson(env, kvKey(campaign.id), { sent: [] });
@@ -195,12 +215,7 @@ export async function runCampaigns(env, { now = new Date(), dryRun = false, site
       const source = await readJson(env, kvKey(campaign.audience.slice(5)), { sent: [] });
       base = source.sent.filter((e) => active.has(e)); // toujours abonnés
     }
-    const followUp = campaign.id === 'janvier2027_relance';
-    const pending = base.filter((e) => !sent.has(e) && !exclude.has(e) &&
-      !(followUp && (priority.has(e) || noReminder.has(e))) && env.CAMPAIGN_CLOSED !== 'true');
-    if (campaign.id === 'janvier2027_offre') {
-      pending.sort((a, b) => Number(priority.has(b)) - Number(priority.has(a)));
-    }
+    const pending = selectRecipients(env, campaign, base, sent);
     const entry = { id: campaign.id, audience: base.length, alreadySent: sent.size, pending: pending.length, sentNow: 0, failed: 0 };
     summary.campaigns.push(entry);
     if (dryRun) continue;

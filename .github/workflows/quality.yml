@@ -43,7 +43,7 @@ jobs:
             "crapper @ git+https://github.com/unclebob/crapper@${CRAPPER_SHA}" \
             "tree-sitter-language-pack==1.29.0"
       - name: Coverage (unit tests)
-        run: npx --yes c8@12.0.0 --reporter=lcov --all --src functions node --test tests/campaigns.test.mjs tests/newsletter-subscribe.test.mjs
+        run: npx --yes c8@12.0.0 --reporter=lcov --all --src functions node --test tests/*.test.mjs
       - name: CRAP scores
         run: python -m crapper --use-existing-coverage functions worker
       - name: CRAP ratchet
