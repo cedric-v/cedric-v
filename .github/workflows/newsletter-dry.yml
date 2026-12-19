@@ -12,5 +12,5 @@ jobs:
           set -o pipefail
           curl -sS --max-time 60 -H "Authorization: Bearer $DRY_KEY" 'https://cedricv.com/api/newsletter-remind?dry=1' |
             jq -e 'if .error == "unauthorized" then error("Clé refusée par Pages") else select(.dry == true) end | .campaigns |
-              {today, audienceSize, campaigns: [.campaigns[]? | {id, audience, alreadySent, pending}]} |
+              {today, audienceSize, privateBlocks, removedByBlock, campaigns: [.campaigns[]? | {id, audience, alreadySent, pending}]} |
               if .audienceSize == null then error("Audience indisponible") else . end'

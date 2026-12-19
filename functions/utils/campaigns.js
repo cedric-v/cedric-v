@@ -1,3 +1,4 @@
+import { blockKey, blockedKeys } from './newsletter-blocks.js';
 import { mailjetRequest, sendBatch } from './mailjet.js';
 import { createConfirmationToken } from './newsletter-token.js';
 
@@ -129,7 +130,7 @@ async function fetchAudience(env) {
   for (let offset = 0; offset < 10000; offset += 1000) {
     const page = await mailjetRequest(env, `/listrecipient?ListID=${listId}&IsUnsubscribed=false&IsExcludedFromCampaigns=false&Limit=1000&Offset=${offset}`, { method: 'GET' });
     for (const row of page.Data) {
-      if (row.ContactID && !row.IsUnsubscribed && !row.IsExcludedFromCampaigns && (!row.ListID || Number(row.ListID) === listId)) {
+      if (row.ContactID && row.IsActive !== false && !row.IsUnsubscribed && !row.IsExcludedFromCampaigns && (!row.ListID || Number(row.ListID) === listId)) {
         ids.add(String(row.ContactID));
       }
     }
@@ -140,7 +141,7 @@ async function fetchAudience(env) {
   for (let offset = 0; ids.size && offset < 10000; offset += 1000) {
     const page = await mailjetRequest(env, `/contact?ContactsList=${listId}&Limit=1000&Offset=${offset}`, { method: 'GET' });
     for (const row of page.Data) {
-      if (!ids.has(String(row.ID)) || row.IsExcludedFromCampaigns || row.IsDeleted) continue;
+      if (!ids.has(String(row.ID)) || row.IsSpamComplaining || row.IsExcludedFromCampaigns || row.IsDeleted) continue;
       const email = String(row.Email || '').trim().toLowerCase();
       if (!email) continue;
       emails.add(email);
@@ -169,7 +170,16 @@ export async function runCampaigns(env, { now = new Date(), dryRun = false, site
   let remaining = Math.max(0, cap - daily.count);
   const exclude = new Set(String(env.CAMPAIGN_EXCLUDE || '').split(/[,;\s]+/).map((e) => e.trim().toLowerCase()).filter(Boolean));
   const audience = await fetchAudience(env);
-  const active = new Set(audience.emails);
+  const blocked = await blockedKeys(env.NEWSLETTER_KV);
+  const active = new Set();
+  for (const email of audience.emails) {
+    if (!blocked.size || !blocked.has(await blockKey(email))) active.add(email);
+  }
+  if (dryRun) {
+    summary.privateBlocks = blocked.size;
+    summary.removedByBlock = audience.emails.length - active.size;
+  }
+  audience.emails = [...active];
   summary.audienceSize = audience.emails.length; // abonnés actifs de la liste (contrôle du compte Mailjet)
 
   for (const campaign of due) {

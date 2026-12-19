@@ -1,21 +1,22 @@
+import { blockKey } from '../functions/utils/newsletter-blocks.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { runCampaigns, campaignReport, CAMPAIGNS } from '../functions/utils/campaigns.js';
 
 function kv() {
   const m = new Map();
-  return { get: async (k) => m.get(k) ?? null, put: async (k, v) => { m.set(k, v); }, m };
+  return { list: async ({ prefix }) => ({ list_complete: true, keys: [...m.keys()].filter(name => name.startsWith(prefix)).map(name => ({ name })) }), get: async (k) => m.get(k) ?? null, put: async (k, v) => { m.set(k, v); }, m };
 }
 
 // Faux Mailjet : liste de `n` abonnés + contacts nommés ; enregistre les envois.
-function mockMailjet(n, { unsubscribed = [], excluded = [] } = {}) {
+function mockMailjet(n, { unsubscribed = [], excluded = [], spam = [] } = {}) {
   const emails = Array.from({ length: n }, (_, i) => `u${i}@ex.ch`);
   const sends = [];
   globalThis.fetch = async (url, init) => {
     const u = String(url);
     const ok = (body) => ({ ok: true, status: 200, text: async () => JSON.stringify(body) });
     if (u.includes('/listrecipient')) return ok({ Data: emails.map((e, i) => ({ ID: 100 + i, ListID: 1, ContactID: i + 1, IsUnsubscribed: unsubscribed.includes(e) })) });
-    if (u.includes('/REST/contact')) return ok({ Data: emails.map((e, i) => ({ ID: i + 1, Email: e, Name: 'Alice Martin', IsExcludedFromCampaigns: excluded.includes(e) })) });
+    if (u.includes('/REST/contact')) return ok({ Data: emails.map((e, i) => ({ ID: i + 1, Email: e, Name: 'Alice Martin', IsSpamComplaining: spam.includes(e), IsExcludedFromCampaigns: excluded.includes(e) })) });
     if (u.includes('/v3.1/send')) {
       const { Messages } = JSON.parse(init.body);
       sends.push(...Messages);
@@ -204,4 +205,17 @@ test('lot refusé par Mailjet : les destinataires restent à traiter et le quota
   const [retry] = (await runCampaigns(e, options)).campaigns;
   assert.equal(retry.sentNow, 2);
   assert.equal(sends.length, 2);
+});
+
+test('plainte Mailjet et blocage privé priment sur une adhésion active', async () => {
+  const sends = mockMailjet(3, { spam: ['u0@ex.ch'] });
+  const e = env();
+  await e.NEWSLETTER_KV.put(await blockKey(' U1@EX.CH '), 'spam');
+  const now = at('2026-12-15');
+  const dry = await runCampaigns(e, { now, dryRun: true });
+  assert.equal(dry.privateBlocks, 1);
+  assert.equal(dry.removedByBlock, 1);
+  assert.equal(dry.audienceSize, 1);
+  await runCampaigns(e, { now });
+  assert.deepEqual(sends.map(m => m.To[0].Email), ['u2@ex.ch']);
 });

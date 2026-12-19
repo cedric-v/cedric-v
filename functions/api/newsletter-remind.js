@@ -1,3 +1,4 @@
+import { blockKey } from '../utils/newsletter-blocks.js';
 import { sendEmail } from '../utils/mailjet.js';
 import { reminderEmail } from '../utils/newsletter-emails.js';
 import { runCampaigns, campaignReport } from '../utils/campaigns.js';
@@ -86,6 +87,11 @@ async function run(request, env) {
     }
     const age = now - Number(entry.created_at || 0);
     if (!entry.email || !entry.token || age < MIN_AGE_MS) { summary.skipped += 1; continue; }
+    if (await env.NEWSLETTER_KV.get(await blockKey(entry.email))) {
+      await env.NEWSLETTER_KV.delete(name);
+      summary.skipped += 1;
+      continue;
+    }
     if (age > MAX_AGE_MS) {
       await env.NEWSLETTER_KV.delete(name);
       summary.expired += 1;
