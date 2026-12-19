@@ -1,3 +1,4 @@
+import { updateContactData } from '../functions/utils/mailjet.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { onRequest } from '../functions/api/newsletter-unsubscribe.js';
@@ -45,4 +46,25 @@ test('POST en un clic : exige le champ attendu et un lien signé', async (t) => 
   assert.equal(calls.mock.callCount(), 0);
   assert.equal((await post('One-Click')).status, 200);
   assert.equal(calls.mock.callCount(), 1);
+});
+
+test('Mailjet : déclare la propriété de retrait manquante et réessaie la mise à jour', async (t) => {
+  const paths = [];
+  t.mock.method(globalThis, 'fetch', async (url, options) => {
+    paths.push(new URL(url).pathname);
+    if (paths.length === 1) return Response.json({ Data: [{ ID: 345 }] });
+    if (paths.length === 2) return Response.json({ ErrorMessage: 'Invalid key name: "statut_consentement"' }, { status: 400 });
+    if (paths.length === 3) assert.equal(JSON.parse(options.body).Name, 'statut_consentement');
+    return Response.json({});
+  });
+  await updateContactData(env, 'a@example.org', { statut_consentement: 'retire' });
+  assert.deepEqual(paths.slice(1), ['/v3/REST/contactdata/345', '/v3/REST/contactmetadata', '/v3/REST/contactdata/345']);
+});
+
+test('Mailjet : abandonne si la propriété reste indisponible', async (t) => {
+  const calls = t.mock.method(globalThis, 'fetch', async (url, options) => options.method === 'PUT' ?
+    Response.json({ ErrorMessage: 'Invalid key name: statut_consentement' }, { status: 400 }) :
+    Response.json({ Data: [{ ID: 345 }] }));
+  await assert.rejects(updateContactData(env, 'a@example.org', { statut_consentement: 'retire' }), /RETRIES_EXHAUSTED/);
+  assert.equal(calls.mock.callCount(), 5);
 });

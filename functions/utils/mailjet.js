@@ -75,7 +75,7 @@ export async function updateContactData(env, email, properties) {
       return await put();
     } catch (error) {
       const missing = error.status === 400 &&
-        /Invalid key name:\s*"?([\w-]+)"?/i.exec(error.message || '');
+        /Invalid key name:\s*"?([\w-]+)"?/i.exec(error.message);
       if (!missing) throw error;
       await ensureContactMetadata(env, missing[1]);
     }
