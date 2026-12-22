@@ -26,6 +26,7 @@ const groups = {
   },
 };
 
+const website = { label: "nav.website", url: "/fr/site-web-rapide/" };
 const contact = { label: "nav.cta", url: "/contact/", cta: true };
 
 module.exports = {
@@ -38,12 +39,13 @@ module.exports = {
         { label: "nav.simulator", url: "/simulateur-potentiel-digital/" },
       ],
     }],
-    links: [contact],
+    links: [website, contact],
   },
   header: {
     groups: [groups.about, groups.independents],
     links: [
       { label: "nav.sme", url: "/digital-manager/" },
+      website,
       contact,
     ],
   },
