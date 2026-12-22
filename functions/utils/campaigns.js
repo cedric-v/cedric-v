@@ -60,7 +60,7 @@ function januaryMessage(name, unsub, paragraphs, preheader, html) {
   const isOpening = paragraphs === opening;
   const label = isOpening ? 'Voir l’offre et choisir un créneau' : 'Consulter l’offre de janvier';
   if (!html) return [greeting, ...paragraphs, label + ' — ' + OFFER_URL,
-    'Belle journée,\\nCédric', 'Me désinscrire — ' + unsub].join('\\n\\n');
+    'Belle journée,\nCédric', 'Me désinscrire — ' + unsub].join('\n\n');
   const link = isOpening ? btn(label) : p(`<a href="${OFFER_URL}">${label}</a>`);
   return wrap(p(esc(greeting)) + paragraphs.map(p).join('') + link +
     p('Belle journée,<br>Cédric'), unsub, preheader);

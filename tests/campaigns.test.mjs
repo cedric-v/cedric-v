@@ -231,3 +231,11 @@ test('janvier : priorité sans réinscription, conversations et réservations ho
   await runCampaigns(closed, { now: at('2027-01-12') });
   assert.equal(sends.length, 6);
 });
+
+test('la version texte des campagnes contient de vrais retours à la ligne', () => {
+  for (const campaign of CAMPAIGNS) {
+    const text = campaign.text('Léa', 'https://example.test/unsub');
+    assert.ok(!text.includes('\\n'), campaign.id);
+    assert.ok(text.includes('\n\n'), campaign.id);
+  }
+});
