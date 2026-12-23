@@ -46,8 +46,8 @@ templateEngineOverride: njk
       </div>
       <div class="text-center py-8">
         <a href="https://cal.com/cedricv/session" target="_blank" rel="noopener noreferrer" class="inline-flex flex-col items-center gap-1 border-2 border-[#0A6BCE] text-[#0A6BCE] rounded-full px-7 py-3.5 font-semibold">
-          <span>Réserver ma séance de suite</span>
-          <span class="text-sm font-normal opacity-90">Offert et sans engagement.</span>
+          <span>Réserver mon échange gratuit de 25 min</span>
+          <span class="text-sm font-normal opacity-90">Pour faire connaissance, sans engagement.</span>
         </a>
       </div>
     </div>

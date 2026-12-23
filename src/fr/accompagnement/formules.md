@@ -247,10 +247,10 @@ permalink: /accompagnement/formules/
     <div class="pt-6">
       <a href="https://cal.com/cedricv/session" target="_blank" rel="noopener noreferrer" class="btn-primary inline-flex flex-col items-center gap-1">
         <span class="flex items-center gap-2">
-          Réserver ma séance de suite
+          Réserver mon échange gratuit de 25 min
           <span>→</span>
         </span>
-        <span class="text-sm font-normal opacity-90">Offert et sans engagement.</span>
+        <span class="text-sm font-normal opacity-90">Pour faire connaissance, sans engagement.</span>
       </a>
     </div>
   </section>

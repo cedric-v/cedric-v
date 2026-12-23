@@ -46,8 +46,8 @@ templateEngineOverride: njk
       </div>
       <div class="text-center py-8">
         <a href="https://cal.com/cedricv/session" target="_blank" rel="noopener noreferrer" class="inline-flex flex-col items-center gap-1 border-2 border-[#0A6BCE] text-[#0A6BCE] rounded-full px-7 py-3.5 font-semibold hover:bg-[#0A6BCE] hover:text-white transition-colors">
-          <span>Book my session now</span>
-          <span class="text-sm font-normal opacity-90">Free and without commitment.</span>
+          <span>Book my free 25-min call</span>
+          <span class="text-sm font-normal opacity-90">To get to know each other, no commitment.</span>
         </a>
       </div>
     </div>

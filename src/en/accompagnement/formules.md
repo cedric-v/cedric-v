@@ -260,10 +260,10 @@ permalink: /en/accompagnement/formules/
     <div class="pt-6">
       <a href="https://cal.com/cedricv/session" target="_blank" rel="noopener noreferrer" class="btn-primary inline-flex flex-col items-center gap-1">
         <span class="flex items-center gap-2">
-          Book my session now
+          Book my free 25-min call
           <span>→</span>
         </span>
-        <span class="text-sm font-normal opacity-90">Free and without commitment.</span>
+        <span class="text-sm font-normal opacity-90">To get to know each other, no commitment.</span>
       </a>
     </div>
   </section>
